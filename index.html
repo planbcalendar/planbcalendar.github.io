@@ -218,6 +218,34 @@ footer{padding:64px 0 32px;border-top:1px solid var(--line);color:var(--mut);}
 .hero-copy .logostrip{width:100%;max-width:665px;margin-top:26px;
   display:flex;flex-wrap:wrap;gap:16px 24px}
 .hero .stage{width:100%;max-width:none;margin-top:40px}
+/* ── 이미지 확대 보기(라이트박스) ──
+   전에는 <a href="...jpg"> 뿐이라 클릭하면 «브라우저가 생 JPEG 파일로 이동»했다.
+   닫는 방법이 뒤로가기밖에 없었고 다음 사진으로 넘길 수도 없었다.
+   JS 가 꺼져 있으면 지금도 그 동작 그대로다 — 이 오버레이는 JS 가 있을 때만 켠다. */
+.lb{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
+    background:rgba(8,8,8,.92);--lbpad:56px;}
+.lb[hidden]{display:none;}
+.lb img{max-width:calc(100vw - var(--lbpad)*2);max-height:calc(100vh - var(--lbpad)*2);
+        width:auto;height:auto;display:block;object-fit:contain;
+        box-shadow:0 18px 60px rgba(0,0,0,.6);background:#fff;}
+.lb button{position:absolute;display:flex;align-items:center;justify-content:center;
+        background:rgba(28,28,28,.82);color:#fff;border:1px solid rgba(255,255,255,.28);
+        border-radius:999px;cursor:pointer;padding:0;line-height:0;}
+.lb button:hover{background:rgba(58,58,58,.95);}
+.lb button:focus-visible{outline:3px solid #fff;outline-offset:3px;}
+.lb-x{top:14px;right:14px;width:44px;height:44px;}
+.lb-prev,.lb-next{top:50%;transform:translateY(-50%);width:48px;height:48px;}
+.lb-prev{left:14px;} .lb-next{right:14px;}
+.lb-count{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);
+        color:#fff;font-size:13px;font-weight:600;letter-spacing:.02em;
+        background:rgba(28,28,28,.82);border-radius:999px;padding:5px 12px;}
+@media (max-width:700px){
+  .lb{--lbpad:10px;}
+  .lb-x{top:8px;right:8px;}
+  .lb-prev{left:6px;} .lb-next{right:6px;}
+  .lb-prev,.lb-next{width:42px;height:42px;}
+}
+html.lb-open,html.lb-open body{overflow:hidden;}
 </style>
 </head>
 <body>
@@ -249,9 +277,9 @@ footer{padding:64px 0 32px;border-top:1px solid var(--line);color:var(--mut);}
   </div>
 
   <div class="stage"><a class="frame" id="heroImageLink" href="assets/screenshots/month-light.jpg"><picture>
-    <source id="heroDark" srcset="assets/screenshots/month-dark.jpg" media="not all">
+    <source id="heroDark" srcset="assets/screenshots/month-dark-1360.jpg 1360w, assets/screenshots/month-dark.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 1190px" media="not all">
     <script>(function(){var dark=document.documentElement.getAttribute('data-theme')==='dark';document.getElementById('heroDark').media=dark?'all':'not all';document.getElementById('heroImageLink').href='assets/screenshots/month-'+(dark?'dark':'light')+'.jpg';})();</script>
-    <img id="heroImg" src="assets/screenshots/month-light.jpg" width="2720" height="1760" fetchpriority="high" decoding="async" alt="PlanB Calendar 월 뷰 — 좌측 사이드바에 미니 달력·캘린더 목록·할 일, 우측에 색상별 일정이 채워진 월간 그리드">
+    <img id="heroImg" src="assets/screenshots/month-light.jpg" srcset="assets/screenshots/month-light-1360.jpg 1360w, assets/screenshots/month-light.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 1190px" width="2720" height="1760" fetchpriority="high" decoding="async" alt="PlanB Calendar 월 뷰 — 좌측 사이드바에 미니 달력·캘린더 목록·할 일, 우측에 색상별 일정이 채워진 월간 그리드">
   </picture></a></div>
 </div></header>
 <main>
@@ -291,7 +319,7 @@ footer{padding:64px 0 32px;border-top:1px solid var(--line);color:var(--mut);}
         <div><b>·</b> 일정마다 색 지정, 이름 붙이기</div>
       </div>
     </div>
-    <div class="shot"><a href="assets/screenshots/create.jpg"><img src="assets/screenshots/create.jpg" alt="새 일정 만들기 화면 — 왼쪽 패널에 제목, 장소 또는 웹미팅 URL, 하루 종일 토글, 일시, 참석자, 캘린더, 알림, 메모 입력란과 저장 버튼. 오른쪽은 하루 일정이 시간대별로 놓인 일 뷰" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
+    <div class="shot"><a href="assets/screenshots/create.jpg"><img src="assets/screenshots/create.jpg" srcset="assets/screenshots/create-1360.jpg 1360w, assets/screenshots/create.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 770px" alt="새 일정 만들기 화면 — 왼쪽 패널에 제목, 장소 또는 웹미팅 URL, 하루 종일 토글, 일시, 참석자, 캘린더, 알림, 메모 입력란과 저장 버튼. 오른쪽은 하루 일정이 시간대별로 놓인 일 뷰" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
   </div>
 
   <div class="row2 feature-step">
@@ -306,7 +334,7 @@ footer{padding:64px 0 32px;border-top:1px solid var(--line);color:var(--mut);}
         <div><b>·</b> 색상별로 모아 보는 필터</div>
       </div>
     </div>
-    <div class="shot"><a href="assets/screenshots/account.jpg"><img src="assets/screenshots/account.jpg" alt="설정 계정 화면 — Microsoft·Google·Apple 연결 타일과 연결된 계정 목록, 각 계정 색상과 표시 설정" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
+    <div class="shot"><a href="assets/screenshots/account.jpg"><img src="assets/screenshots/account.jpg" srcset="assets/screenshots/account-1360.jpg 1360w, assets/screenshots/account.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 770px" alt="설정 계정 화면 — Microsoft·Google·Apple 연결 타일과 연결된 계정 목록, 각 계정 색상과 표시 설정" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
   </div>
 
   <div class="row2 feature-step">
@@ -335,7 +363,7 @@ footer{padding:64px 0 32px;border-top:1px solid var(--line);color:var(--mut);}
         <div><b>·</b> <b>10분 미루기</b> 등 스누즈</div>
       </div>
     </div>
-    <div class="shot"><a href="assets/screenshots/toast-inapp.jpg"><img src="assets/screenshots/toast-inapp.jpg" alt="월 뷰 우측 하단에 뜬 두 개의 알림 토스트 — 위: 투자자 미팅 15분 후 시작 일정 알림, 아래: 지금 출발하세요 자동차 28분 출발 알림에 길찾기·열기·10분 미루기 버튼" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
+    <div class="shot"><a href="assets/screenshots/toast-inapp.jpg"><img src="assets/screenshots/toast-inapp.jpg" srcset="assets/screenshots/toast-inapp-1360.jpg 1360w, assets/screenshots/toast-inapp.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 770px" alt="월 뷰 우측 하단에 뜬 두 개의 알림 토스트 — 위: 투자자 미팅 15분 후 시작 일정 알림, 아래: 지금 출발하세요 자동차 28분 출발 알림에 길찾기·열기·10분 미루기 버튼" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
   </div>
 
   </div>
@@ -350,9 +378,9 @@ footer{padding:64px 0 32px;border-top:1px solid var(--line);color:var(--mut);}
   <div class="k">보기 방식</div>
   <p class="lead">겹치는 일정도 창 크기에 맞춰 알아서 정리됩니다.</p>
   <div class="grid view-gallery">
-    <div class="shot"><a href="assets/screenshots/month-light.jpg"><img src="assets/screenshots/month-light.jpg" alt="월 뷰 라이트 테마" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
-    <div class="shot"><a href="assets/screenshots/week.jpg"><img src="assets/screenshots/week.jpg" alt="주간 뷰 — 요일별 시간 그리드에 일정 카드" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
-    <div class="shot"><a href="assets/screenshots/day.jpg"><img src="assets/screenshots/day.jpg" alt="일 뷰 — 하루 시간대별 일정" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
+    <div class="shot"><a href="assets/screenshots/month-light.jpg"><img src="assets/screenshots/month-light.jpg" srcset="assets/screenshots/month-light-1360.jpg 1360w, assets/screenshots/month-light.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 1190px" alt="월 뷰 라이트 테마" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
+    <div class="shot"><a href="assets/screenshots/week.jpg"><img src="assets/screenshots/week.jpg" srcset="assets/screenshots/week-1360.jpg 1360w, assets/screenshots/week.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 47vw, 582px" alt="주간 뷰 — 요일별 시간 그리드에 일정 카드" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
+    <div class="shot"><a href="assets/screenshots/day.jpg"><img src="assets/screenshots/day.jpg" srcset="assets/screenshots/day-1360.jpg 1360w, assets/screenshots/day.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 47vw, 582px" alt="일 뷰 — 하루 시간대별 일정" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
   </div>
 
   <div class="row2">
@@ -360,7 +388,7 @@ footer{padding:64px 0 32px;border-top:1px solid var(--line);color:var(--mut);}
       <h3 class="disp">계정별로 칸을 나눠, 시간 단위로</h3>
       <p>회사·개인·가족 캘린더를 칸으로 나눠 나란히 둡니다. 같은 시각에 어느 계정이 비었는지 바로 보여서, 시간 단위로 하루를 맞출 때 좋습니다.</p>
     </div>
-    <div class="shot"><a href="assets/screenshots/sbs-day.jpg"><img src="assets/screenshots/sbs-day.jpg" alt="계정별 나란히 보기 — 업무·개인·내 캘린더·가족 네 칸이 시간 그리드에 나란히 놓여, 같은 시각 각 계정의 일정이 한 화면에 보이는 화면" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
+    <div class="shot"><a href="assets/screenshots/sbs-day.jpg"><img src="assets/screenshots/sbs-day.jpg" srcset="assets/screenshots/sbs-day-1360.jpg 1360w, assets/screenshots/sbs-day.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 1190px" alt="계정별 나란히 보기 — 업무·개인·내 캘린더·가족 네 칸이 시간 그리드에 나란히 놓여, 같은 시각 각 계정의 일정이 한 화면에 보이는 화면" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
   </div>
 
   <div class="row2 rev">
@@ -368,7 +396,7 @@ footer{padding:64px 0 32px;border-top:1px solid var(--line);color:var(--mut);}
       <h3 class="disp">하루가 꽉 차도 한눈에</h3>
       <p>일정이 많은 날은 "+N개 더"를 누르면 그날 전체가 펼쳐집니다. 화면을 옮기지 않아도 됩니다.</p>
     </div>
-    <div class="shot"><a href="assets/screenshots/day-peek.jpg"><img src="assets/screenshots/day-peek.jpg" alt="월 뷰에서 특정 날짜의 +N개 더를 눌러 그날의 모든 일정을 팝오버로 펼쳐 보여주는 화면" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
+    <div class="shot"><a href="assets/screenshots/day-peek.jpg"><img src="assets/screenshots/day-peek.jpg" srcset="assets/screenshots/day-peek-1360.jpg 1360w, assets/screenshots/day-peek.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 1190px" alt="월 뷰에서 특정 날짜의 +N개 더를 눌러 그날의 모든 일정을 팝오버로 펼쳐 보여주는 화면" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
   </div>
 </div></section>
 
@@ -377,8 +405,8 @@ footer{padding:64px 0 32px;border-top:1px solid var(--line);color:var(--mut);}
   <div class="k">테마</div>
   <p class="lead">앱 전체 테마를 라이트 · 다크로 바꿀 수 있습니다. 시스템 설정을 따라 자동 전환도 됩니다.</p>
   <div class="grid two">
-    <div class="shot"><a href="assets/screenshots/month-light.jpg"><img src="assets/screenshots/month-light.jpg" alt="앱 라이트 테마 화면" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
-    <div class="shot"><a href="assets/screenshots/month-dark.jpg"><img src="assets/screenshots/month-dark.jpg" alt="앱 다크 테마 화면" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
+    <div class="shot"><a href="assets/screenshots/month-light.jpg"><img src="assets/screenshots/month-light.jpg" srcset="assets/screenshots/month-light-1360.jpg 1360w, assets/screenshots/month-light.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 47vw, 582px" alt="앱 라이트 테마 화면" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
+    <div class="shot"><a href="assets/screenshots/month-dark.jpg"><img src="assets/screenshots/month-dark.jpg" srcset="assets/screenshots/month-dark-1360.jpg 1360w, assets/screenshots/month-dark.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 47vw, 582px" alt="앱 다크 테마 화면" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
   </div>
 </div></section>
 
@@ -486,7 +514,18 @@ footer{padding:64px 0 32px;border-top:1px solid var(--line);color:var(--mut);}
  var desktop=window.matchMedia('(min-width:1101px) and (min-height:720px)');
  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
  var steps=Array.from(document.querySelectorAll('.feature-step')), observer=null;
- function active(step){steps.forEach(function(s){s.classList.toggle('active',s===step);});}
+ function active(step){
+   /* 비활성 단계의 사진은 visibility:hidden 이 된다. 거기에 포커스가 있으면 포커스 표시가
+      «사라져» 키보드 사용자가 자기 위치를 잃는다. 새로 활성화된 사진으로 옮긴다.
+      preventScroll: 포커스 때문에 화면이 튀면 무대가 또 넘어간다. */
+   var held=document.activeElement;
+   var hiding=held&&held.closest&&held.closest('.feature-step')&&held.closest('.feature-step')!==step;
+   steps.forEach(function(s){s.classList.toggle('active',s===step);});
+   if(hiding&&held.closest('.shot')){
+     var next=step&&step.querySelector('.shot a');
+     if(next&&next.focus)try{next.focus({preventScroll:true});}catch(_){next.focus();}
+   }
+ }
  function configure(){
    if(observer){observer.disconnect();observer=null;}
    html.classList.remove('story-ready');
@@ -506,6 +545,88 @@ footer{padding:64px 0 32px;border-top:1px solid var(--line);color:var(--mut);}
  listen(desktop,configure);listen(reduced,configure);configure();
  var resizeTimer;
  window.addEventListener('resize',function(){clearTimeout(resizeTimer);resizeTimer=setTimeout(configure,120);});
+})();
+</script>
+<!-- 이미지 확대 보기. JS 가 켜질 때만 쓰인다(기본 hidden). -->
+<div class="lb" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <button class="lb-prev" id="lbPrev" type="button" aria-label="이전 이미지"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg></button>
+  <button class="lb-next" id="lbNext" type="button" aria-label="다음 이미지"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+  <button class="lb-x" id="lbClose" type="button" aria-label="닫기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <div class="lb-count" id="lbCount" aria-live="polite"></div>
+</div>
+<script>
+/* 이미지 확대 보기 — 닫기(X·Esc·배경 클릭) + 좌우 이동(버튼·화살표 키) + 화면에 맞춰 표시.
+   목록은 «열 때» 만든다: 히어로 링크는 테마에 따라 href 가 바뀌기 때문이다.
+   같은 사진이 세 번 걸려 있어(month-light) href 로 중복을 뺀다. */
+(function(){
+ var box=document.getElementById('lightbox'), img=null,
+     cnt=document.getElementById('lbCount'), btnX=document.getElementById('lbClose'),
+     btnP=document.getElementById('lbPrev'), btnN=document.getElementById('lbNext'),
+     html=document.documentElement, list=[], at=0, opener=null;
+ function links(){
+   return Array.prototype.slice.call(document.querySelectorAll('a[href$=".jpg"]'))
+     .filter(function(a){return a.querySelector('img');});
+ }
+ function build(){
+   var seen={}, out=[];
+   links().forEach(function(a){
+     var h=a.getAttribute('href'); if(seen[h])return; seen[h]=1;
+     out.push({href:h, alt:(a.querySelector('img')||{}).alt||'', el:a});
+   });
+   return out;
+ }
+ function warm(i){ var it=list[i]; if(!it)return; var p=new Image(); p.src=it.href; }
+ function ensureImg(){
+   /* src 가 빈 <img> 는 «깨진 이미지»로 잡힌다(검사에서 걸렸다). 처음 열 때 만든다. */
+   if(img)return img; img=document.createElement('img'); img.id='lbImg';
+   box.insertBefore(img, box.firstChild); return img;
+ }
+ function show(i){
+   ensureImg();
+   at=(i+list.length)%list.length; var it=list[at];
+   img.src=it.href; img.alt=it.alt;
+   cnt.textContent=(at+1)+' / '+list.length;
+   var many=list.length>1; btnP.hidden=!many; btnN.hidden=!many; cnt.hidden=!many;
+   warm(at+1); warm(at-1);                      // 옆 사진 미리 받아 두면 넘길 때 안 깜빡인다
+ }
+ function open(a){
+   list=build(); if(!list.length)return;
+   var h=a.getAttribute('href');
+   var i=0; for(var k=0;k<list.length;k++){ if(list[k].href===h){i=k;break;} }
+   opener=a; box.hidden=false; html.classList.add('lb-open'); show(i); btnX.focus();
+ }
+ function close(){
+   box.hidden=true; html.classList.remove('lb-open');
+   if(img&&img.parentNode)img.parentNode.removeChild(img);   // 닫으면 치운다(빈 src 를 남기지 않는다)
+   img=null;
+   if(opener&&opener.focus)opener.focus(); opener=null;
+ }
+ document.addEventListener('click',function(e){
+   var a=e.target.closest&&e.target.closest('a[href$=".jpg"]');
+   if(!a||!a.querySelector('img'))return;
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;   // 새 탭으로 열려는 클릭은 건드리지 않는다
+   e.preventDefault(); open(a);
+ });
+ btnX.addEventListener('click',close);
+ btnP.addEventListener('click',function(){show(at-1);});
+ btnN.addEventListener('click',function(){show(at+1);});
+ box.addEventListener('click',function(e){ if(e.target===box)close(); });   // 배경만, 사진은 아님
+ document.addEventListener('keydown',function(e){
+   if(box.hidden)return;
+   if(e.key==='Escape'){e.preventDefault();close();}
+   /* Alt+← 는 윈도에서 «브라우저 뒤로»다. 수식키가 눌렸으면 사진 이동으로 먹지 않는다. */
+   else if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey){return;}
+   else if(e.key==='ArrowRight'){e.preventDefault();show(at+1);}
+   else if(e.key==='ArrowLeft'){e.preventDefault();show(at-1);}
+   else if(e.key==='Home'){e.preventDefault();show(0);}
+   else if(e.key==='End'){e.preventDefault();show(list.length-1);}
+   else if(e.key==='Tab'){
+     /* 포커스가 오버레이 밖으로 나가지 않게 가둔다(aria-modal 만으로는 Tab 이 안 막힌다) */
+     var f=[btnX,btnP,btnN].filter(function(b){return !b.hidden;});
+     var i=f.indexOf(document.activeElement);
+     e.preventDefault(); f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus();
+   }
+ });
 })();
 </script>
 </body>
