@@ -12,11 +12,11 @@
 <style>
   /* ===== index.html 공유 헤더 시스템 (동일) ===== */
   :root{
-    --ink:#111111;--body:#374151;--mut:#6b7280;--mutsoft:#898989;
+    --ink:#111111;--body:#374151;--mut:#6b7280;--mutsoft:#747474;
     --line:#e5e7eb;--linesoft:#f3f4f6;--canvas:#ffffff;--soft:#f8f9fa;--card:#f5f5f5;
-    --dark:#101010;--ondark:#ffffff;--ondarksoft:#a1a1aa;--accent:#6E6BE6;
+    --dark:#101010;--ondark:#ffffff;--ondarksoft:#a1a1aa;--accent:#5A56D6;--onaccent:#ffffff;
   }
-  html[data-theme="dark"]{--ink:#f4f4f6;--body:#c8ccd6;--mut:#9BA1B3;--mutsoft:#7d8290;--line:#262B3B;--linesoft:#1c202c;--canvas:#0E1017;--soft:#12141d;--card:#161a26;}
+  html[data-theme="dark"]{--accent:#A9A6FF;--onaccent:#15132E;--ink:#f4f4f6;--body:#c8ccd6;--mut:#9BA1B3;--mutsoft:#7d8290;--line:#262B3B;--linesoft:#1c202c;--canvas:#0E1017;--soft:#12141d;--card:#161a26;}
   *{box-sizing:border-box;margin:0;}
   body{background:var(--canvas);color:var(--ink);font-family:Pretendard,-apple-system,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s;}
   .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
@@ -28,7 +28,7 @@
   .navlinks a:hover{color:var(--ink);}
   .btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 20px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;border:1px solid transparent;background:none;color:inherit;font-family:inherit;}
   .btnP{background:var(--ink);color:var(--canvas);}
-  .btnP:hover{background:var(--accent);color:#fff;}
+  .btnP:hover{background:var(--accent);color:var(--onaccent);}
   .tgl{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--canvas);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);font-size:15px;}
   .navtoggle{display:none;width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--canvas);color:var(--ink);align-items:center;justify-content:center;cursor:pointer;font-size:17px;}
   .dl-ico{display:none;}
@@ -37,11 +37,9 @@
   .page{max-width:760px;margin:0 auto;padding:44px 24px 90px;}
   h1{font-size:34px;letter-spacing:-.035em;margin-bottom:6px;font-weight:800;}
   .lead{color:var(--mut);font-size:15px;margin-bottom:10px;}
-  .ghlink{font-size:13.5px;color:var(--mut);display:inline-block;margin-bottom:6px;}
-  .ghlink:hover{color:var(--ink);}
   .rel{padding:28px 0;border-top:1px solid var(--line);}
   .rel h2{font-size:22px;display:flex;align-items:center;gap:10px;letter-spacing:-.02em;font-weight:800;}
-  .reltag{font-size:11px;font-weight:700;color:#fff;background:var(--accent);padding:2px 9px;border-radius:9999px;}
+  .reltag{font-size:11px;font-weight:700;color:var(--onaccent);background:var(--accent);padding:2px 9px;border-radius:9999px;}
   .date{color:var(--mut);font-size:13px;margin:5px 0 14px;}
   .relfold>summary{display:flex;align-items:baseline;gap:12px;cursor:pointer;list-style:none;padding:2px 0;}
   .relfold>summary::-webkit-details-marker{display:none;}
@@ -76,7 +74,11 @@
 <div class="page">
   <h1>릴리스노트</h1>
   <p class="lead">버전별 업데이트 내역입니다.</p>
-  <a class="ghlink" href="https://github.com/planbcalendar/planbcalendar.github.io/releases" target="_blank" rel="noopener">GitHub에서 전체 보기 ↗</a>
+  <!-- 「GitHub에서 전체 보기」 링크를 뺐다. 이 페이지가 이미 모든 릴리스를 보여주므로
+       얻는 것이 없고, 누르면 방문자가 파일 5개(exe·latest.yml·blockmap·소스 2개) 앞에
+       서게 된다. 일반 사용자는 무엇을 받아야 할지 모르고 아무거나 누른다.
+       아래 오류 폴백의 GitHub 링크는 «남겨 둔다» — 노트를 못 불러온 상황에서는
+       그것이 유일한 대안이라 그때는 쓸모가 있다. -->
   <div id="rel"><p class="mut">불러오는 중…</p></div>
 </div>
 
@@ -90,8 +92,28 @@
   btn.addEventListener('click',function(){var d=html.getAttribute('data-theme')==='dark';var n=d?'light':'dark';html.setAttribute('data-theme',n);localStorage.setItem('planb_theme',n);sync();});
 
   // 릴리스 목록 (GitHub API)
-  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-  function inl(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');}
+  // ★ 따옴표까지 막는다. 전에는 &<> 만 막아서, 링크 주소에 따옴표가 들어오면
+  //   href 속성이 거기서 끝나고 «그 뒤가 새 속성»이 됐다. 예:
+  //     [열기](https://example.invalid/"onmouseover="…)
+  //     → <a href="https://example.invalid/" onmouseover="…">
+  //   본문은 GitHub 릴리스에서 그대로 받아 오므로, 우리가 안 쓴 글도 들어올 수 있다.
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+  // ★ 주소는 http(s) 만 링크로 만든다. 전에는 검사가 없어 javascript: 도 그대로 링크가 됐다.
+  //   esc() 를 거친 뒤라 &amp; 같은 것이 섞여 있다 → 원문으로 되돌려 판정한다.
+  function linkOk(u){
+    var raw=String(u).replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'")
+                     .replace(/&lt;/g,'<').replace(/&gt;/g,'>');
+    return /^https?:\/\//i.test(raw);
+  }
+  function inl(s){
+    return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function(_m, text, url){
+        // 허용 안 된 주소는 «링크로 만들지 않고» 글자로 남긴다 — 숨기면 무엇이 있었는지 모른다.
+        return linkOk(url) ? '<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+text+'</a>'
+                           : text+' ('+url+')';
+      });
+  }
   function md(body){
     var lines=String(body||'').split('\n'),out='',inList=false,inComment=false;
     function cl(){if(inList){out+='</ul>';inList=false;}}

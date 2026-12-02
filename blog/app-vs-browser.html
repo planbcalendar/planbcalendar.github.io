@@ -39,8 +39,8 @@
 }
 </script>
 <style>
-  :root{--ink:#111111;--body:#374151;--mut:#6b7280;--mutsoft:#898989;--line:#e5e7eb;--linesoft:#f3f4f6;--canvas:#ffffff;--soft:#f8f9fa;--card:#f5f5f5;--dark:#101010;--ondark:#ffffff;--ondarksoft:#a1a1aa;--accent:#6E6BE6;}
-  html[data-theme="dark"]{--ink:#f4f4f6;--body:#c8ccd6;--mut:#9BA1B3;--mutsoft:#7d8290;--line:#262B3B;--linesoft:#1c202c;--canvas:#0E1017;--soft:#12141d;--card:#161a26;}
+  :root{--ink:#111111;--body:#374151;--mut:#6b7280;--mutsoft:#747474;--line:#e5e7eb;--linesoft:#f3f4f6;--canvas:#ffffff;--soft:#f8f9fa;--card:#f5f5f5;--dark:#101010;--ondark:#ffffff;--ondarksoft:#a1a1aa;--accent:#5A56D6;--onaccent:#ffffff;}
+  html[data-theme="dark"]{--accent:#A9A6FF;--onaccent:#15132E;--ink:#f4f4f6;--body:#c8ccd6;--mut:#9BA1B3;--mutsoft:#7d8290;--line:#262B3B;--linesoft:#1c202c;--canvas:#0E1017;--soft:#12141d;--card:#161a26;}
   *{box-sizing:border-box;margin:0;}
   body{background:var(--canvas);color:var(--ink);font-family:Pretendard,-apple-system,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s;}
   .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
@@ -52,7 +52,7 @@
   .navlinks a:hover,.navlinks a.on{color:var(--ink);}
   .btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 20px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;border:1px solid transparent;background:none;color:inherit;font-family:inherit;}
   .btnP{background:var(--ink);color:var(--canvas);}
-  .btnP:hover{background:var(--accent);color:#fff;}
+  .btnP:hover{background:var(--accent);color:var(--onaccent);}
   .tgl{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--canvas);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);font-size:15px;}
   .navtoggle{display:none;width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--canvas);color:var(--ink);align-items:center;justify-content:center;cursor:pointer;font-size:17px;}
   .dl-ico{display:none;}
@@ -148,7 +148,7 @@
     <img src="../assets/screenshots/toast-os.jpg" alt="PlanB Calendar가 일정 시작 전에 PC 화면 우측에 알림 토스트를 띄운 모습">
     <figcaption>일정 알림이 브라우저가 아니라 PC 알림으로 뜸.</figcaption>
   </figure>
-  <p>여기에 <b>출발 알림</b>도 있음. 장소가 있는 일정이면 현재 위치에서 걸리는 이동 시간을 계산해 "지금 나가야 늦지 않음" 하고 미리 알려줌.</p>
+  <p>여기에 <b>출발 알림</b>도 있음. 장소가 있는 일정이면 설정에 넣어 둔 출발지에서 걸리는 이동 시간을 계산해 "지금 나가야 늦지 않음" 하고 미리 알려줌.</p>
 
   <h2>회의는 클릭 한 번으로</h2>
   <p>일정에 <b>줌·Microsoft Teams·Google Meet·네이버웍스 미팅</b> 링크가 있으면 자동으로 알아채서, 일정 상세에서 <b>바로 참여</b> 버튼으로 들어갈 수 있음. 메일이나 초대장에서 링크를 찾아 헤맬 필요가 없음.</p>

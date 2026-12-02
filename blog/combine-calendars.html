@@ -53,8 +53,8 @@
 }
 </script>
 <style>
-  :root{--ink:#111111;--body:#374151;--mut:#6b7280;--mutsoft:#898989;--line:#e5e7eb;--linesoft:#f3f4f6;--canvas:#ffffff;--soft:#f8f9fa;--card:#f5f5f5;--dark:#101010;--ondark:#ffffff;--ondarksoft:#a1a1aa;--accent:#6E6BE6;}
-  html[data-theme="dark"]{--ink:#f4f4f6;--body:#c8ccd6;--mut:#9BA1B3;--mutsoft:#7d8290;--line:#262B3B;--linesoft:#1c202c;--canvas:#0E1017;--soft:#12141d;--card:#161a26;}
+  :root{--ink:#111111;--body:#374151;--mut:#6b7280;--mutsoft:#747474;--line:#e5e7eb;--linesoft:#f3f4f6;--canvas:#ffffff;--soft:#f8f9fa;--card:#f5f5f5;--dark:#101010;--ondark:#ffffff;--ondarksoft:#a1a1aa;--accent:#5A56D6;--onaccent:#ffffff;}
+  html[data-theme="dark"]{--accent:#A9A6FF;--onaccent:#15132E;--ink:#f4f4f6;--body:#c8ccd6;--mut:#9BA1B3;--mutsoft:#7d8290;--line:#262B3B;--linesoft:#1c202c;--canvas:#0E1017;--soft:#12141d;--card:#161a26;}
   *{box-sizing:border-box;margin:0;}
   body{background:var(--canvas);color:var(--ink);font-family:Pretendard,-apple-system,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s;}
   .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
@@ -66,7 +66,7 @@
   .navlinks a:hover,.navlinks a.on{color:var(--ink);}
   .btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 20px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;border:1px solid transparent;background:none;color:inherit;font-family:inherit;}
   .btnP{background:var(--ink);color:var(--canvas);}
-  .btnP:hover{background:var(--accent);color:#fff;}
+  .btnP:hover{background:var(--accent);color:var(--onaccent);}
   .tgl{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--canvas);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);font-size:15px;}
   .navtoggle{display:none;width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--canvas);color:var(--ink);align-items:center;justify-content:center;cursor:pointer;font-size:17px;}
   .dl-ico{display:none;}
@@ -170,7 +170,7 @@
     <figcaption>일일 뷰 나란히 보기 — 캘린더를 세로로 세워 같은 하루를 한눈에 비교.</figcaption>
   </figure>
 
-  <p>정리하면 <b>계정 연결 → 겹쳐 보기 → 색 구분 → 필요한 것만 켜기</b> 순서면 흩어져 있던 캘린더가 하나로 모임. 앱에서 고친 일정은 각 서비스 원본에도 그대로 반영되니, 어디서 만들었는지 신경 쓸 필요도 없음.</p>
+  <p>정리하면 <b>계정 연결 → 겹쳐 보기 → 색 구분 → 필요한 것만 켜기</b> 순서면 흩어져 있던 캘린더가 하나로 모임. 앱에서 고친 일정은 연결한 계정의 원본에도 그대로 반영되니, 어디서 만들었는지 신경 쓸 필요도 없음. 구독은 읽기 전용이라 그대로 봄.</p>
 
   <div class="faq">
     <h2>자주 묻는 질문</h2>
