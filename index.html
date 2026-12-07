@@ -578,8 +578,17 @@ html.lb-open,html.lb-open body{overflow:hidden;}
  var monthLinks=[].slice.call(document.querySelectorAll('a.monthlink'));
  var shotDarks=[].slice.call(document.querySelectorAll('source.shot-dark')),
      shotLinks=[].slice.call(document.querySelectorAll('a[data-shot]'));
- function theme(t){
+ /* ★ 사진 뒤집기는 «글자와 같은 순간»에 한다. defer 가 참이면 0.4초 뒤 —
+    글자색이 바뀌는 시각(`color 0s linear .4s`)과 같은 자리다. 안 맞추면 사진이
+    누른 즉시 혼자 먼저 바뀌어, 한 번의 전환이 「사진 → 글자 → 바탕」 세 번으로
+    보인다(2026-12-08 운영자 신고). 물결 경로는 defer 를 주지 않는다 —
+    거기선 스냅샷 한 장에 같이 찍혀 이미 맞다. */
+ function theme(t,defer){
    html.setAttribute('data-theme',t);button.setAttribute('aria-pressed',String(t==='dark'));
+   clearTimeout(theme._t);
+   if(defer){theme._t=setTimeout(function(){swapShots(t);},400);}else{swapShots(t);}
+ }
+ function swapShots(t){
    darkSource.media=t==='dark'?'all':'not all';
    /* 월 뷰만 쌍 이름이 month-light/month-dark 라 아래 «-dark 붙이기» 규칙 밖이다 */
    monthLinks.forEach(function(a){a.href='assets/screenshots/month-'+t+'.jpg';});
@@ -635,7 +644,7 @@ html.lb-open,html.lb-open body{overflow:hidden;}
      반지름은 가장 먼 화면 꼭지점까지. 못 쓰는 브라우저와 애니메이션을 끈 분은
      «즉시 전환»으로 떨어진다 — 물결이 없어도 테마는 반드시 바뀌어야 한다. */
   function themeRipple(next){
-   var apply=function(){theme(next);try{localStorage.setItem('planb_theme',next);}catch(e){}};
+   var apply=function(defer){theme(next,defer);try{localStorage.setItem('planb_theme',next);}catch(e){}};
    /* ★ 모바일 주소창이 떠 있으면 물결을 생략한다.
       주소창이 보이는 동안은 «지금 보이는 높이»와 «주소창이 숨었을 때의 높이»(100lvh)가
       다르다. 브라우저는 전환 스냅샷을 후자 기준으로 잡으므로 — W3C 가 「뷰포트가 바뀌는
@@ -653,7 +662,7 @@ html.lb-open,html.lb-open body{overflow:hidden;}
      var vis=window.visualViewport?visualViewport.height:innerHeight;
      return Math.abs(lv-vis)<2;
    }
-   if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches||!viewportSteady()){softSwap(apply);return;}
+   if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches||!viewportSteady()){softSwap(function(){apply(true);});return;}
    var r=button.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
    var R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
    /* 가장자리를 사인파로 울렁이게 한 다각형 — 원보다 «물결»에 가깝다.
@@ -727,7 +736,7 @@ function softSwap(run){
   softSwap._t=setTimeout(function(){h.classList.remove('theming');},880);
 }
 function listen(query,handler){if(query.addEventListener)query.addEventListener('change',handler);else if(query.addListener)query.addListener(handler);}
- listen(state.system,function(e){if(!state.manual)softSwap(function(){theme(e.matches?'dark':'light');});});
+ listen(state.system,function(e){if(!state.manual)softSwap(function(){theme(e.matches?'dark':'light',true);});});
  var menu=document.getElementById('navBtn'), links=document.getElementById('navLinks');
  function closeMenu(){links.classList.remove('open');menu.setAttribute('aria-expanded','false');}
  menu.addEventListener('click',function(){var open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
