@@ -107,9 +107,16 @@ nav .tgl:focus-visible{outline:2px solid var(--ink);outline-offset:3px;}
    우리 물결은 ::view-transition-new(root) 의 clip-path 만 쓰므로 잃는 것이 없다. */
 /* ★ 물결을 생략하는 길에서 테마가 «물들듯» 바뀌게 한다(2026-12-08 운영자 요청 —
    즉시 전환은 「너무 빠르게 모두가 바뀌어 눈이 아프다」).
-   바뀌는 2초 «동안만» 붙으므로 평소 hover 반응은 느려지지 않는다.
-   ★«색 속성만» 적는다 — 크기·위치를 transition 하면 모바일 수축이 되돌아온다. */
-html.theming,html.theming *,html.theming *::before,html.theming *::after{transition:background-color 2s ease-in-out,border-color 2s ease-in-out,color 2s ease-in-out,fill 2s ease-in-out,stroke 2s ease-in-out,box-shadow 2s ease-in-out,outline-color 2s ease-in-out !important;}
+   바뀌는 0.8초 «동안만» 붙으므로 평소 hover 반응은 느려지지 않는다.
+   ★«색 속성만» 적는다 — 크기·위치를 transition 하면 모바일 수축이 되돌아온다.
+   ★★«글자색(color)만 0s» 인 것은 실수가 아니다. 통일하지 말 것.
+      글자는 어두움→밝음, 바탕은 밝음→어두움으로 가므로 둘을 함께 보간하면
+      «반드시» 한 번 같은 색이 된다 — 글자가 바탕에 녹아 사라진다.
+      2초로 했을 때 그 구간이 1,135ms 였다(운영자 신고). 시간을 줄여도 못 피한다:
+      2s·1s·0.6s·0.35s·0.2s 전부 최저 대비 1.00 이었다.
+      그래서 글자는 보간하지 않고, 바탕이 중간쯤 온 0.4초에 «한 번에» 바꾼다.
+      실측 최저 대비 2.21, 안 보이는 구간 0ms(색 전부 0.3초 보간은 222ms 였다). */
+html.theming,html.theming *,html.theming *::before,html.theming *::after{transition:background-color .8s ease-in-out,border-color .8s ease-in-out,fill .8s ease-in-out,stroke .8s ease-in-out,box-shadow .8s ease-in-out,outline-color .8s ease-in-out,color 0s linear .4s !important;}
 ::view-transition-group(root){animation:none;}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal;}
 ::view-transition-old(root){z-index:0;}
@@ -332,7 +339,7 @@ function softSwap(run){
   h.classList.add('theming');
   run();
   clearTimeout(softSwap._t);
-  softSwap._t=setTimeout(function(){h.classList.remove('theming');},2080);
+  softSwap._t=setTimeout(function(){h.classList.remove('theming');},880);
 }
 function listen(query,handler){if(query.addEventListener)query.addEventListener('change',handler);else if(query.addListener)query.addListener(handler);}
   listen(state.system,function(e){if(!state.manual)softSwap(function(){theme(e.matches?'dark':'light');});});
