@@ -108,6 +108,11 @@ nav .tgl:focus-visible{outline:2px solid var(--ink);outline-offset:3px;}
    바뀌면(모바일 주소창이 들락거릴 때가 대표적) 화면 전체가 줄었다 펴진다.
    2026-12-07 운영자가 모바일에서 신고 — 끄면 새 크기를 곧바로 쓴다.
    우리 물결은 ::view-transition-new(root) 의 clip-path 만 쓰므로 잃는 것이 없다. */
+/* ★ 물결을 생략하는 길에서 테마가 «물들듯» 바뀌게 한다(2026-12-08 운영자 요청 —
+   즉시 전환은 「너무 빠르게 모두가 바뀌어 눈이 아프다」).
+   바뀌는 2초 «동안만» 붙으므로 평소 hover 반응은 느려지지 않는다.
+   ★«색 속성만» 적는다 — 크기·위치를 transition 하면 모바일 수축이 되돌아온다. */
+html.theming,html.theming *,html.theming *::before,html.theming *::after{transition:background-color 2s ease-in-out,border-color 2s ease-in-out,color 2s ease-in-out,fill 2s ease-in-out,stroke 2s ease-in-out,box-shadow 2s ease-in-out,outline-color 2s ease-in-out !important;}
 ::view-transition-group(root){animation:none;}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal;}
 ::view-transition-old(root){z-index:0;}
@@ -328,7 +333,7 @@ nav .tgl:focus-visible{outline:2px solid var(--ink);outline-offset:3px;}
       var vis=window.visualViewport?visualViewport.height:innerHeight;
       return Math.abs(lv-vis)<2;
     }
-    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches||!viewportSteady()){apply();return;}
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches||!viewportSteady()){softSwap(apply);return;}
     var r=btn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
     var R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
     /* 가장자리를 사인파로 울렁이게 한 다각형 — 원보다 «물결»에 가깝다.
@@ -351,8 +356,17 @@ nav .tgl:focus-visible{outline:2px solid var(--ink);outline-offset:3px;}
         {duration:450,easing:'linear',pseudoElement:'::view-transition-new(root)'});
     }).catch(function(){});
    }
-  function listen(query,handler){if(query.addEventListener)query.addEventListener('change',handler);else if(query.addListener)query.addListener(handler);}
-  listen(state.system,function(e){if(!state.manual)theme(e.matches?'dark':'light');});
+  /* 테마를 «물들듯» 바꾼다. 색이 번지는 동안만 .theming 을 붙였다 뗀다.
+   물결(View Transitions)을 쓸 수 없거나 쓰면 안 되는 길에서만 부른다. */
+function softSwap(run){
+  var h=document.documentElement;
+  h.classList.add('theming');
+  run();
+  clearTimeout(softSwap._t);
+  softSwap._t=setTimeout(function(){h.classList.remove('theming');},2080);
+}
+function listen(query,handler){if(query.addEventListener)query.addEventListener('change',handler);else if(query.addListener)query.addListener(handler);}
+  listen(state.system,function(e){if(!state.manual)softSwap(function(){theme(e.matches?'dark':'light');});});
 })();
 </script>
 <script>
