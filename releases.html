@@ -56,6 +56,23 @@
   nav .navlinks a.on{color:var(--ink);}
   nav .navlinks a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px;}
   nav .tgl,nav .navtoggle{min-height:44px;min-width:44px;border:1px solid var(--mut);border-radius:4px;background:var(--canvas);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;}
+nav .tgl{min-width:72px;border-radius:999px;justify-content:flex-start;padding:0 6px;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+nav .tgl:focus-visible{outline:2px solid var(--ink);outline-offset:3px;}
+.tgl-stars{position:absolute;left:11px;top:50%;width:17px;height:17px;color:var(--mut);transform:translateY(-50%);opacity:0;transition:opacity .22s linear;pointer-events:none;}
+.tgl-stars svg{display:block;width:100%;height:100%;}
+.tgl[aria-pressed="true"] .tgl-stars{opacity:1;transition-delay:.3s;}
+.tgl-knob{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--canvas);display:flex;align-items:center;justify-content:center;position:relative;z-index:1;transform:translateX(0);transition:transform .42s cubic-bezier(.5,1.25,.75,1.25);}
+.tgl[aria-pressed="true"] .tgl-knob{transform:translateX(28px);}
+.tgl-knob svg{display:block;width:20px;height:20px;}
+.tgl-sun{transform-origin:center;transform:scale(1);transition:transform .4s cubic-bezier(.5,1.25,.75,1.25);}
+.tgl-beams{transform-origin:center;transform:rotate(0deg);opacity:1;transition:transform .45s cubic-bezier(.5,1.5,.75,1.25),opacity .4s cubic-bezier(.25,0,.3,1);}
+.tgl-mask>circle{transform:translateX(0);transition:transform .25s cubic-bezier(0,0,0,1);}
+@supports(cx:1px){.tgl-mask>circle{transform:none;cx:24;transition:cx .25s cubic-bezier(0,0,0,1);}}
+.tgl[aria-pressed="true"] .tgl-sun{transform:scale(1.12);transition-timing-function:cubic-bezier(.25,0,.3,1);transition-duration:.25s;}
+.tgl[aria-pressed="true"] .tgl-beams{transform:rotate(-25deg);opacity:0;transition-duration:.15s;}
+.tgl[aria-pressed="true"] .tgl-mask>circle{transform:translateX(-7px);transition-delay:.2s;transition-duration:.45s;}
+@supports(cx:1px){.tgl[aria-pressed="true"] .tgl-mask>circle{cx:17;transform:none;}}
+@media(prefers-reduced-motion:reduce){.tgl-knob,.tgl-sun,.tgl-beams,.tgl-mask>circle,.tgl-stars{transition:none!important;}}
   nav .btnP{height:auto;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:4px;background:var(--ink);color:var(--onink);font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:9px;}
   nav .btnP:hover{background:var(--ink);color:var(--onink);text-decoration:underline;text-underline-offset:4px;}
   nav .dl-ico{display:none;}
@@ -109,7 +126,7 @@
 <nav><div class="wrap navrow">
   <a class="brand" href="/"><img src="assets/icon-256.png" width="26" height="26" alt="PlanB Calendar 아이콘"><span>PlanB Calendar</span></a>
   <div class="navlinks" id="navLinks"><a href="/#services">연동</a><a href="/#features">기능</a><a href="/#faq">FAQ</a><a href="/blog/">블로그</a><a href="releases.html">릴리스노트</a><a href="bug-report.html">버그 신고</a><a href="support.html">응원하기</a></div>
-  <button class="tgl" id="themeBtn" hidden aria-pressed="false" aria-label="라이트/다크 전환">◐</button>
+  <!-- 해 아이콘 기하: Feather Icons (MIT) Copyright (c) 2013-2023 Cole Bemis --><button class="tgl" id="themeBtn" hidden aria-pressed="false" aria-label="라이트/다크 전환"><span class="tgl-stars" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="9" r="1.5"/><circle cx="12.5" cy="5" r="1.1"/><circle cx="17.5" cy="12.5" r="1.3"/></svg></span><span class="tgl-knob"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><mask class="tgl-mask" id="planbMoonMask"><rect x="0" y="0" width="100%" height="100%" fill="#fff"/><circle cx="24" cy="10" r="6" fill="#000"/></mask><circle class="tgl-sun" cx="12" cy="12" r="6" fill="currentColor" mask="url(#planbMoonMask)"/><g class="tgl-beams" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></g></svg></span></button>
   <a class="btn btnP" href="https://github.com/planbcalendar/planbcalendar.github.io/releases/latest/download/PlanB-Calendar-Setup.exe" aria-label="다운로드"><svg class="dl-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span class="dl-txt">다운로드</span></a><button class="navtoggle" id="navBtn" hidden aria-controls="navLinks" aria-expanded="false" aria-label="메뉴">☰</button>
 </div></nav>
 
