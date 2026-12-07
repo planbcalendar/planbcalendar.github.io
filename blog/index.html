@@ -79,6 +79,10 @@ nav .tgl:focus-visible{outline:2px solid var(--ink);outline-offset:3px;}
 .tgl[aria-pressed="true"] .tgl-mask>circle{transform:translateX(-7px);transition-delay:.2s;transition-duration:.45s;}
 @supports(cx:1px){.tgl[aria-pressed="true"] .tgl-mask>circle{cx:17;transform:none;}}
 @media(prefers-reduced-motion:reduce){.tgl-knob,.tgl-sun,.tgl-beams,.tgl-mask>circle,.tgl-stars{transition:none!important;}}
+/* 테마를 바꾸면 새 화면이 스위치 자리에서 번져 나온다. 원을 키우는 쪽은 JS 다. */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal;}
+::view-transition-old(root){z-index:0;}
+::view-transition-new(root){z-index:1;}
   nav .btnP{height:auto;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:4px;background:var(--ink);color:var(--onink);font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:9px;}
   nav .btnP:hover{background:var(--ink);color:var(--onink);text-decoration:underline;text-underline-offset:4px;}
   nav .dl-ico{display:none;}
@@ -229,9 +233,38 @@ nav .tgl:focus-visible{outline:2px solid var(--ink);outline-offset:3px;}
   function theme(t){html.setAttribute('data-theme',t);btn.setAttribute('aria-pressed',String(t==='dark'));}
   theme(html.getAttribute('data-theme'));btn.hidden=false;
   btn.addEventListener('click',function(){
-    state.manual=html.getAttribute('data-theme')==='dark'?'light':'dark';theme(state.manual);
-    try{localStorage.setItem('planb_theme',state.manual);}catch(e){}
-  });
+    state.manual=html.getAttribute('data-theme')==='dark'?'light':'dark';themeRipple(state.manual);
+   });
+   /* ── 물결 전환 ──
+      테마를 바꾸는 «모든 일»을 startViewTransition 콜백 «안»에서 한다. 그래야
+      한 장으로 같이 찍혀 그림까지 물결을 따라 바뀐다. 원 중심은 스위치 가운데,
+      반지름은 가장 먼 화면 꼭지점까지. 못 쓰는 브라우저와 애니메이션을 끈 분은
+      «즉시 전환»으로 떨어진다 — 물결이 없어도 테마는 반드시 바뀌어야 한다. */
+   function themeRipple(next){
+    var apply=function(){theme(next);try{localStorage.setItem('planb_theme',next);}catch(e){}};
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches){apply();return;}
+    var r=btn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+    var R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    /* 가장자리를 사인파로 울렁이게 한 다각형 — 원보다 «물결»에 가깝다.
+       진폭은 처음·끝에서 0 이다. 점에서 시작해 «깨끗한 원»으로 끝나므로
+       전환이 끝났을 때 덮이지 않은 틈이 남지 않는다 — 여기가 제일 위험한 자리였다.
+       가속은 프레임의 반지름에 직접 넣으므로 easing 은 linear 다. */
+    var AMP=20, K=6, N=72, M=24, frames=[];
+    for(var m=0;m<M;m++){
+      var p=m/(M-1), e=p<0.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+      var rr=e*(R+AMP), a=AMP*Math.sin(Math.PI*p), pts=[];
+      for(var n=0;n<N;n++){
+        var th=n/N*Math.PI*2, q=rr+a*Math.sin(K*th);
+        pts.push((x+q*Math.cos(th)).toFixed(1)+'px '+(y+q*Math.sin(th)).toFixed(1)+'px');
+      }
+      frames.push({clipPath:'polygon('+pts.join(',')+')'});
+    }
+    document.startViewTransition(apply).ready.then(function(){
+      document.documentElement.animate(
+        frames,
+        {duration:450,easing:'linear',pseudoElement:'::view-transition-new(root)'});
+    }).catch(function(){});
+   }
   function listen(query,handler){if(query.addEventListener)query.addEventListener('change',handler);else if(query.addListener)query.addListener(handler);}
   listen(state.system,function(e){if(!state.manual)theme(e.matches?'dark':'light');});
 })();

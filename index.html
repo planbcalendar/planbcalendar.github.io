@@ -120,6 +120,21 @@ nav .tgl:focus-visible{outline:2px solid var(--ink);outline-offset:3px;}
 .tgl[aria-pressed="true"] .tgl-mask>circle{transform:translateX(-7px);transition-delay:.2s;transition-duration:.45s;}
 @supports(cx:1px){.tgl[aria-pressed="true"] .tgl-mask>circle{cx:17;transform:none;}}
 @media(prefers-reduced-motion:reduce){.tgl-knob,.tgl-sun,.tgl-beams,.tgl-mask>circle,.tgl-stars{transition:none!important;}}
+/* 테마 토글 안내 풍선말. nav 가 sticky(=배치된 요소)라 그 안에서 절대배치한다. */
+.tiptheme{position:absolute;z-index:30;display:flex;align-items:center;gap:2px;background:var(--ink);color:var(--canvas);border-radius:10px;padding:2px 2px 2px 4px;box-shadow:0 6px 20px rgba(0,0,0,.22);font-size:13px;line-height:1.3;white-space:nowrap;}
+.tiptheme[hidden]{display:none;}
+.tiptheme-arrow{position:absolute;top:-5px;width:10px;height:10px;background:var(--ink);transform:translateX(-50%) rotate(45deg);border-radius:2px;}
+.tiptheme-go,.tiptheme-x{font:inherit;color:inherit;background:none;border:0;cursor:pointer;border-radius:8px;padding:7px 8px;}
+.tiptheme-x{padding:7px 9px;font-size:15px;line-height:1;opacity:.7;}
+.tiptheme-go:hover,.tiptheme-x:hover{background:rgba(127,127,127,.28);}
+.tiptheme-go:focus-visible,.tiptheme-x:focus-visible{outline:2px solid var(--canvas);outline-offset:-2px;}
+@keyframes tipin{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:none;}}
+.tiptheme{animation:tipin .28s cubic-bezier(.25,0,.3,1);}
+@media(prefers-reduced-motion:reduce){.tiptheme{animation:none;}}
+/* 테마를 바꾸면 새 화면이 스위치 자리에서 번져 나온다. 원을 키우는 쪽은 JS 다. */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal;}
+::view-transition-old(root){z-index:0;}
+::view-transition-new(root){z-index:1;}
 .btnP,.btnBig{min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:4px;background:var(--ink);color:var(--onink);font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:9px;}
 .btnP:hover,.btnBig:hover{text-decoration:underline;text-underline-offset:4px;}
 .dl-ico{display:none;}
@@ -291,7 +306,7 @@ html.lb-open,html.lb-open body{overflow:hidden;}
   <div class="navlinks" id="navLinks"><a href="#services">연동</a><a href="#features">기능</a><a href="#faq">FAQ</a><a href="blog/">블로그</a><a href="releases.html">릴리스노트</a><a href="bug-report.html">버그 신고</a><a href="support.html">응원하기</a></div>
   <!-- 해 아이콘 기하: Feather Icons (MIT) Copyright (c) 2013-2023 Cole Bemis --><button class="tgl" id="themeBtn" hidden aria-pressed="false" aria-label="라이트/다크 전환"><span class="tgl-stars" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="9" r="1.5"/><circle cx="12.5" cy="5" r="1.1"/><circle cx="17.5" cy="12.5" r="1.3"/></svg></span><span class="tgl-knob"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><mask class="tgl-mask" id="planbMoonMask"><rect x="0" y="0" width="100%" height="100%" fill="#fff"/><circle cx="24" cy="10" r="6" fill="#000"/></mask><circle class="tgl-sun" cx="12" cy="12" r="6" fill="currentColor" mask="url(#planbMoonMask)"/><g class="tgl-beams" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></g></svg></span></button>
   <a class="btn btnP" href="https://github.com/planbcalendar/planbcalendar.github.io/releases/latest/download/PlanB-Calendar-Setup.exe" aria-label="다운로드"><svg class="dl-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span class="dl-txt">다운로드</span></a><button class="navtoggle" id="navBtn" hidden aria-controls="navLinks" aria-expanded="false" aria-label="메뉴">☰</button>
-</div></nav>
+</div><div class="tiptheme" id="themeTip" hidden><span class="tiptheme-arrow" aria-hidden="true"></span><button type="button" class="tiptheme-go" id="themeTipGo"></button><button type="button" class="tiptheme-x" id="themeTipX" aria-label="안내 닫기">&times;</button></div></nav>
 
 <header class="hero"><div class="wrap">
   <div class="hero-copy">
@@ -354,7 +369,7 @@ html.lb-open,html.lb-open body{overflow:hidden;}
         <div><b>·</b> 일정마다 색 지정, 이름 붙이기</div>
       </div>
     </div>
-    <div class="shot"><a href="assets/screenshots/create.jpg"><img src="assets/screenshots/create.jpg" srcset="assets/screenshots/create-1360.jpg 1360w, assets/screenshots/create.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 770px" alt="새 일정 만들기 화면 — 왼쪽 패널에 제목, 장소 또는 웹미팅 URL, 하루 종일 토글, 일시, 참석자, 캘린더, 알림, 메모 입력란과 저장 버튼. 오른쪽은 하루 일정이 시간대별로 놓인 일 뷰" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
+    <div class="shot"><a href="assets/screenshots/create.jpg" data-shot="create"><picture><source class="shot-dark" srcset="assets/screenshots/create-dark-1360.jpg 1360w, assets/screenshots/create-dark.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 770px" media="not all"><img src="assets/screenshots/create.jpg" srcset="assets/screenshots/create-1360.jpg 1360w, assets/screenshots/create.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 770px" alt="새 일정 만들기 화면 — 왼쪽 패널에 제목, 장소 또는 웹미팅 URL, 하루 종일 토글, 일시, 참석자, 캘린더, 알림, 메모 입력란과 저장 버튼. 오른쪽은 하루 일정이 시간대별로 놓인 일 뷰" width="2720" height="1760" loading="lazy" decoding="async"></picture></a></div>
   </div>
 
   <div class="row2 feature-step">
@@ -369,7 +384,7 @@ html.lb-open,html.lb-open body{overflow:hidden;}
         <div><b>·</b> 색상별로 모아 보는 필터</div>
       </div>
     </div>
-    <div class="shot"><a href="assets/screenshots/account.jpg"><img src="assets/screenshots/account.jpg" srcset="assets/screenshots/account-1360.jpg 1360w, assets/screenshots/account.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 770px" alt="설정 계정 화면 — Microsoft·Google·Apple 연결 타일과 연결된 계정 목록, 각 계정 색상과 표시 설정" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
+    <div class="shot"><a href="assets/screenshots/account.jpg" data-shot="account"><picture><source class="shot-dark" srcset="assets/screenshots/account-dark-1360.jpg 1360w, assets/screenshots/account-dark.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 770px" media="not all"><img src="assets/screenshots/account.jpg" srcset="assets/screenshots/account-1360.jpg 1360w, assets/screenshots/account.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 770px" alt="설정 계정 화면 — Microsoft·Google·Apple 연결 타일과 연결된 계정 목록, 각 계정 색상과 표시 설정" width="2720" height="1760" loading="lazy" decoding="async"></picture></a></div>
   </div>
 
   <div class="row2 feature-step">
@@ -383,7 +398,7 @@ html.lb-open,html.lb-open body{overflow:hidden;}
         <div><b>·</b> 웹미팅이면 바로 참여 버튼</div>
       </div>
     </div>
-    <div class="shot"><a href="assets/screenshots/detail-map.jpg"><img src="assets/screenshots/detail-map.jpg" srcset="assets/screenshots/detail-map-1360.jpg 1360w, assets/screenshots/detail-map.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 770px" alt="일정 상세 화면 — 지도에 집에서 여의도 IFC몰까지 가는 경로와 51분·21.5km·택시 21,400원, 아래 시간·장소·알림·메모" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
+    <div class="shot"><a href="assets/screenshots/detail-map.jpg" data-shot="detail-map"><picture><source class="shot-dark" srcset="assets/screenshots/detail-map-dark-1360.jpg 1360w, assets/screenshots/detail-map-dark.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 770px" media="not all"><img src="assets/screenshots/detail-map.jpg" srcset="assets/screenshots/detail-map-1360.jpg 1360w, assets/screenshots/detail-map.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 770px" alt="일정 상세 화면 — 지도에 집에서 여의도 IFC몰까지 가는 경로와 51분·21.5km·택시 21,400원, 아래 시간·장소·알림·메모" width="2720" height="1760" loading="lazy" decoding="async"></picture></a></div>
   </div>
 
   <div class="row2 feature-step">
@@ -398,7 +413,7 @@ html.lb-open,html.lb-open body{overflow:hidden;}
         <div><b>·</b> <b>10분 미루기</b> 등 스누즈</div>
       </div>
     </div>
-    <div class="shot"><a href="assets/screenshots/toast-inapp.jpg"><img src="assets/screenshots/toast-inapp.jpg" srcset="assets/screenshots/toast-inapp-1360.jpg 1360w, assets/screenshots/toast-inapp.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 770px" alt="월 뷰 우측 하단에 뜬 두 개의 알림 토스트 — 위: 투자자 미팅 15분 후 시작 일정 알림, 아래: 지금 출발하세요 자동차 28분 출발 알림에 길찾기·열기·10분 미루기 버튼" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
+    <div class="shot"><a href="assets/screenshots/toast-inapp.jpg" data-shot="toast-inapp"><picture><source class="shot-dark" srcset="assets/screenshots/toast-inapp-dark-1360.jpg 1360w, assets/screenshots/toast-inapp-dark.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 770px" media="not all"><img src="assets/screenshots/toast-inapp.jpg" srcset="assets/screenshots/toast-inapp-1360.jpg 1360w, assets/screenshots/toast-inapp.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 770px" alt="월 뷰 우측 하단에 뜬 두 개의 알림 토스트 — 위: 투자자 미팅 15분 후 시작 일정 알림, 아래: 지금 출발하세요 자동차 28분 출발 알림에 길찾기·열기·10분 미루기 버튼" width="2720" height="1760" loading="lazy" decoding="async"></picture></a></div>
   </div>
 
   </div>
@@ -414,8 +429,8 @@ html.lb-open,html.lb-open body{overflow:hidden;}
   <p class="lead">겹치는 일정도 창 크기에 맞춰 알아서 정리됩니다.</p>
   <div class="grid view-gallery">
     <div class="shot"><a href="assets/screenshots/month-light.jpg"><img src="assets/screenshots/month-light.jpg" srcset="assets/screenshots/month-light-1360.jpg 1360w, assets/screenshots/month-light.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 1190px" alt="월 뷰 라이트 테마" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
-    <div class="shot"><a href="assets/screenshots/week.jpg"><img src="assets/screenshots/week.jpg" srcset="assets/screenshots/week-1360.jpg 1360w, assets/screenshots/week.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 47vw, 582px" alt="주간 뷰 — 요일별 시간 그리드에 일정 카드" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
-    <div class="shot"><a href="assets/screenshots/day.jpg"><img src="assets/screenshots/day.jpg" srcset="assets/screenshots/day-1360.jpg 1360w, assets/screenshots/day.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 47vw, 582px" alt="일 뷰 — 하루 시간대별 일정" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
+    <div class="shot"><a href="assets/screenshots/week.jpg" data-shot="week"><picture><source class="shot-dark" srcset="assets/screenshots/week-dark-1360.jpg 1360w, assets/screenshots/week-dark.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 47vw, 582px" media="not all"><img src="assets/screenshots/week.jpg" srcset="assets/screenshots/week-1360.jpg 1360w, assets/screenshots/week.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 47vw, 582px" alt="주간 뷰 — 요일별 시간 그리드에 일정 카드" width="2720" height="1760" loading="lazy" decoding="async"></picture></a></div>
+    <div class="shot"><a href="assets/screenshots/day.jpg" data-shot="day"><picture><source class="shot-dark" srcset="assets/screenshots/day-dark-1360.jpg 1360w, assets/screenshots/day-dark.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 47vw, 582px" media="not all"><img src="assets/screenshots/day.jpg" srcset="assets/screenshots/day-1360.jpg 1360w, assets/screenshots/day.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 47vw, 582px" alt="일 뷰 — 하루 시간대별 일정" width="2720" height="1760" loading="lazy" decoding="async"></picture></a></div>
   </div>
 
   <div class="row2">
@@ -423,7 +438,7 @@ html.lb-open,html.lb-open body{overflow:hidden;}
       <h3 class="disp">계정별로 칸을 나눠, 시간 단위로</h3>
       <p>회사·개인·가족 캘린더를 칸으로 나눠 나란히 둡니다. 같은 시각에 어느 계정이 비었는지 바로 보여서, 시간 단위로 하루를 맞출 때 좋습니다.</p>
     </div>
-    <div class="shot"><a href="assets/screenshots/sbs-day.jpg"><img src="assets/screenshots/sbs-day.jpg" srcset="assets/screenshots/sbs-day-1360.jpg 1360w, assets/screenshots/sbs-day.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 1190px" alt="계정별 나란히 보기 — 업무·개인·내 캘린더·가족 네 칸이 시간 그리드에 나란히 놓여, 같은 시각 각 계정의 일정이 한 화면에 보이는 화면" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
+    <div class="shot"><a href="assets/screenshots/sbs-day.jpg" data-shot="sbs-day"><picture><source class="shot-dark" srcset="assets/screenshots/sbs-day-dark-1360.jpg 1360w, assets/screenshots/sbs-day-dark.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 1190px" media="not all"><img src="assets/screenshots/sbs-day.jpg" srcset="assets/screenshots/sbs-day-1360.jpg 1360w, assets/screenshots/sbs-day.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 1190px" alt="계정별 나란히 보기 — 업무·개인·내 캘린더·가족 네 칸이 시간 그리드에 나란히 놓여, 같은 시각 각 계정의 일정이 한 화면에 보이는 화면" width="2720" height="1760" loading="lazy" decoding="async"></picture></a></div>
   </div>
 
   <div class="row2 rev">
@@ -431,7 +446,7 @@ html.lb-open,html.lb-open body{overflow:hidden;}
       <h3 class="disp">하루가 꽉 차도 한눈에</h3>
       <p>일정이 많은 날은 "+N개 더"를 누르면 그날 전체가 펼쳐집니다. 화면을 옮기지 않아도 됩니다.</p>
     </div>
-    <div class="shot"><a href="assets/screenshots/day-peek.jpg"><img src="assets/screenshots/day-peek.jpg" srcset="assets/screenshots/day-peek-1360.jpg 1360w, assets/screenshots/day-peek.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 1190px" alt="월 뷰에서 특정 날짜의 +N개 더를 눌러 그날의 모든 일정을 팝오버로 펼쳐 보여주는 화면" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
+    <div class="shot"><a href="assets/screenshots/day-peek.jpg" data-shot="day-peek"><picture><source class="shot-dark" srcset="assets/screenshots/day-peek-dark-1360.jpg 1360w, assets/screenshots/day-peek-dark.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 1190px" media="not all"><img src="assets/screenshots/day-peek.jpg" srcset="assets/screenshots/day-peek-1360.jpg 1360w, assets/screenshots/day-peek.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 1190px" alt="월 뷰에서 특정 날짜의 +N개 더를 눌러 그날의 모든 일정을 팝오버로 펼쳐 보여주는 화면" width="2720" height="1760" loading="lazy" decoding="async"></picture></a></div>
   </div>
 </div></section>
 
@@ -529,15 +544,97 @@ html.lb-open,html.lb-open body{overflow:hidden;}
  var html=document.documentElement, button=document.getElementById('themeBtn');
  var state=window.planbTheme||{manual:null,system:window.matchMedia('(prefers-color-scheme: dark)')};
  var darkSource=document.getElementById('heroDark');
+ var shotDarks=[].slice.call(document.querySelectorAll('source.shot-dark')),
+     shotLinks=[].slice.call(document.querySelectorAll('a[data-shot]'));
  function theme(t){
    html.setAttribute('data-theme',t);button.setAttribute('aria-pressed',String(t==='dark'));
    darkSource.media=t==='dark'?'all':'not all';document.getElementById('heroImageLink').href='assets/screenshots/month-'+t+'.jpg';
+   /* 기능 스샷 8장도 같이 뒤집는다 — 안 그러면 다크에서 그 자리만 하얗게 남는다 */
+   shotDarks.forEach(function(x){x.media=t==='dark'?'all':'not all';});
+   shotLinks.forEach(function(a){a.href='assets/screenshots/'+a.dataset.shot+(t==='dark'?'-dark':'')+'.jpg';});
  }
+ /* 반대 테마 히어로를 미리 받아 둔다 — 안 받아 두면 물결 첫 프레임에 빈 그림이 찍힌다 */
+ addEventListener('load',function(){
+   var o=html.getAttribute('data-theme')==='dark'?'light':'dark',i=new Image();
+   i.srcset='assets/screenshots/month-'+o+'-1360.jpg 1360w, assets/screenshots/month-'+o+'.jpg 2720w';
+   i.sizes='(max-width:900px) 92vw, 1100px';
+   i.src='assets/screenshots/month-'+o+'-1360.jpg';
+ });
  theme(html.getAttribute('data-theme'));button.hidden=false;
  button.addEventListener('click',function(){
-   state.manual=html.getAttribute('data-theme')==='dark'?'light':'dark';theme(state.manual);
-   try{localStorage.setItem('planb_theme',state.manual);}catch(e){}
- });
+   state.manual=html.getAttribute('data-theme')==='dark'?'light':'dark';themeRipple(state.manual);
+  });
+  /* ── 물결 전환 ──
+     테마를 바꾸는 «모든 일»을 startViewTransition 콜백 «안»에서 한다. 그래야
+     한 장으로 같이 찍혀 그림까지 물결을 따라 바뀐다. 원 중심은 스위치 가운데,
+     반지름은 가장 먼 화면 꼭지점까지. 못 쓰는 브라우저와 애니메이션을 끈 분은
+     «즉시 전환»으로 떨어진다 — 물결이 없어도 테마는 반드시 바뀌어야 한다. */
+  function themeRipple(next){
+   var apply=function(){theme(next);try{localStorage.setItem('planb_theme',next);}catch(e){}};
+   if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches){apply();return;}
+   var r=button.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+   var R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+   /* 가장자리를 사인파로 울렁이게 한 다각형 — 원보다 «물결»에 가깝다.
+      진폭은 처음·끝에서 0 이다. 점에서 시작해 «깨끗한 원»으로 끝나므로
+      전환이 끝났을 때 덮이지 않은 틈이 남지 않는다 — 여기가 제일 위험한 자리였다.
+      가속은 프레임의 반지름에 직접 넣으므로 easing 은 linear 다. */
+   var AMP=20, K=6, N=72, M=24, frames=[];
+   for(var m=0;m<M;m++){
+     var p=m/(M-1), e=p<0.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+     var rr=e*(R+AMP), a=AMP*Math.sin(Math.PI*p), pts=[];
+     for(var n=0;n<N;n++){
+       var th=n/N*Math.PI*2, q=rr+a*Math.sin(K*th);
+       pts.push((x+q*Math.cos(th)).toFixed(1)+'px '+(y+q*Math.sin(th)).toFixed(1)+'px');
+     }
+     frames.push({clipPath:'polygon('+pts.join(',')+')'});
+   }
+   document.startViewTransition(apply).ready.then(function(){
+     document.documentElement.animate(
+       frames,
+       {duration:450,easing:'linear',pseudoElement:'::view-transition-new(root)'});
+   }).catch(function(){});
+  }
+ /* ── 테마 토글 안내 풍선말 ──────────────────────────────────────────────
+    사이트는 OS 설정을 따라가므로 «현재의 반대»를 권한다 — 이미 다크인 사람에게
+    「다크도 보세요」라고 하면 거짓말이다. 한 번 닫으면 다시 뜨지 않는다. */
+ (function(){
+   var tip=document.getElementById('themeTip');
+   if(!tip) return;
+   var go=document.getElementById('themeTipGo'), x=document.getElementById('themeTipX'),
+       arrow=tip.querySelector('.tiptheme-arrow'), nav=document.querySelector('nav'), timer=null;
+   function word(){
+     var dark=html.getAttribute('data-theme')==='dark';
+     go.textContent=(dark?'라이트':'다크')+' 모드도 확인해 보세요';
+   }
+   function place(){
+     var r=button.getBoundingClientRect(), n=nav.getBoundingClientRect(), w=tip.offsetWidth;
+     var cx=r.left+r.width/2;
+     var left=Math.min(Math.max(cx-w/2, 8), innerWidth-w-8);
+     tip.style.left=(left-n.left)+'px';
+     tip.style.top=(r.bottom-n.top+10)+'px';
+     arrow.style.left=(cx-left)+'px';
+   }
+   function close(){
+     if(tip.hidden) return;
+     tip.hidden=true; clearTimeout(timer);
+     removeEventListener('resize',place);
+     try{localStorage.setItem('planb_tip_theme','1');}catch(e){}
+   }
+   try{ if(localStorage.getItem('planb_tip_theme')) return; }catch(e){}
+   /* 토글이 아직 숨어 있을 수 있으니 조금 기다렸다 띄운다 */
+   setTimeout(function(){
+     if(button.hidden) return;
+     word(); tip.hidden=false; place();
+     addEventListener('resize',place);
+     timer=setTimeout(close,10000);
+   },1500);
+   go.addEventListener('click',function(){ close(); button.click(); });
+   x.addEventListener('click',close);
+   button.addEventListener('click',close);
+   document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+   /* OS 테마가 도중에 바뀌면 글자도 따라 바뀐다 */
+   listen(state.system,function(){ if(!tip.hidden) word(); });
+ })();
  function listen(query,handler){if(query.addEventListener)query.addEventListener('change',handler);else if(query.addListener)query.addListener(handler);}
  listen(state.system,function(e){if(!state.manual)theme(e.matches?'dark':'light');});
  var menu=document.getElementById('navBtn'), links=document.getElementById('navLinks');
