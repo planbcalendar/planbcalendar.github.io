@@ -78,10 +78,10 @@
 :root{
   /* 스크린샷 액자 전용 토큰. 본문 구분선 --line 과 분리해 둔다 —
      --line(1.30:1)은 사진 경계를 드러내기엔 너무 옅었다(2026-12-02 실측). */
-  --shot-edge:#8A8A8A; --shot-mat:#F5F5F5;
+  --shot-edge:#8A8A8A; --shot-mat:#F5F5F5; --shot-wait:rgba(0,0,0,.09);
 color-scheme:light;--ink:#0F0F0F;--body:#3A3A3A;--mut:#6B6B6B;--line:#E2E2E2;--canvas:#FFFFFF;--onink:#FFFFFF;}
 html[data-theme="dark"]{
-  --shot-edge:#707070; --shot-mat:#1B1B1B;
+  --shot-edge:#707070; --shot-mat:#1B1B1B; --shot-wait:rgba(255,255,255,.10);
 color-scheme:dark;--ink:#F5F5F5;--body:#C8C8C8;--mut:#949494;--line:#2A2A2A;--canvas:#0B0B0B;--onink:#0B0B0B;}
 *{box-sizing:border-box;margin:0;}
 [hidden]{display:none!important;}
@@ -149,6 +149,12 @@ h1{font-size:clamp(32px,4.4vw,56px);line-height:1.16;max-width:18ch;}
 .stage .frame,.shot a{display:block;}
 .stage .frame:focus-within,.shot:focus-within{outline:3px solid var(--ink);outline-offset:3px;}
 .stage picture,.stage img,.shot img{width:100%;height:auto;display:block;}
+/* 테마를 바꾸면 사진을 새로 받는다. 도착할 때까지 그 자리에 옅은 띠를 흘려
+   「비었다」가 아니라 「오는 중」으로 읽히게 한다. 0.25초 늦게 시작하므로
+   이미 받아 둔 사진에서는 눈에 띄기 전에 끝난다. */
+.shot img.waiting{background-image:linear-gradient(100deg,transparent 18%,var(--shot-wait) 42%,var(--shot-wait) 58%,transparent 82%);background-repeat:no-repeat;background-size:230% 100%;animation:shotwait 1.15s linear .25s infinite backwards;}
+@keyframes shotwait{from{background-position:145% 0;}to{background-position:-45% 0;}}
+@media(prefers-reduced-motion:reduce){.shot img.waiting{animation:none;background-image:linear-gradient(var(--shot-wait),var(--shot-wait));}}
 section.blk{padding:96px 0;border-top:1px solid var(--line);}
 h2{font-size:clamp(28px,3.5vw,44px);line-height:1.24;max-width:28ch;}
 .lead{color:var(--body);max-width:64ch;margin-top:18px;margin-bottom:48px;font-size:17px;}
@@ -326,7 +332,7 @@ html.lb-open,html.lb-open body{overflow:hidden;}
   </div>
   </div>
 
-  <div class="stage"><a class="frame" id="heroImageLink" href="assets/screenshots/month-light.jpg"><picture>
+  <div class="stage"><a class="frame monthlink" id="heroImageLink" href="assets/screenshots/month-light.jpg"><picture>
     <source id="heroDark" srcset="assets/screenshots/month-dark-1360.jpg 1360w, assets/screenshots/month-dark.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 1190px" media="not all">
     <script>(function(){var dark=document.documentElement.getAttribute('data-theme')==='dark';document.getElementById('heroDark').media=dark?'all':'not all';document.getElementById('heroImageLink').href='assets/screenshots/month-'+(dark?'dark':'light')+'.jpg';})();</script>
     <img id="heroImg" src="assets/screenshots/month-light.jpg" srcset="assets/screenshots/month-light-1360.jpg 1360w, assets/screenshots/month-light.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 1190px" width="2720" height="1760" fetchpriority="high" decoding="async" alt="PlanB Calendar 월 뷰 — 좌측 사이드바에 미니 달력·캘린더 목록·할 일, 우측에 색상별 일정이 채워진 월간 그리드">
@@ -428,7 +434,12 @@ html.lb-open,html.lb-open body{overflow:hidden;}
   <div class="k">보기 방식</div>
   <p class="lead">겹치는 일정도 창 크기에 맞춰 알아서 정리됩니다.</p>
   <div class="grid view-gallery">
-    <div class="shot"><a href="assets/screenshots/month-light.jpg"><img src="assets/screenshots/month-light.jpg" srcset="assets/screenshots/month-light-1360.jpg 1360w, assets/screenshots/month-light.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 1190px" alt="월 뷰 라이트 테마" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
+    <div class="shot"><a class="monthlink" href="assets/screenshots/month-light.jpg">
+<picture>
+<source class="shot-dark" srcset="assets/screenshots/month-dark-1360.jpg 1360w, assets/screenshots/month-dark.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 1190px" media="not all">
+<img src="assets/screenshots/month-light.jpg" srcset="assets/screenshots/month-light-1360.jpg 1360w, assets/screenshots/month-light.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 1190px" alt="월 뷰 — 한 달 일정을 한 화면에" width="2720" height="1760" loading="lazy" decoding="async">
+</picture>
+</a></div>
     <div class="shot"><a href="assets/screenshots/week.jpg" data-shot="week"><picture><source class="shot-dark" srcset="assets/screenshots/week-dark-1360.jpg 1360w, assets/screenshots/week-dark.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 47vw, 582px" media="not all"><img src="assets/screenshots/week.jpg" srcset="assets/screenshots/week-1360.jpg 1360w, assets/screenshots/week.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 47vw, 582px" alt="주간 뷰 — 요일별 시간 그리드에 일정 카드" width="2720" height="1760" loading="lazy" decoding="async"></picture></a></div>
     <div class="shot"><a href="assets/screenshots/day.jpg" data-shot="day"><picture><source class="shot-dark" srcset="assets/screenshots/day-dark-1360.jpg 1360w, assets/screenshots/day-dark.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 47vw, 582px" media="not all"><img src="assets/screenshots/day.jpg" srcset="assets/screenshots/day-1360.jpg 1360w, assets/screenshots/day.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 47vw, 582px" alt="일 뷰 — 하루 시간대별 일정" width="2720" height="1760" loading="lazy" decoding="async"></picture></a></div>
   </div>
@@ -544,13 +555,29 @@ html.lb-open,html.lb-open body{overflow:hidden;}
  var html=document.documentElement, button=document.getElementById('themeBtn');
  var state=window.planbTheme||{manual:null,system:window.matchMedia('(prefers-color-scheme: dark)')};
  var darkSource=document.getElementById('heroDark');
+ var monthLinks=[].slice.call(document.querySelectorAll('a.monthlink'));
  var shotDarks=[].slice.call(document.querySelectorAll('source.shot-dark')),
      shotLinks=[].slice.call(document.querySelectorAll('a[data-shot]'));
  function theme(t){
    html.setAttribute('data-theme',t);button.setAttribute('aria-pressed',String(t==='dark'));
-   darkSource.media=t==='dark'?'all':'not all';document.getElementById('heroImageLink').href='assets/screenshots/month-'+t+'.jpg';
+   darkSource.media=t==='dark'?'all':'not all';
+   /* 월 뷰만 쌍 이름이 month-light/month-dark 라 아래 «-dark 붙이기» 규칙 밖이다 */
+   monthLinks.forEach(function(a){a.href='assets/screenshots/month-'+t+'.jpg';});
    /* 기능 스샷 8장도 같이 뒤집는다 — 안 그러면 다크에서 그 자리만 하얗게 남는다 */
    shotDarks.forEach(function(x){x.media=t==='dark'?'all':'not all';});
+   /* 바뀐 사진이 «도착할 때까지» 그 자리를 기다리는 중으로 표시한다.
+      다음 프레임에 묻는 이유: media 를 바꾼 직후에는 아직 옛 사진이 complete 라
+      「받을 게 없다」고 잘못 읽는다. */
+   requestAnimationFrame(function(){
+     shotDarks.forEach(function(sd){
+       var img=sd.parentNode.querySelector('img'); if(!img) return;
+       if(img.complete&&img.naturalWidth>0) return;     /* 이미 받아 둔 것 */
+       img.classList.add('waiting');
+       var done=function(){img.classList.remove('waiting');};
+       img.addEventListener('load',done,{once:true});
+       img.addEventListener('error',done,{once:true});
+     });
+   });
    shotLinks.forEach(function(a){a.href='assets/screenshots/'+a.dataset.shot+(t==='dark'?'-dark':'')+'.jpg';});
  }
  /* 반대 테마 히어로를 미리 받아 둔다 — 안 받아 두면 물결 첫 프레임에 빈 그림이 찍힌다 */
@@ -559,6 +586,24 @@ html.lb-open,html.lb-open body{overflow:hidden;}
    i.srcset='assets/screenshots/month-'+o+'-1360.jpg 1360w, assets/screenshots/month-'+o+'.jpg 2720w';
    i.sizes='(max-width:900px) 92vw, 1100px';
    i.src='assets/screenshots/month-'+o+'-1360.jpg';
+ });
+ /* 토글에 손이 오면 «지금 보이는» 사진의 반대 테마판을 미리 받아 둔다.
+    안 받아 두면 바꾸는 순간 그 자리가 비었다가 돌아와서 화면이 흔들려 보인다
+    (2026-12-07 라이브 실측: 보이던 5장 중 4장이 빔). 아홉 장을 다 받으면
+    1.1MB 라, 보이는 것만 받는다 — 대부분은 토글을 누르지도 않는다. */
+ function warmShots(){
+   var dark=html.getAttribute('data-theme')==='dark';
+   shotDarks.forEach(function(sd){
+     var img=sd.parentNode.querySelector('img'); if(!img) return;
+     var r=img.getBoundingClientRect();
+     if(r.bottom<-innerHeight||r.top>innerHeight*2) return;
+     var pre=new Image();
+     pre.sizes=sd.sizes;
+     pre.srcset=dark?img.srcset:sd.srcset;   /* srcset 을 넣는 순간 받기 시작한다 */
+   });
+ }
+ ['pointerenter','focus','pointerdown'].forEach(function(ev){
+   button.addEventListener(ev,warmShots);
  });
  theme(html.getAttribute('data-theme'));button.hidden=false;
  button.addEventListener('click',function(){
