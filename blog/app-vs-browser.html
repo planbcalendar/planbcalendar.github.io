@@ -98,6 +98,14 @@ nav .tgl:focus-visible{outline:2px solid var(--ink);outline-offset:3px;}
 @supports(cx:1px){.tgl[aria-pressed="true"] .tgl-mask>circle{cx:17;transform:none;}}
 @media(prefers-reduced-motion:reduce){.tgl-knob,.tgl-sun,.tgl-beams,.tgl-mask>circle,.tgl-stars{transition:none!important;}}
 /* 테마를 바꾸면 새 화면이 스위치 자리에서 번져 나온다. 원을 키우는 쪽은 JS 다. */
+/* ★ 상자 자체의 크기 애니메이션을 끈다.
+   브라우저는 ::view-transition-group(root) 에 250ms 동안 height·width·transform 을
+   움직이는 UA 애니메이션(-ua-view-transition-group-anim-root)을 건다. 스냅샷을 찍은
+   순간과 새 상태의 뷰포트가 같으면 앞뒤 값이 같아 아무 일도 없지만, 그 사이에 크기가
+   바뀌면(모바일 주소창이 들락거릴 때가 대표적) 화면 전체가 줄었다 펴진다.
+   2026-12-07 운영자가 모바일에서 신고 — 끄면 새 크기를 곧바로 쓴다.
+   우리 물결은 ::view-transition-new(root) 의 clip-path 만 쓰므로 잃는 것이 없다. */
+::view-transition-group(root){animation:none;}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal;}
 ::view-transition-old(root){z-index:0;}
 ::view-transition-new(root){z-index:1;}
