@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>응원하기 — PlanB Calendar</title>
-<meta name="description" content="PlanB Calendar 는 무료입니다. 도움이 되셨다면 커피 한 잔만큼의 응원을 보내 주세요. 카카오페이로 간편하게 보낼 수 있습니다.">
+<meta name="description" content="PlanB Calendar 는 무료입니다. 마음에 드셨다면 도메인·서버 비용을 보태 주실 수 있습니다. 카카오페이로 간편하게 보낼 수 있습니다.">
 <link rel="canonical" href="https://planb-calendar.co.kr/support.html">
 <meta name="robots" content="index, follow">
 <link rel="icon" type="image/png" href="assets/icon-256.png">
@@ -176,15 +176,10 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
     @media (pointer:fine){ .qrwhat{order:2;}.qrcard{order:1;} }
   }
 
-  /* ★ 왼쪽 accent 바를 걷어냈다 — 이 사이트에서 «왼쪽 바»는 이미 releases.html 의
-     인용문 표시로 쓰이고 있어 뜻이 겹쳤고, 둥근 모서리도 왼쪽만 각져 카드 언어가 깨졌다.
-     .formcard·.qrbox 와 같은 「1px 테두리 + 16px 모서리」로 통일한다. */
-  .note{margin-top:22px;border:1px solid var(--line);border-radius:16px;
-        background:var(--soft);padding:18px 20px;}
-  .note ul{margin:8px 0 0;padding-left:18px;color:var(--body);font-size:14px;}
-  .note h2+ul{margin-top:2px;}
-  .note li+li{margin-top:5px;}
-  .note a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;}
+  /* ★ 이 사이트에서 «왼쪽 세로 바»는 releases.html 인용문 전용이다 — 다른 데 쓰지 말 것.
+     안내 상자(.note) 둘은 2026-12-08 에 걷어냈다: 「무료다·안 내도 된다·내도 더 없다·
+     의무 아니다」를 네 군데서 반복하고 있었다. 고지 셋은 맨 아래 .fine 한 문단에 모았다. */
+  .fine a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;}
 
   .also{margin-top:34px;padding-top:26px;border-top:1px solid var(--line);}
   .also ul{margin:10px 0 0;padding-left:18px;color:var(--body);font-size:15px;}
@@ -207,17 +202,16 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
 </div></nav>
 
 <div class="page">
-  <h1>개발자에게 커피 한 잔</h1>
-  <p class="sub">PlanB Calendar 는 <strong>무료</strong>입니다. 광고도, 결제도, 「이 기능은 유료입니다」도 없습니다.</p>
-  <p class="sub">쓰시다가 도움이 되셨다면, <strong>커피 한 잔만큼의 응원</strong>을 보내 주셔도 좋습니다. 보내지 않으셔도 앱은 똑같이 전부 다 됩니다.</p>
+  <h1>혹시 마음에 드셨다면</h1>
+  <p class="sub">이 프로그램이 유지되도록 <strong>도메인·서버 비용</strong>을 보태 주실 수 있습니다. PlanB Calendar 는 원래 <strong>무료</strong>이고, 보태 주신다고 더 드릴 기능이 생기지는 않습니다.</p>
 
   <div class="amounts" role="group" aria-label="응원 금액 고르기">
     <button type="button" class="amt" data-k="5000"   aria-pressed="true">
-      <span class="won">5,000원</span><span class="cap">커피 한 잔 ☕</span></button>
+      <span class="won">5,000원</span><span class="cap">커피 한 잔 보내기</span></button>
     <button type="button" class="amt" data-k="10000"  aria-pressed="false">
-      <span class="won">10,000원</span><span class="cap">커피 두 잔 ☕☕</span></button>
+      <span class="won">10,000원</span><span class="cap">커피 두 잔 보내기</span></button>
     <button type="button" class="amt" data-k="20000"  aria-pressed="false">
-      <span class="won">20,000원</span><span class="cap">커피에 케이크까지 🍰</span></button>
+      <span class="won">20,000원</span><span class="cap">서버 비용에 보태기</span></button>
     <button type="button" class="amt" data-k="free" aria-pressed="false">
       <span class="won">직접 입력</span><span class="cap">원하시는 만큼</span></button>
   </div>
@@ -230,30 +224,17 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
     <a class="paybtn" id="payBtn" href="https://qr.kakaopay.com/2810060110000023709165809c407214" target="_blank" rel="noopener">카카오페이로 열기</a>
   </div>
 
-  <div class="note">
-    <h2>한마디 남겨 주시면 더 좋습니다</h2>
-    <p class="sub" style="font-size:14.5px;">카카오페이 송금 화면의 <strong>메모란</strong>에 한 줄 적어 주세요. 어떤 기능을 잘 쓰고 계신지, 무엇이 불편한지 — 솔직히 <strong>그 한 줄이 금액보다 도움이 됩니다.</strong></p>
-  </div>
-
-  <div class="note">
-    <h2>미리 말씀드립니다</h2>
-    <ul>
-      <li>보내 주셔도 <strong>추가로 드리는 기능은 없습니다.</strong> 모든 기능은 원래 전부 무료입니다.</li>
-      <li>영수증이나 세금계산서는 발행하지 않습니다.</li>
-      <li>잘못 보내셨다면 <a href="mailto:info@planb-calendar.co.kr">info@planb-calendar.co.kr</a> 로 알려 주세요. 돌려드립니다.</li>
-    </ul>
-  </div>
 
   <div class="also">
     <h2>돈이 아니어도 큰 도움이 됩니다</h2>
     <ul>
-      <li><a href="bug-report.html">버그 신고</a> — 솔직히 이게 제일 값집니다. 혼자 만드는 앱이라 제 환경에서 안 보이는 문제가 많습니다. 신고 한 건으로 고쳐진 것이 여러 건입니다.</li>
-      <li>불편한 점·바라는 기능을 알려 주시는 것 — 다음에 무엇을 만들지가 거기서 정해집니다.</li>
-      <li>쓸 만하다 싶으면 주변에 알려 주시는 것.</li>
+      <li><a href="bug-report.html">버그 신고</a> — 혼자 만드는 앱이라 제 환경에서 안 보이는 문제가 많습니다.</li>
+      <li>불편한 점·바라는 기능 — 다음에 무엇을 만들지가 거기서 정해집니다.</li>
+      <li>입소문 — 쓸 만하다 싶으면 주변에 알려 주세요.</li>
     </ul>
   </div>
 
-  <p class="fine">PlanB Calendar 는 개인이 만들어 무료로 배포하는 프로그램입니다. 응원은 <strong>의무가 아니고</strong>, 보내 주셨다고 해서 지원을 더 빨리 받으시는 것도 아닙니다.</p>
+  <p class="fine">응원은 <strong>의무가 아니고</strong>, 보내 주셨다고 지원이 빨라지지도 않습니다. 영수증·세금계산서도 발행하지 않습니다. 혹시 잘못 보내셨다면 <a href="mailto:info@planb-calendar.co.kr">info@planb-calendar.co.kr</a> 로 알려 주세요 — 돌려드립니다.</p>
 </div>
 
 <script>
