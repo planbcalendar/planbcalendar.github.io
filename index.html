@@ -119,7 +119,46 @@ nav .tgl:focus-visible{outline:2px solid var(--ink);outline-offset:3px;}
 .tgl[aria-pressed="true"] .tgl-beams{transform:rotate(-25deg);opacity:0;transition-duration:.15s;}
 .tgl[aria-pressed="true"] .tgl-mask>circle{transform:translateX(-7px);transition-delay:.2s;transition-duration:.45s;}
 @supports(cx:1px){.tgl[aria-pressed="true"] .tgl-mask>circle{cx:17;transform:none;}}
-@media(prefers-reduced-motion:reduce){.tgl-knob,.tgl-sun,.tgl-beams,.tgl-mask>circle,.tgl-stars{transition:none!important;}}
+/* ── 테마 버튼 「쫀득」 ──────────────────────────────────────────────
+   손잡이가 «가며 늘어났다 → 도착해서 찌그러졌다 → 펴진다». 알약도 눌리듯 들어간다.
+   transition 으로는 안 된다 — 중간 모양이 필요해서 키프레임이어야 한다.
+   위의 .tgl-knob transition 은 그대로 둔다. 애니메이션을 못 쓰는 길에서도
+   손잡이가 제자리로 가야 한다(쉬는 자리를 그 전환이 맡는다).
+
+   .tgl-tapped 는 «한 번 눌러 본 뒤»에만 붙는다(JS 한 줄).
+   없으면 페이지가 열리는 순간 [aria-pressed="false"] 규칙이 걸려 버튼이 혼자 움직인다.
+
+   알약 애니메이션이 이름이 둘인 이유 — 누를 때마다 «다시» 돌아야 하는데,
+   같은 이름이면 두 번째 클릭에서 아무 일도 일어나지 않는다(이름이 안 바뀌면 재시작하지 않는다).
+   손잡이는 aria-pressed 가 뒤집히며 이름이 바뀌어 저절로 다시 돈다.
+
+   알약에는 fill-mode 를 주지 않는다. both 를 주면 끝난 뒤에도 transform 이 박혀
+   아래 :active 의 «눌리는 느낌»이 영원히 안 먹는다. */
+@keyframes tglSquish{
+  0%{transform:translateX(0) scale(1,1);}
+  16%{transform:translateX(3px) scale(1.2,.83);}
+  52%{transform:translateX(30px) scale(1.11,.9);}
+  70%{transform:translateX(28px) scale(.83,1.15);}
+  85%{transform:translateX(28px) scale(1.07,.95);}
+  100%{transform:translateX(28px) scale(1,1);}
+}
+@keyframes tglSquishBack{
+  0%{transform:translateX(28px) scale(1,1);}
+  16%{transform:translateX(25px) scale(1.2,.83);}
+  52%{transform:translateX(-2px) scale(1.11,.9);}
+  70%{transform:translateX(0) scale(.83,1.15);}
+  85%{transform:translateX(0) scale(1.07,.95);}
+  100%{transform:translateX(0) scale(1,1);}
+}
+@keyframes tglPress{0%{transform:scale(1);}22%{transform:scale(.955);}58%{transform:scale(1.014);}100%{transform:scale(1);}}
+@keyframes tglPressBack{0%{transform:scale(1);}22%{transform:scale(.955);}58%{transform:scale(1.014);}100%{transform:scale(1);}}
+.tgl-knob{transform-origin:center;}
+.tgl.tgl-tapped[aria-pressed="true"] .tgl-knob{animation:tglSquish .55s both;}
+.tgl.tgl-tapped[aria-pressed="false"] .tgl-knob{animation:tglSquishBack .55s both;}
+.tgl.tgl-tapped[aria-pressed="true"]{animation:tglPress .42s;}
+.tgl.tgl-tapped[aria-pressed="false"]{animation:tglPressBack .42s;}
+nav .tgl:active{transform:scale(.96);}
+@media(prefers-reduced-motion:reduce){.tgl-knob,.tgl-sun,.tgl-beams,.tgl-mask>circle,.tgl-stars{transition:none!important;}.tgl,.tgl-knob{animation:none!important;}nav .tgl:active{transform:none;}}
 /* 테마 토글 안내 풍선말. nav 가 sticky(=배치된 요소)라 그 안에서 절대배치한다. */
 .tiptheme{position:absolute;z-index:30;display:flex;align-items:center;gap:2px;background:var(--ink);color:var(--canvas);border-radius:10px;padding:2px 2px 2px 4px;box-shadow:0 6px 20px rgba(0,0,0,.22);font-size:13px;line-height:1.3;white-space:nowrap;}
 .tiptheme[hidden]{display:none;}
@@ -322,6 +361,34 @@ footer{padding:64px 0 32px;border-top:1px solid var(--line);color:var(--mut);}
   .lb-count{bottom:23px;}
 }
 html.lb-open,html.lb-open body{overflow:hidden;}
+
+/* ── 다운로드: Microsoft Store 배지 + 설치 파일 보조 링크 ─────────────────
+   배지 그림은 Microsoft 가 주는 한국어 원본. 밝은 바탕엔 어두운 배지, 어두운 바탕엔
+   밝은 배지를 쓰라는 게 MS 지침이다. 비율 381:104 고정이라 높이 54px = 가로 198px
+   (기존 버튼이 205~251px 였으니 자리를 거의 그대로 쓴다). */
+.storebtn{display:inline-block;width:198px;height:54px;
+  background:url(assets/ms-store-ko-dark.svg) no-repeat center/contain;}
+html[data-theme="dark"] .storebtn{background-image:url(assets/ms-store-ko-light.svg);}
+.ctaband .storebtn{margin-top:32px;}
+
+/* 보조 링크 — 바탕이 아니라 «글자 자체»가 왼쪽에서 오른쪽으로 진해진다.
+   ★ background-size 가 230% 라 퍼센트 계산이 뒤집힌다: 값을 «줄이는» 쪽(145%→-45%)이 오른쪽이다.
+     머리로 뒤집었다가 거꾸로 흐르게 만든 적이 있다.
+   ★ clip:text 에 no-repeat 을 쓰면 그림이 안 덮는 구간의 «글자가 사라진다»(배경 틴트와 다르다).
+     repeat-x 로 깔면 양 끝이 --mut 라 이음매가 안 보이고, 띠 간격이 2.3배라 한 번에 하나만 보인다.
+   1.15초 쓸고 2.35초 쉰다. 대비는 쉴 때 5.33:1 · 정점 19.17:1 로 둘 다 4.5:1 을 넘는다. */
+.dlsub{display:block;width:fit-content;margin:10px 0 0;font-size:13px;font-weight:700;color:var(--mut);
+  background-image:linear-gradient(100deg,var(--mut) 46%,var(--ink) 50%,var(--mut) 54%);
+  background-repeat:repeat-x;background-size:230% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:dlshine 3.5s linear .4s infinite backwards;}
+.dlsub a{color:var(--mut);-webkit-text-fill-color:transparent;font-weight:700;
+  text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--mut);}
+@keyframes dlshine{0%{background-position:145% 0;}33%{background-position:-45% 0;}100%{background-position:-45% 0;}}
+@media (prefers-reduced-motion:reduce){
+  .dlsub{animation:none;-webkit-text-fill-color:var(--mut);}
+  .dlsub a{-webkit-text-fill-color:var(--mut);}
+}
 </style>
 </head>
 <body>
@@ -331,7 +398,7 @@ html.lb-open,html.lb-open body{overflow:hidden;}
   <a class="brand" href="/"><img src="assets/icon-256.png" width="26" height="26" alt="PlanB Calendar 아이콘"><span>PlanB Calendar</span></a>
   <div class="navlinks" id="navLinks"><a href="#services">연동</a><a href="#features">기능</a><a href="#faq">FAQ</a><a href="blog/">블로그</a><a href="releases.html">릴리스노트</a><a href="bug-report.html">버그 신고</a><a href="support.html">응원하기</a></div>
   <!-- 해 아이콘 기하: Feather Icons (MIT) Copyright (c) 2013-2023 Cole Bemis --><button class="tgl" id="themeBtn" hidden aria-pressed="false" aria-label="라이트/다크 전환"><span class="tgl-stars" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="9" r="1.5"/><circle cx="12.5" cy="5" r="1.1"/><circle cx="17.5" cy="12.5" r="1.3"/></svg></span><span class="tgl-knob"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><mask class="tgl-mask" id="planbMoonMask"><rect x="0" y="0" width="100%" height="100%" fill="#fff"/><circle cx="24" cy="10" r="6" fill="#000"/></mask><circle class="tgl-sun" cx="12" cy="12" r="6" fill="currentColor" mask="url(#planbMoonMask)"/><g class="tgl-beams" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></g></svg></span></button>
-  <a class="btn btnP" href="https://github.com/planbcalendar/planbcalendar.github.io/releases/latest/download/PlanB-Calendar-Setup.exe" aria-label="다운로드"><svg class="dl-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span class="dl-txt">다운로드</span></a><button class="navtoggle" id="navBtn" hidden aria-controls="navLinks" aria-expanded="false" aria-label="메뉴">☰</button>
+  <a class="btn btnP" href="#download" aria-label="다운로드"><svg class="dl-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span class="dl-txt">다운로드</span></a><button class="navtoggle" id="navBtn" hidden aria-controls="navLinks" aria-expanded="false" aria-label="메뉴">☰</button>
 </div><div class="tiptheme" id="themeTip" hidden><span class="tiptheme-arrow" aria-hidden="true"></span><button type="button" class="tiptheme-go" id="themeTipGo"></button><button type="button" class="tiptheme-x" id="themeTipX" aria-label="안내 닫기">&times;</button></div></nav>
 
 <header class="hero"><div class="wrap">
@@ -339,7 +406,7 @@ html.lb-open,html.lb-open body{overflow:hidden;}
   <div class="heroname"><img src="assets/icon-256.png" width="24" height="24" alt="PlanB Calendar 아이콘">PlanB Calendar</div>
   <h1 class="disp">여러 캘린더의 일정을<br>PC 한곳에서 관리하자</h1>
   <p class="sub"><b>PlanB Calendar(플랜비 캘린더)</b>는 <b>네이버</b> · <b>네이버웍스</b> · <b>Google</b> · <b>Microsoft 365</b> · <b>Apple</b> · <b>Notion</b> · <b>ICS 구독</b> 캘린더를 한곳에 모아 관리하는 Windows 데스크탑 캘린더 앱임. 앱에서 만들고 고치면 원본에 바로 반영됨. ICS 구독은 읽기 전용임. 브라우저 탭 말고, 늘 켜두는 앱.</p>
-  <div class="cta"><a class="btnBig" href="https://github.com/planbcalendar/planbcalendar.github.io/releases/latest/download/PlanB-Calendar-Setup.exe"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>Windows용 무료 다운로드</a></div>
+  <div class="cta"><a class="storebtn" href="https://apps.microsoft.com/detail/9NCMRXGNJJM2?mode=direct" aria-label="Microsoft Store 에서 PlanB Calendar 다운로드"></a><p class="dlsub"><span>Windows 10·11용</span> · <a href="https://github.com/planbcalendar/planbcalendar.github.io/releases/latest/download/PlanB-Calendar-Setup.exe">스토어가 안 열리면 설치 파일로 직접 받기</a></p></div>
   <div class="logostrip" aria-label="연동 서비스">
     <span class="lg"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="currentColor"/><path transform="translate(4.5 5) scale(0.625)" fill="var(--canvas)" d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845Z"/></svg>네이버</span>
     <span class="lg"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M5.5 7.5 L8.5 16.5 L12 10 L15.5 16.5 L18.5 7.5" fill="none" stroke="var(--canvas)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>네이버웍스</span>
@@ -554,7 +621,7 @@ html.lb-open,html.lb-open body{overflow:hidden;}
 <section class="blk" id="download"><div class="wrap">
   <div class="ctaband">
     <h2 class="disp">써 보고 찾던 게 아니면 지우고,<br>쓸 만한데 버그 있으면 알려주세요</h2>
-    <a class="btn btnP" href="https://github.com/planbcalendar/planbcalendar.github.io/releases/latest/download/PlanB-Calendar-Setup.exe">Windows용 다운로드</a>
+    <a class="storebtn" href="https://apps.microsoft.com/detail/9NCMRXGNJJM2?mode=direct" aria-label="Microsoft Store 에서 PlanB Calendar 다운로드"></a><p class="dlsub"><span>Windows 10·11용</span> · <a href="https://github.com/planbcalendar/planbcalendar.github.io/releases/latest/download/PlanB-Calendar-Setup.exe">스토어가 안 열리면 설치 파일로 직접 받기</a></p>
   </div>
 </div></section>
 
@@ -567,7 +634,7 @@ html.lb-open,html.lb-open body{overflow:hidden;}
     </div>
     <div class="fcol"><h4>제품</h4><a href="#services">연동</a><a href="#features">기능</a><a href="releases.html">릴리스노트</a></div>
     <div class="fcol"><h4>문서</h4><a href="blog/">블로그</a><a href="#faq">FAQ</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a></div>
-    <div class="fcol"><h4>링크</h4><a href="https://github.com/planbcalendar/planbcalendar.github.io/releases/latest/download/PlanB-Calendar-Setup.exe">다운로드</a><a href="bug-report.html">버그 신고</a></div>
+    <div class="fcol"><h4>링크</h4><a href="#download">다운로드</a><a href="bug-report.html">버그 신고</a></div>
   </div>
   <div class="fbot"><span>© 2026 PlanB Calendar</span><span>제작 DASIDA7</span></div>
 </div></footer>
@@ -587,6 +654,11 @@ html.lb-open,html.lb-open body{overflow:hidden;}
     보인다(2026-12-08 운영자 신고). 물결 경로는 defer 를 주지 않는다 —
     거기선 스냅샷 한 장에 같이 찍혀 이미 맞다. */
  function theme(t,defer){
+   /* 「쫀득」 애니메이션을 켜는 클래스. aria-pressed 와 «같은 줄에서» 붙여야 한다 —
+      클릭 핸들러에서 미리 붙이면 그 시점엔 aria-pressed 가 아직 옛 값이라
+      «되돌아가는» 움직임이 먼저 한 번 돌아 첫 클릭이 덜컥거린다(2026-12-10 실측).
+      첫 호출(페이지 열릴 때)은 건너뛴다 — 안 그러면 버튼이 열자마자 혼자 움직인다. */
+   if(theme._on){button.classList.add('tgl-tapped');}else{theme._on=1;}
    html.setAttribute('data-theme',t);button.setAttribute('aria-pressed',String(t==='dark'));
    clearTimeout(theme._t);
    if(defer){theme._t=setTimeout(function(){swapShots(t);},400);}else{swapShots(t);}
