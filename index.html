@@ -276,6 +276,15 @@ footer{padding:64px 0 32px;border-top:1px solid var(--line);color:var(--mut);}
  .story-ready .feature-step:nth-child(4)>.txt{grid-row:4;}
  .story-ready .feature-step>.shot{grid-column:2;grid-row:1/5;position:sticky;top:calc(64px + (100vh - 64px - min(48vw,580px))/2);align-self:start;}
  .story-ready .feature-step:not(.active)>.shot{visibility:hidden;}
+ /* 단계마다 그 단계가 말하는 구역으로 «카메라를 밀어 넣는다».
+    사진은 원본 2720px 라 2.9배까지 당겨도 오버샘플링이라 안 흐려진다 — 새 이미지가 필요 없다.
+    값이 px 가 아니라 % 인 이유: 창이 1288px 보다 좁으면 사진이 754px 보다 좁아져서
+    px 로 박으면 초점이 어긋난다. %는 사진 크기를 따라가므로 어느 너비에서나 같은 구역을 잡는다.
+    비활성일 때 0.94배인 것은, 활성화되는 «순간» 그만큼 밀고 들어오게 해서
+    스크롤 동작 자체가 「여기를 보세요」라는 뜻을 갖게 하기 위함이다. */
+ .story-ready .feature-step>.shot a{overflow:hidden;}
+ .story-ready .feature-step>.shot img{transform-origin:var(--ox) var(--oy);transform:translate(var(--tx),var(--ty)) scale(calc(var(--z) * .94));transition:transform .62s cubic-bezier(.22,.61,.36,1);}
+ .story-ready .feature-step.active>.shot img{transform:translate(var(--tx),var(--ty)) scale(var(--z));}
 }
 @media(max-width:1100px){.navlinks{gap:2px;}.navlinks a{padding:10px 5px;font-size:13px;}}
 @media(max-width:900px){
@@ -464,7 +473,7 @@ html[data-theme="dark"] .storebtn{background-image:url(assets/ms-store-ko-light.
         <div><b>·</b> 일정마다 색 지정, 이름 붙이기</div>
       </div>
     </div>
-    <div class="shot"><a href="assets/screenshots/create.jpg" data-shot="create"><picture><source class="shot-dark" srcset="assets/screenshots/create-dark-1360.jpg 1360w, assets/screenshots/create-dark.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 770px" media="not all"><img src="assets/screenshots/create.jpg" srcset="assets/screenshots/create-1360.jpg 1360w, assets/screenshots/create.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 770px" alt="새 일정 만들기 화면 — 왼쪽 패널에 제목, 장소 또는 웹미팅 URL, 하루 종일 토글, 일시, 참석자, 캘린더, 알림, 메모 입력란과 저장 버튼. 오른쪽은 하루 일정이 시간대별로 놓인 일 뷰" width="2720" height="1760" loading="lazy" decoding="async"></picture></a></div>
+    <div class="shot" style="--z:1.45;--ox:10.29%;--oy:39.88%;--tx:3.74%;--ty:10.12%"><a href="assets/screenshots/create.jpg" data-shot="create"><picture><source class="shot-dark" srcset="assets/screenshots/create-dark-1360.jpg 1360w, assets/screenshots/create-dark.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 1116px" media="not all"><img src="assets/screenshots/create.jpg" srcset="assets/screenshots/create-1360.jpg 1360w, assets/screenshots/create.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 1116px" alt="새 일정 만들기 화면 — 왼쪽 패널에 제목, 장소 또는 웹미팅 URL, 하루 종일 토글, 일시, 참석자, 캘린더, 알림, 메모 입력란과 저장 버튼. 오른쪽은 한 달 일정이 날짜별로 놓인 월 뷰" width="2720" height="1760" loading="lazy" decoding="async"></picture></a></div>
   </div>
 
   <div class="row2 feature-step">
@@ -479,7 +488,7 @@ html[data-theme="dark"] .storebtn{background-image:url(assets/ms-store-ko-light.
         <div><b>·</b> 색상별로 모아 보는 필터</div>
       </div>
     </div>
-    <div class="shot"><a href="assets/screenshots/account.jpg" data-shot="account"><picture><source class="shot-dark" srcset="assets/screenshots/account-dark-1360.jpg 1360w, assets/screenshots/account-dark.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 770px" media="not all"><img src="assets/screenshots/account.jpg" srcset="assets/screenshots/account-1360.jpg 1360w, assets/screenshots/account.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 770px" alt="설정 계정 화면 — Microsoft·Google·Apple 연결 타일과 연결된 계정 목록, 각 계정 색상과 표시 설정" width="2720" height="1760" loading="lazy" decoding="async"></picture></a></div>
+    <div class="shot" style="--z:1.796;--ox:39.71%;--oy:43.18%;--tx:4.55%;--ty:6.82%"><a href="assets/screenshots/account.jpg" data-shot="account"><picture><source class="shot-dark" srcset="assets/screenshots/account-dark-1360.jpg 1360w, assets/screenshots/account-dark.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 1383px" media="not all"><img src="assets/screenshots/account.jpg" srcset="assets/screenshots/account-1360.jpg 1360w, assets/screenshots/account.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 1383px" alt="설정 계정 화면 — Microsoft·Google·Apple 연결 타일과 연결된 계정 목록, 각 계정 색상과 표시 설정" width="2720" height="1760" loading="lazy" decoding="async"></picture></a></div>
   </div>
 
   <div class="row2 feature-step">
@@ -493,7 +502,7 @@ html[data-theme="dark"] .storebtn{background-image:url(assets/ms-store-ko-light.
         <div><b>·</b> 웹미팅이면 바로 참여 버튼</div>
       </div>
     </div>
-    <div class="shot"><a href="assets/screenshots/detail-map.jpg" data-shot="detail-map"><picture><source class="shot-dark" srcset="assets/screenshots/detail-map-dark-1360.jpg 1360w, assets/screenshots/detail-map-dark.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 770px" media="not all"><img src="assets/screenshots/detail-map.jpg" srcset="assets/screenshots/detail-map-1360.jpg 1360w, assets/screenshots/detail-map.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 770px" alt="일정 상세 화면 — 지도에 집에서 여의도 IFC몰까지 가는 경로와 51분·21.5km·택시 21,400원, 아래 시간·장소·알림·메모" width="2720" height="1760" loading="lazy" decoding="async"></picture></a></div>
+    <div class="shot" style="--z:1.978;--ox:10.85%;--oy:36.07%;--tx:9.32%;--ty:13.93%"><a href="assets/screenshots/detail-map.jpg" data-shot="detail-map"><picture><source class="shot-dark" srcset="assets/screenshots/detail-map-dark-1360.jpg 1360w, assets/screenshots/detail-map-dark.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 1523px" media="not all"><img src="assets/screenshots/detail-map.jpg" srcset="assets/screenshots/detail-map-1360.jpg 1360w, assets/screenshots/detail-map.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 1523px" alt="일정 상세 화면 — 지도에 집에서 여의도 IFC몰까지 가는 경로와 29분·21.5km·25,200원, 아래 시간·장소·알림·메모" width="2720" height="1760" loading="lazy" decoding="async"></picture></a></div>
   </div>
 
   <div class="row2 feature-step">
@@ -508,7 +517,7 @@ html[data-theme="dark"] .storebtn{background-image:url(assets/ms-store-ko-light.
         <div><b>·</b> <b>10분 미루기</b> 등 스누즈</div>
       </div>
     </div>
-    <div class="shot"><a href="assets/screenshots/toast-inapp.jpg" data-shot="toast-inapp"><picture><source class="shot-dark" srcset="assets/screenshots/toast-inapp-dark-1360.jpg 1360w, assets/screenshots/toast-inapp-dark.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 770px" media="not all"><img src="assets/screenshots/toast-inapp.jpg" srcset="assets/screenshots/toast-inapp-1360.jpg 1360w, assets/screenshots/toast-inapp.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 770px" alt="월 뷰 우측 하단에 뜬 두 개의 알림 토스트 — 위: 투자자 미팅 15분 후 시작 일정 알림, 아래: 지금 출발하세요 자동차 28분 출발 알림에 길찾기·열기·10분 미루기 버튼" width="2720" height="1760" loading="lazy" decoding="async"></picture></a></div>
+    <div class="shot" style="--z:2.886;--ox:85.11%;--oy:80.94%;--tx:-25.50%;--ty:-30.94%"><a href="assets/screenshots/toast-inapp.jpg" data-shot="toast-inapp"><picture><source class="shot-dark" srcset="assets/screenshots/toast-inapp-dark-1360.jpg 1360w, assets/screenshots/toast-inapp-dark.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 2222px" media="not all"><img src="assets/screenshots/toast-inapp.jpg" srcset="assets/screenshots/toast-inapp-1360.jpg 1360w, assets/screenshots/toast-inapp.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 2222px" alt="월 뷰 우측 하단에 뜬 두 개의 알림 토스트 — 위: 투자자 미팅 15분 후 시작 일정 알림, 아래: 지금 출발하세요 자동차 28분 출발 알림에 길찾기·열기·10분 미루기 버튼" width="2720" height="1760" loading="lazy" decoding="async"></picture></a></div>
   </div>
 
   </div>
