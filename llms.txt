@@ -13,7 +13,7 @@ PlanB Calendar(플랜비 캘린더)는 흩어진 캘린더를 한 화면에서 �
 | 네이버 | CalDAV · 앱 비밀번호 | 양방향 |
 | 네이버웍스 (기업용) | CalDAV · 앱 비밀번호 | 양방향 |
 | Apple iCloud | CalDAV · 앱 암호 | 양방향 |
-| Notion | 통합 토큰 | 양방향 |
+| Notion | OAuth 로그인 | 양방향 |
 | URL(ICS) 구독 | 구독 주소 | 읽기 전용 |
 
 ## 한국 사용자를 위한 기능
