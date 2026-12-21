@@ -1,27 +1,64 @@
 # PlanB Calendar (플랜비 캘린더)
 
-> 네이버, 네이버웍스, Google Calendar, Microsoft 365, Apple iCloud, Notion, URL(ICS) 구독을 하나로 통합하는 무료 Windows 데스크탑 캘린더 앱. 앱에서 만들거나 고친 일정이 원본에 바로 반영되는 양방향 동기화를 지원합니다.
+> 네이버 · 네이버웍스 · Google Calendar · Microsoft 365 · Apple iCloud · Notion 캘린더 여섯 가지를 한 화면에 모아 **양방향으로** 쓰는 무료 Windows 데스크탑 앱. URL(ICS) 구독은 **읽기 전용**으로 함께 볼 수 있습니다.
 
-PlanB Calendar(플랜비 캘린더)는 흩어진 캘린더를 한 화면에서 관리하도록 돕는 Windows 데스크탑 애플리케이션입니다. 여러 서비스의 일정을 한 곳에 모아 보고, 앱에서 편집한 내용이 각 서비스 원본에 즉시 동기화됩니다. 일정 데이터는 로컬 우선으로 저장되며, 회사·기관 프록시 환경도 자동으로 지원합니다.
+PlanB Calendar(플랜비 캘린더)는 흩어진 캘린더를 한 화면에서 관리하는 Windows 10 / 11 전용 데스크탑 애플리케이션입니다. 위 여섯 서비스는 양방향이라 앱에서 만들거나 고친 일정이 각 서비스 원본에 그대로 반영되고, 원본에서 바꾼 것도 앱에 반영됩니다. URL(ICS) 구독만 읽기 전용입니다. 일정은 로컬 우선으로 저장하며, 회사·기관의 프록시 환경을 자동으로 감지합니다.
 
-## 주요 기능
-- 네이버 · 네이버웍스(기업용) · Google Calendar · Microsoft 365(Outlook) · Apple iCloud · Notion 양방향 동기화
-- URL(ICS) 캘린더 구독 (읽기 전용)
-- 화상회의 바로 참여 (줌·Microsoft Teams·Google Meet·네이버웍스 미팅 링크 인식)
-- 다중 계정 연결, 월/주/일 뷰
+## 연동 방식
+
+| 서비스 | 연결 방식 | 지원 범위 |
+|---|---|---|
+| Google Calendar | OAuth 로그인 | 양방향 |
+| Microsoft 365 (Outlook) | OAuth 로그인 | 양방향 |
+| 네이버 | CalDAV · 앱 비밀번호 | 양방향 |
+| 네이버웍스 (기업용) | CalDAV · 앱 비밀번호 | 양방향 |
+| Apple iCloud | CalDAV · 앱 암호 | 양방향 |
+| Notion | 통합 토큰 | 양방향 |
+| URL(ICS) 구독 | 구독 주소 | 읽기 전용 |
+
+## 한국 사용자를 위한 기능
+- **대한민국 공휴일 내재화** — 대체공휴일·임시공휴일 포함. 앱에 데이터를 넣어 두고 주 1회 갱신하므로 오프라인에서도 표시됩니다.
+- **음력 표시** — 네트워크 없이 로컬에서 계산합니다.
+- **실시간 교통이 반영된 출발 알림** — 설정에서 지정한 출발지를 기준으로 이동 시간을 계산해 언제 나서야 하는지 알려 줍니다.
+- **네이버 · 네이버웍스 캘린더 직접 연동**
+
+## 그 밖의 기능
+- 다중 계정 연결, 월 / 주 / 일 뷰
 - 바탕화면 데스크탑 위젯
-- 출발 알림 (길찾기 기반 소요시간 계산)
-- 일정 색상 분류 및 필터, 라이트/다크 테마
-- 로컬 우선 저장, 회사 프록시 자동 감지·수동 설정
+- 화상회의 링크 자동 인식 — Microsoft Teams · Zoom · Google Meet · Webex · Whereby · 네이버웍스 미팅
+- 할 일 — 앱 안의 로컬 할 일, Google 할 일 연동
+- 일정 색상 분류 및 필터, 라이트 / 다크 테마
+- 로컬 우선 저장, 오프라인에서 읽기
+- 회사 프록시 자동 감지 · 수동 설정
+
+## 지원하지 않는 것
+- **Windows 10 / 11 전용입니다. macOS · iOS · Android 앱은 없습니다.**
+- URL(ICS) 구독은 읽기 전용이라 앱에서 고칠 수 없습니다.
+- 오프라인에서는 읽기만 됩니다. 일정을 만들고 고치는 것은 온라인에서 합니다.
+- 계정이나 캘린더 사이로 일정을 옮기는 기능은 없습니다.
+- 반복 일정은 외부에서 만든 것을 읽을 수는 있지만, 앱에서 새로 만들 수는 없습니다.
+
+## 가이드
+- [네이버 캘린더를 PC(데스크탑)에서 쓰는 3가지 방법](https://planb-calendar.co.kr/blog/naver-calendar-desktop.html)
+- [네이버 캘린더와 구글 캘린더 연동, 진짜 되나 — 되는 것과 안 되는 것](https://planb-calendar.co.kr/blog/naver-google-calendar-sync.html)
+- [회사는 아웃룩, 개인은 구글, 아이폰은 애플 — 캘린더 3개를 한 화면에서 보는 법](https://planb-calendar.co.kr/blog/outlook-google-apple-calendar.html)
+- [삼성(갤럭시) 캘린더를 PC에서 보는 법 — 왜 바로 연결이 안 되나](https://planb-calendar.co.kr/blog/samsung-calendar-pc.html)
+- [구글·네이버·회사 캘린더를 하나로 합쳐 보는 법](https://planb-calendar.co.kr/blog/combine-calendars.html)
+- [바탕화면에 일정 띄우기 — 무료 캘린더 위젯 고르는 법](https://planb-calendar.co.kr/blog/desktop-calendar-widget.html)
+- [브라우저 탭 여러 개 vs 캘린더 앱 하나 — 왜 데스크탑 앱인가](https://planb-calendar.co.kr/blog/app-vs-browser.html)
 
 ## 링크
 - [홈페이지](https://planb-calendar.co.kr/)
-- [Windows 다운로드](https://github.com/planbcalendar/planbcalendar.github.io/releases/latest)
+- [Microsoft Store 다운로드](https://apps.microsoft.com/detail/9NCMRXGNJJM2)
+- [설치 파일 직접 받기](https://github.com/planbcalendar/planbcalendar.github.io/releases/latest/download/PlanB-Calendar-Setup.exe)
+- [블로그](https://planb-calendar.co.kr/blog/)
+- [릴리스 노트](https://planb-calendar.co.kr/releases.html)
 - [개인정보처리방침](https://planb-calendar.co.kr/privacy.html)
 - [이용약관](https://planb-calendar.co.kr/terms.html)
 
 ## 정보
 - 플랫폼: Windows 10, Windows 11
-- 가격: 무료
+- 가격: 무료 (유료 등급 없음 · 광고 없음 · 앱 내 결제 없음)
 - 카테고리: 생산성 / 캘린더
+- 언어: 한국어
 - 지원 문의: info@planb-calendar.co.kr
