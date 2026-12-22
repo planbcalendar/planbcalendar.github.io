@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>응원하기 — PlanB Calendar</title>
-<meta name="description" content="PlanB Calendar 는 무료입니다. 마음에 드셨다면 도메인·서버 비용을 지원해 주실 수 있습니다. 카카오페이로 간편하게 보낼 수 있습니다.">
+<meta name="description" content="PlanB Calendar의 사용은 무료지만, AI·도메인·카페인 비용이 듭니다. 계속 유지되도록 지원해 주실 수 있습니다. 카카오페이로 간편하게 보낼 수 있습니다.">
 <link rel="canonical" href="https://planb-calendar.co.kr/support.html">
 <meta name="robots" content="index, follow">
 <link rel="icon" type="image/png" href="assets/icon-256.png">
@@ -118,7 +118,7 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
   @media(prefers-reduced-motion:reduce){nav,.nav-ready nav{position:static;}}
   /* ===== 페이지 본문 ===== */
   .page{max-width:720px;margin:0 auto;padding:44px 24px 90px;}
-  h1{font-size:34px;letter-spacing:-.035em;margin-bottom:10px;font-weight:800;}
+  h1{font-size:34px;letter-spacing:-.035em;margin-bottom:20px;font-weight:800;}
   h2{font-size:19px;letter-spacing:-.02em;font-weight:700;margin-bottom:10px;}
   .sub{color:var(--body);font-size:15.5px;}
   .sub+.sub{margin-top:10px;}
@@ -178,13 +178,13 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
 
   /* ★ 이 사이트에서 «왼쪽 세로 바»는 releases.html 인용문 전용이다 — 다른 데 쓰지 말 것.
      안내 상자(.note) 둘은 2026-12-08 에 걷어냈다: 「무료다·안 내도 된다·내도 더 없다·
-     의무 아니다」를 네 군데서 반복하고 있었다. 고지 셋은 맨 아래 .fine 한 문단에 모았다. */
+     의무 아니다」를 네 군데서 반복하고 있었다. 고지는 맨 아래 한 문단에 모았다.
+     2026-12-22: 그 문단을 두 줄로 줄였다 — 「보내도 더 드리는 것은 없다」와 「영수증·세금계산서
+     없음」을 뺐다. 구걸하는 투로 읽힌다는 말을 들었다. 영수증 건은 실무 고지라, 요청이
+     들어오기 시작하면 되살릴 것. */
 
-  .also{margin-top:34px;padding-top:26px;border-top:1px solid var(--line);}
-  .also ul{margin:10px 0 0;padding-left:18px;color:var(--body);font-size:15px;}
-  .also li+li{margin-top:8px;}
-  .also a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;}
-  .fine{margin-top:28px;font-size:13px;color:var(--mut);}
+  /* 2026-12-22: .also 를 걷어내며 그 구분선을 여기로 옮겼다 — 없으면 QR 설명에 바로 붙는다. */
+  .fine{margin-top:28px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--mut);text-align:right;}
   /* 「움직임 줄이기」를 켠 사용자에게는 전환 효과를 모두 끈다. */
   @media(prefers-reduced-motion:reduce){
     *,*::before,*::after{transition:none!important;animation:none!important;}
@@ -201,8 +201,8 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
 </div></nav>
 
 <div class="page">
-  <h1>마음에 드셨다면</h1>
-  <p class="sub">이 프로그램이 유지되도록 <strong>도메인·서버 비용</strong>을 지원해 주실 수 있습니다.</p>
+  <h1>마음에 드시나요?</h1>
+  <p class="sub">PlanB Calendar의 사용은 무료지만, <strong>AI·도메인·카페인</strong> 비용이 듭니다.<br>계속 유지되도록 지원해 주실 수 있습니다.</p>
 
   <div class="amounts" role="group" aria-label="응원 금액 고르기">
     <button type="button" class="amt" data-k="5000"   aria-pressed="true">
@@ -224,16 +224,7 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
   </div>
 
 
-  <div class="also">
-    <h2>돈이 아니어도 큰 도움이 됩니다</h2>
-    <ul>
-      <li><a href="bug-report.html">버그 신고</a> — 혼자 만드는 앱이라 제 환경에서 안 보이는 문제가 많습니다.</li>
-      <li>불편한 점·바라는 기능 — 다음에 무엇을 만들지가 거기서 정해집니다.</li>
-      <li>입소문 — 쓸 만하다 싶으면 주변에 알려 주세요.</li>
-    </ul>
-  </div>
-
-  <p class="fine">응원은 <strong>의무가 아니고</strong>, 보내 주셨다고 더 드리는 기능이나 빠른 답변이 있는 것도 아닙니다. 영수증·세금계산서도 발행하지 않습니다.</p>
+  <p class="fine">응원은 <strong>의무가 아닙니다</strong>.<br>사용해 주셔서 감사합니다. 🙇</p>
 </div>
 
 <script>
