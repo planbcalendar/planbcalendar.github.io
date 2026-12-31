@@ -79,14 +79,6 @@
  "mainEntity": [
   {
    "@type": "Question",
-   "name": "Which calendar services does it support?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Google Calendar, Microsoft 365 (Outlook), Apple iCloud, Notion, NAVER and NAVER WORKS sync both ways. Calendars you subscribe to by URL (ICS) are read-only."
-   }
-  },
-  {
-   "@type": "Question",
    "name": "Can I see Google, Outlook and iCloud calendars in one place?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -95,42 +87,10 @@
   },
   {
    "@type": "Question",
-   "name": "Can I connect more than one account from the same service?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Yes. You can add several Google accounts, for example, and give each one its own name and color."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Can I copy or move events between calendars?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Yes. Right-click an event and choose a calendar, even one in a different account. In day view, you can also drag an event to another calendar's column to move it. Events with guests, repeats, online meetings or attachments can be copied but not moved, and attachments aren't copied. You can't copy or move events to a Notion calendar."
-   }
-  },
-  {
-   "@type": "Question",
    "name": "What does two-way sync mean?",
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "When you create or change an event in PlanB, the original calendar is updated too, so you see the same thing on your phone and on the web. Changes you make there show up in PlanB."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Does it work with Google Tasks and Microsoft To Do?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Yes. Connect your Google or Microsoft account and your tasks show up in the sidebar. Tasks you add or complete in PlanB are updated in the original service too. You can also keep tasks on this PC without an account."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Can I keep my calendar on the Windows desktop?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Yes. Turn on a desktop widget and your schedule stays on the desktop even when the app window is closed. There are four types: month, month + agenda, mini calendar, and agenda. You can also adjust the background opacity."
    }
   },
   {
@@ -412,10 +372,7 @@ h2{font-size:clamp(28px,3.5vw,44px);line-height:1.24;max-width:28ch;}
 .logostrip{display:flex;gap:16px 24px;flex-wrap:wrap;}
 .lg{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--body);}
 /* Service marks are monochrome; only bitmap app icons/screenshots carry colour. */
-.service-marks svg,.svcrow svg{color:var(--ink);}
-.svcrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;}
-.chip{display:flex;align-items:center;gap:9px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px;min-width:0;}
-.tag{margin-left:auto;color:var(--mut);font-size:13px;flex:none;}
+.service-marks svg{color:var(--ink);}
 .row2{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:64px;}
 .row2:first-child{margin-top:0;}
 .txt{min-width:0;max-width:64ch;}
@@ -426,7 +383,6 @@ h3{font-size:clamp(22px,2.3vw,30px);line-height:1.35;margin-bottom:16px;}
 .mini b{font-weight:600;}
 .os-toast{margin-top:48px;max-width:415px;}
 .os-toast p{font-size:14px;color:var(--mut);margin-top:14px;}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;}
 .view-gallery>.shot:first-child{grid-column:1/-1;}
 .small-features{margin-top:48px;border-top:1px solid var(--line);}
 .feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px;padding:28px 0;border-bottom:1px solid var(--line);}
@@ -496,7 +452,6 @@ footer .brand .pb-wm{height:28px;}
 }
 @media(min-width:901px){.navtoggle{display:none;}}
 @media(max-width:600px){
- .svcrow,.grid{grid-template-columns:minmax(0,1fr);}
  .feat{grid-template-columns:minmax(0,1fr);gap:12px;}
  table.cmp th,table.cmp td{padding:14px 8px;}
  .row2{margin-top:48px;}.lead{font-size:16px;margin-bottom:32px;}
@@ -651,50 +606,22 @@ html[data-theme="dark"] .storebtn{background-image:url(../assets/ms-store-en-lig
 <section class="blk" id="services"><div class="wrap">
   <h2 class="disp">Keep the calendars you already use</h2>
   <p class="lead">Connect your accounts and your events show up automatically.</p>
+  <table class="cmp">
+    <thead><tr><th>Service</th><th>Sync</th></tr></thead>
+    <tbody>
+      <tr><td>Google Calendar</td><td>Two-way (create, edit and delete)</td></tr>
+      <tr><td>Google Workspace</td><td>Two-way (sign in with your work account)</td></tr>
+      <tr><td>Microsoft 365 (Outlook)</td><td>Two-way (create, edit and delete)</td></tr>
+      <tr><td>Microsoft 365 Business</td><td>Two-way (sign in with your work or school account)</td></tr>
+      <tr><td>Apple iCloud</td><td>Two-way (app-specific password)</td></tr>
+      <tr><td>Notion</td><td>Two-way (sign in with Notion)</td></tr>
+      <tr><td>URL (ICS) subscription</td><td>Read-only (holidays, team schedules and other shared calendars)</td></tr>
+      <tr><td>NAVER Calendar</td><td>Two-way (app password)</td></tr>
+      <tr><td>NAVER WORKS</td><td>Two-way (work account and app password)</td></tr>
+    </tbody>
+  </table>
   <div class="mini">
-          <div><b>·</b> See and manage Google, Outlook, iCloud and Notion events on one screen</div>
-          <div><b>·</b> Connect several accounts from the same service</div>
-  </div>
-  <div class="svcrow">
-    <span class="chip"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 12.2c0-.7-.06-1.4-.18-2H12v4h5.6a4.8 4.8 0 0 1-2 3.2v2.6h3.3c1.9-1.8 3-4.4 3-7.8z"/><path fill="currentColor" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.3-2.6c-.9.6-2 1-3.3 1-2.6 0-4.7-1.7-5.5-4H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="currentColor" d="M6.5 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z"/><path fill="currentColor" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.5 10c.8-2.3 2.9-4 5.5-4z"/></svg>Google Calendar <span class="tag">Two-way</span></span>
-    <span class="chip"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 12.2c0-.7-.06-1.4-.18-2H12v4h5.6a4.8 4.8 0 0 1-2 3.2v2.6h3.3c1.9-1.8 3-4.4 3-7.8z"/><path fill="currentColor" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.3-2.6c-.9.6-2 1-3.3 1-2.6 0-4.7-1.7-5.5-4H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="currentColor" d="M6.5 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z"/><path fill="currentColor" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.5 10c.8-2.3 2.9-4 5.5-4z"/></svg>Google Workspace <span class="tag">Two-way</span></span>
-    <span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 2h9.5v9.5H2z"/><path fill="currentColor" d="M12.5 2H22v9.5h-9.5z"/><path fill="currentColor" d="M2 12.5h9.5V22H2z"/><path fill="currentColor" d="M12.5 12.5H22V22h-9.5z"/></svg>Microsoft 365 <span class="tag">Two-way</span></span>
-    <span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 2h9.5v9.5H2z"/><path fill="currentColor" d="M12.5 2H22v9.5h-9.5z"/><path fill="currentColor" d="M2 12.5h9.5V22H2z"/><path fill="currentColor" d="M12.5 12.5H22V22h-9.5z"/></svg>Microsoft 365 Business <span class="tag">Two-way</span></span>
-    <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.9c-.03-2.5 2.05-3.7 2.14-3.76-1.17-1.7-2.98-1.94-3.63-1.97-1.54-.16-3.01.9-3.79.9-.78 0-1.99-.88-3.27-.86-1.68.02-3.23.98-4.1 2.48-1.75 3.03-.45 7.51 1.25 9.97.83 1.2 1.82 2.55 3.12 2.5 1.25-.05 1.72-.81 3.23-.81 1.51 0 1.93.81 3.25.78 1.34-.02 2.19-1.22 3.01-2.43.95-1.39 1.34-2.74 1.36-2.81-.03-.01-2.61-1-2.64-3.96zM14.6 5.6c.69-.84 1.16-2 1.03-3.16-1 .04-2.2.66-2.92 1.5-.64.74-1.2 1.92-1.05 3.05 1.11.09 2.25-.56 2.94-1.39z"/></svg>Apple iCloud <span class="tag">Two-way</span></span>
-    <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.748.327-.748.933zm14.337.745c.093.42 0 .84-.42.887l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952l1.448.328s0 .84-1.168.84l-3.222.186c-.093-.187 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.14c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.681 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.746l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.542-1.632z"/></svg>Notion <span class="tag">Two-way</span></span>
-    <span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg>URL (ICS) subscription <span class="tag">Read-only</span></span>
-    <span class="chip"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="currentColor"/><path transform="translate(4.5 5) scale(0.625)" fill="var(--canvas)" d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845Z"/></svg>NAVER Calendar <span class="tag">Two-way</span></span>
-    <span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="M5.5 7.5 L8.5 16.5 L12 10 L15.5 16.5 L18.5 7.5" fill="none" stroke="var(--canvas)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>NAVER WORKS <span class="tag">Two-way</span></span>
-  </div>
-</div></section>
-
-<section class="blk" id="copy-move"><div class="wrap">
-  <h2 class="disp">Copy and move events between calendars</h2>
-  <div class="k">Copy &amp; move</div>
-  <p class="lead">From Outlook at work to your own Google Calendar, or from Google to a family iCloud calendar. No need to type the same event twice.</p>
-  <div class="row2">
-    <div class="txt">
-      <h3 class="disp">Right-click to copy</h3>
-      <p>Put a day off from your work calendar on the family calendar too. Right-click the event and choose where it should go.</p>
-      <div class="mini">
-        <div><b>·</b> The original event stays where it is</div>
-        <div><b>·</b> Title, time, location and notes are all copied</div>
-        <div><b>·</b> Picked the wrong calendar? You have 5 seconds to undo</div>
-      </div>
-    </div>
-    <div class="shot"><a href="../assets/screenshots/en/copy-to.jpg" data-shot="copy-to"><picture><source class="shot-dark" srcset="../assets/screenshots/en/copy-to-dark-1360.jpg 1360w, ../assets/screenshots/en/copy-to-dark.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 1190px" media="not all"><img src="../assets/screenshots/en/copy-to.jpg" srcset="../assets/screenshots/en/copy-to-1360.jpg 1360w, ../assets/screenshots/en/copy-to.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 1190px" alt="Month view with “Day off” from the work calendar right-clicked. Beside “Copy to calendar”, a list shows calendars from the Work, Personal, Side project, Family and Seoul team accounts, with Family highlighted" width="2720" height="1760" loading="lazy" decoding="async"></picture></a></div>
-  </div>
-  <div class="row2 rev">
-    <div class="txt">
-      <h3 class="disp">Drag to move</h3>
-      <p>In day view, drag an event to another calendar's column and it moves to that calendar. You can change the time in the same move.</p>
-      <div class="mini">
-        <div><b>·</b> Or move it from the right-click menu or while editing the event</div>
-        <div><b>·</b> The original is deleted only after the event is saved in the new calendar</div>
-        <div><b>·</b> Events with guests, repeats, online meetings or attachments can be copied but not moved</div>
-      </div>
-    </div>
-    <div class="shot"><a href="../assets/screenshots/en/move-to.jpg" data-shot="move-to"><picture><source class="shot-dark" srcset="../assets/screenshots/en/move-to-dark-1360.jpg 1360w, ../assets/screenshots/en/move-to-dark.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 1190px" media="not all"><img src="../assets/screenshots/en/move-to.jpg" srcset="../assets/screenshots/en/move-to-1360.jpg 1360w, ../assets/screenshots/en/move-to.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 1190px" alt="Day view with “Pick up package” being dragged from My calendar to 3 PM in the Family column. The original looks faded and the Family column is highlighted" width="2720" height="1760" loading="lazy" decoding="async"></picture></a></div>
+          <div><b>·</b> You can't create recurring events yet. Recurring events created in other apps do show up</div>
   </div>
 </div></section>
 
@@ -709,7 +636,6 @@ html[data-theme="dark"] .storebtn{background-image:url(../assets/ms-store-en-lig
         <div class="mini">
           <div><b>·</b> Title, location, time, guests, alert and notes</div>
           <div><b>·</b> Create a Google Meet or Teams meeting with one switch</div>
-          <div><b>·</b> Paste a Teams, Zoom or Google Meet link and PlanB recognizes it as an online meeting</div>
           <div><b>·</b> Give any event its own color, and name your colors</div>
         </div>
       </div>
@@ -720,7 +646,8 @@ html[data-theme="dark"] .storebtn{background-image:url(../assets/ms-store-en-lig
         <h3 class="disp">All your accounts together</h3>
         <p>Microsoft 365 for work, Google for yourself, iCloud for the family. Connect them all and tell them apart by color.</p>
         <div class="mini">
-          <div><b>·</b> A name and color for each account</div>
+          <div><b>·</b> Connect several accounts from the same service</div>
+          <div><b>·</b> Give each account its own name and color</div>
           <div><b>·</b> Show or hide any account</div>
           <div><b>·</b> Turn individual calendars on or off</div>
           <div><b>·</b> Filter events by color</div>
@@ -760,7 +687,6 @@ html[data-theme="dark"] .storebtn{background-image:url(../assets/ms-store-en-lig
         <p>Get a reminder before an event starts, and join or snooze right from the alert.</p>
         <div class="mini">
           <div><b>·</b> Choose how far ahead to be reminded</div>
-          <div><b>·</b> Join online meetings from the alert</div>
           <div><b>·</b> Snooze for 5, 10 or 30 minutes, an hour, or until the event starts</div>
         </div>
       </div>
@@ -811,59 +737,21 @@ html[data-theme="dark"] .storebtn{background-image:url(../assets/ms-store-en-lig
 </div></section>
 
 <section class="blk"><div class="wrap">
-  <h2 class="disp">Light and dark</h2>
-  <div class="k">Themes</div>
-  <p class="lead">Choose a light or dark theme for the whole app. You can pick the accent color too.</p>
-  <div class="grid two">
-    <div class="shot"><a href="../assets/screenshots/en/month-light.jpg"><img src="../assets/screenshots/en/month-light.jpg" srcset="../assets/screenshots/en/month-light-1360.jpg 1360w, ../assets/screenshots/en/month-light.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 47vw, 582px" alt="PlanB Calendar in the light theme" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
-    <div class="shot"><a href="../assets/screenshots/en/month-dark.jpg"><img src="../assets/screenshots/en/month-dark.jpg" srcset="../assets/screenshots/en/month-dark-1360.jpg 1360w, ../assets/screenshots/en/month-dark.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 47vw, 582px" alt="PlanB Calendar in the dark theme" width="2720" height="1760" loading="lazy" decoding="async"></a></div>
-  </div>
-</div></section>
-
-<section class="blk"><div class="wrap">
   <h2 class="disp">Small things that help</h2>
   <div class="k">And more</div>
   <div class="small-features">
     <div class="feat"><h3>A sidebar that expands</h3><p>Double-click the title of the mini calendar, calendar list or tasks to make it fill the sidebar. The mini calendar then scrolls through the months.</p></div>
     <div class="feat"><h3>Right-click to add</h3><p>Right-click a date or an event to add a new event or task on that day.</p></div>
-    <div class="feat"><h3>Undo a move</h3><p>Moved something by mistake? Each time you press Ctrl + Z, the last event or task you moved goes back to where it was.</p></div>
     <div class="feat"><h3>Public holidays by country</h3><p>Choose your country and its public holidays appear in red. Add another country to see its holidays too, each with a two-letter label.</p></div>
-    <div class="feat"><h3>Stored on your PC</h3><p>Events are saved on your device first and sync only through the accounts you connect.</p></div>
+    <div class="feat"><h3>Light and dark themes</h3><p>Switch the whole app between light and dark, and pick the accent color too.</p></div>
     <div class="feat"><h3>Keyboard shortcuts</h3><div><p>Get around without the mouse.</p>
       <dl class="keys">
         <dt>New event</dt><dd>N</dd>
         <dt>Today</dt><dd>T</dd>
         <dt>Month / week / day</dt><dd>M · W · D</dd>
         <dt>Search</dt><dd>Ctrl + F</dd>
-        <dt>Undo</dt><dd>Ctrl + Z</dd>
+        <dt>Undo moving an event</dt><dd>Ctrl + Z</dd>
       </dl></div></div>
-  </div>
-</div></section>
-
-<section class="blk"><div class="wrap">
-  <h2 class="disp">What works with each service</h2>
-  <div class="k">Supported services</div>
-  <p class="lead">How syncing works depends on the service.</p>
-  <table class="cmp">
-    <thead><tr><th>Service</th><th>Sync</th></tr></thead>
-    <tbody>
-      <tr><td>Google Calendar</td><td>Two-way (create, edit and delete)</td></tr>
-      <tr><td>Google Workspace</td><td>Two-way (sign in with your work account)</td></tr>
-      <tr><td>Microsoft 365 (Outlook)</td><td>Two-way (create, edit and delete)</td></tr>
-      <tr><td>Microsoft 365 Business</td><td>Two-way (sign in with your work or school account)</td></tr>
-      <tr><td>Apple iCloud</td><td>Two-way (app-specific password)</td></tr>
-      <tr><td>Notion</td><td>Two-way (sign in with Notion)</td></tr>
-      <tr><td>URL (ICS) subscription</td><td>Read-only (holidays, team schedules and other shared calendars)</td></tr>
-      <tr><td>NAVER Calendar</td><td>Two-way (app password)</td></tr>
-      <tr><td>NAVER WORKS</td><td>Two-way (work account and app password)</td></tr>
-    </tbody>
-  </table>
-  <div class="mini">
-          <div><b>·</b> Windows 10 and 11 only. There is no macOS, iOS or Android app</div>
-          <div><b>·</b> Offline, you can view events but not create or change them</div>
-          <div><b>·</b> You can copy or move events between accounts, but Notion events and events with guests, repeats, online meetings or attachments can't be moved</div>
-          <div><b>·</b> You can't create recurring events yet. Recurring events created in other apps do show up</div>
-          <div><b>·</b> Maps, place search and departure alerts (reminders of when to leave) work only in South Korea</div>
   </div>
 </div></section>
 
@@ -871,13 +759,8 @@ html[data-theme="dark"] .storebtn{background-image:url(../assets/ms-store-en-lig
   <h2 class="disp">FAQ</h2>
   <div class="k">Common questions</div>
   <div class="faq">
-    <details open><summary>Which calendar services does it support? <span class="pl">＋</span></summary><p>Google Calendar, Microsoft 365 (Outlook), Apple iCloud, Notion, NAVER and NAVER WORKS sync both ways. Calendars you subscribe to by URL (ICS) are read-only.</p></details>
-    <details><summary>Can I see Google, Outlook and iCloud calendars in one place? <span class="pl">＋</span></summary><p>Yes. Connect each account once and all your events show up on one calendar. Each account and calendar has its own color, so you can still tell them apart.</p></details>
-    <details><summary>Can I connect more than one account from the same service? <span class="pl">＋</span></summary><p>Yes. You can add several Google accounts, for example, and give each one its own name and color.</p></details>
-    <details><summary>Can I copy or move events between calendars? <span class="pl">＋</span></summary><p>Yes. Right-click an event and choose a calendar, even one in a different account. In day view, you can also drag an event to another calendar's column to move it. Events with guests, repeats, online meetings or attachments can be copied but not moved, and attachments aren't copied. You can't copy or move events to a Notion calendar.</p></details>
+    <details open><summary>Can I see Google, Outlook and iCloud calendars in one place? <span class="pl">＋</span></summary><p>Yes. Connect each account once and all your events show up on one calendar. Each account and calendar has its own color, so you can still tell them apart.</p></details>
     <details><summary>What does two-way sync mean? <span class="pl">＋</span></summary><p>When you create or change an event in PlanB, the original calendar is updated too, so you see the same thing on your phone and on the web. Changes you make there show up in PlanB.</p></details>
-    <details><summary>Does it work with Google Tasks and Microsoft To Do? <span class="pl">＋</span></summary><p>Yes. Connect your Google or Microsoft account and your tasks show up in the sidebar. Tasks you add or complete in PlanB are updated in the original service too. You can also keep tasks on this PC without an account.</p></details>
-    <details><summary>Can I keep my calendar on the Windows desktop? <span class="pl">＋</span></summary><p>Yes. Turn on a <b>desktop widget</b> and your schedule stays on the desktop even when the app window is closed. There are four types: month, month + agenda, mini calendar, and agenda. You can also adjust the background opacity.</p></details>
     <details><summary>How do I connect Apple iCloud? <span class="pl">＋</span></summary><p>Use your Apple ID and an <b>app-specific password</b>, which you create on Apple's account page. Apple doesn't let other apps sign in with your regular password.</p></details>
     <details><summary>Does it work outside South Korea? <span class="pl">＋</span></summary><p>Yes. Choose your country under Settings › General, and dates, times and public holidays follow it. Maps, place search, departure alerts and lunar dates work only in South Korea, so they stay hidden elsewhere.</p></details>
     <details><summary>Which countries' public holidays are included? <span class="pl">＋</span></summary><p>Australia, Canada, Ireland, New Zealand, South Korea, the United Kingdom (England) and the United States. You can show more than one country at a time. Only nationwide public holidays are included, not regional ones.</p></details>
