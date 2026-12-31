@@ -414,7 +414,7 @@ footer{padding:64px 0 32px;border-top:1px solid var(--line);color:var(--mut);}
 .footer-intro{max-width:260px;font-size:14px;}
 .footer-intro .brand{margin-bottom:12px;}
 footer .brand .pb-wm{height:28px;}
-.fbot{--pbname:var(--mut);}
+.fbot{--pbname:var(--mut);}details p{--pbname:var(--body);}
 .fcol h4{font-size:14px;font-weight:600;margin-bottom:12px;}
 .fcol a{display:block;font-size:14px;padding:7px 0;}
 .fbot{border-top:1px solid var(--line);padding-top:24px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
@@ -572,7 +572,7 @@ html[data-theme="dark"] .storebtn{background-image:url(../assets/ms-store-en-lig
 
 <nav><div class="wrap navrow">
   <a class="brand" href="./" aria-label="PlanB Calendar"><img class="pb-wm pb-wm-l" src="../assets/wordmark-black.svg" alt="PlanB Calendar"><img class="pb-wm pb-wm-d" src="../assets/wordmark-white.svg" alt="PlanB Calendar"></a>
-  <div class="navlinks" id="navLinks"><a href="#services">Calendars</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="../releases.html?lang=en">Release notes</a><a href="bug-report.html">Report a bug</a><a href="donate.html">Donate</a><a href="../" lang="ko" hreflang="ko">한국어</a></div>
+  <div class="navlinks" id="navLinks"><a href="#services">Calendars</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="blog/">Blog</a><a href="../releases.html?lang=en">Release notes</a><a href="bug-report.html">Report a bug</a><a href="donate.html">Donate</a><a href="../" lang="ko" hreflang="ko">한국어</a></div>
   <!-- 해 아이콘 기하: Feather Icons (MIT) Copyright (c) 2013-2023 Cole Bemis --><button class="tgl" id="themeBtn" hidden aria-pressed="false" aria-label="Switch between light and dark"><span class="tgl-stars" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="9" r="1.5"/><circle cx="12.5" cy="5" r="1.1"/><circle cx="17.5" cy="12.5" r="1.3"/></svg></span><span class="tgl-knob"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><mask class="tgl-mask" id="planbMoonMask"><rect x="0" y="0" width="100%" height="100%" fill="#fff"/><circle cx="24" cy="10" r="6" fill="#000"/></mask><circle class="tgl-sun" cx="12" cy="12" r="6" fill="currentColor" mask="url(#planbMoonMask)"/><g class="tgl-beams" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></g></svg></span></button>
   <a class="btn btnP" href="#download" aria-label="Download"><svg class="dl-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span class="dl-txt">Download</span></a><button class="navtoggle" id="navBtn" hidden aria-controls="navLinks" aria-expanded="false" aria-label="Menu">☰</button>
 </div><div class="tiptheme" id="themeTip" hidden><span class="tiptheme-arrow" aria-hidden="true"></span><button type="button" class="tiptheme-go" id="themeTipGo"></button><button type="button" class="tiptheme-x" id="themeTipX" aria-label="Dismiss">&times;</button></div></nav>
@@ -676,7 +676,7 @@ html[data-theme="dark"] .storebtn{background-image:url(../assets/ms-store-en-lig
         <div class="mini">
           <div><b>·</b> Recognizes Teams, Zoom, Google Meet, Webex and Whereby links</div>
           <div><b>·</b> See who has accepted</div>
-          <div><b>·</b> Accept, decline or answer Maybe without leaving PlanB</div>
+          <div><b>·</b> Accept, decline or answer Maybe without leaving <span class="pbname" style="--pbname:var(--mut)">PlanB</span></div>
         </div>
       </div>
       <div class="shot" style="--z:1.45;--ox:10.29%;--oy:39.88%;--tx:3.74%;--ty:10.12%"><a href="../assets/screenshots/en/detail-meeting.jpg" data-shot="detail-meeting"><picture><source class="shot-dark" srcset="../assets/screenshots/en/detail-meeting-dark-1360.jpg 1360w, ../assets/screenshots/en/detail-meeting-dark.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 1116px" media="not all"><img src="../assets/screenshots/en/detail-meeting.jpg" srcset="../assets/screenshots/en/detail-meeting-1360.jpg 1360w, ../assets/screenshots/en/detail-meeting.jpg 2720w" sizes="(max-width:700px) 88vw, (max-width:1100px) 95vw, 1116px" alt="Event details with a Microsoft Teams Join button, alert, organizer, guests, response buttons and notes" width="2720" height="1760" loading="lazy" decoding="async"></picture></a></div>
@@ -760,7 +760,7 @@ html[data-theme="dark"] .storebtn{background-image:url(../assets/ms-store-en-lig
   <div class="k">Common questions</div>
   <div class="faq">
     <details open><summary>Can I see Google, Outlook and iCloud calendars in one place? <span class="pl">＋</span></summary><p>Yes. Connect each account once and all your events show up on one calendar. Each account and calendar has its own color, so you can still tell them apart.</p></details>
-    <details><summary>What does two-way sync mean? <span class="pl">＋</span></summary><p>When you create or change an event in PlanB, the original calendar is updated too, so you see the same thing on your phone and on the web. Changes you make there show up in PlanB.</p></details>
+    <details><summary>What does two-way sync mean? <span class="pl">＋</span></summary><p>When you create or change an event in <span class="pbname">PlanB</span>, the original calendar is updated too, so you see the same thing on your phone and on the web. Changes you make there show up in <span class="pbname">PlanB</span>.</p></details>
     <details><summary>How do I connect Apple iCloud? <span class="pl">＋</span></summary><p>Use your Apple ID and an <b>app-specific password</b>, which you create on Apple's account page. Apple doesn't let other apps sign in with your regular password.</p></details>
     <details><summary>Does it work outside South Korea? <span class="pl">＋</span></summary><p>Yes. Choose your country under Settings › General, and dates, times and public holidays follow it. Maps, place search, departure alerts and lunar dates work only in South Korea, so they stay hidden elsewhere.</p></details>
     <details><summary>Which countries' public holidays are included? <span class="pl">＋</span></summary><p>Australia, Canada, Ireland, New Zealand, South Korea, the United Kingdom (England) and the United States. You can show more than one country at a time. Only nationwide public holidays are included, not regional ones.</p></details>
@@ -768,7 +768,7 @@ html[data-theme="dark"] .storebtn{background-image:url(../assets/ms-store-en-lig
     <details><summary>Is it free? <span class="pl">＋</span></summary><p>Yes. There are no paid plans, ads or in-app purchases.</p></details>
     <details><summary>Where is my data stored? <span class="pl">＋</span></summary><p>On your PC. Events sync only through the accounts you connect yourself.</p></details>
     <details><summary>Does it work offline? <span class="pl">＋</span></summary><p>You can still view your events. To create or change one, you need to be online.</p></details>
-    <details><summary>Is there a Mac, iPhone or Android app? <span class="pl">＋</span></summary><p>No, PlanB is for Windows 10 and 11 only. But if you connect the calendars you use on your phone, such as Google or iCloud, you'll see those events on your PC.</p></details>
+    <details><summary>Is there a Mac, iPhone or Android app? <span class="pl">＋</span></summary><p>No, <span class="pbname">PlanB</span> is for Windows 10 and 11 only. But if you connect the calendars you use on your phone, such as Google or iCloud, you'll see those events on your PC.</p></details>
   </div>
 </div></section>
 
@@ -787,7 +787,7 @@ html[data-theme="dark"] .storebtn{background-image:url(../assets/ms-store-en-lig
       <p>A desktop calendar for Windows that brings all your events together.</p>
     </div>
     <div class="fcol"><h4>Product</h4><a href="#services">Calendars</a><a href="#features">Features</a><a href="../releases.html?lang=en">Release notes</a></div>
-    <div class="fcol"><h4>Help</h4><a href="#faq">FAQ</a><a href="bug-report.html">Report a bug</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a></div>
+    <div class="fcol"><h4>Help</h4><a href="blog/">Blog</a><a href="#faq">FAQ</a><a href="bug-report.html">Report a bug</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a></div>
     <div class="fcol"><h4>Links</h4><a href="#download">Download</a><a href="donate.html">Donate</a><a href="../" lang="ko" hreflang="ko">한국어</a></div>
   </div>
   <div class="fbot"><span>© 2026 <span class="pbname">PlanB</span> Calendar</span><span>Made by DASIDA7</span></div>

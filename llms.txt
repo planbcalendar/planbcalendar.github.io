@@ -42,6 +42,8 @@ PlanB Calendar(플랜비 캘린더)는 흩어진 캘린더를 한 화면에서 �
 - 반복 일정은 외부에서 만든 것을 읽을 수는 있지만, 앱에서 새로 만들 수는 없습니다.
 
 ## 가이드
+- [아이폰 캘린더 PC에서 보는 법 — 윈도우에서 되는 3가지 방법](https://planb-calendar.co.kr/blog/iphone-calendar-pc.html)
+- [구글 할 일과 Microsoft To Do 같이 보는 법 — 회사 일과 개인 일을 한 화면에](https://planb-calendar.co.kr/blog/google-tasks-microsoft-todo.html)
 - [네이버 캘린더를 PC(데스크탑)에서 쓰는 3가지 방법](https://planb-calendar.co.kr/blog/naver-calendar-desktop.html)
 - [네이버 캘린더와 구글 캘린더 연동, 진짜 되나 — 되는 것과 안 되는 것](https://planb-calendar.co.kr/blog/naver-google-calendar-sync.html)
 - [회사는 아웃룩, 개인은 구글, 아이폰은 애플 — 캘린더 3개를 한 화면에서 보는 법](https://planb-calendar.co.kr/blog/outlook-google-apple-calendar.html)
@@ -49,12 +51,14 @@ PlanB Calendar(플랜비 캘린더)는 흩어진 캘린더를 한 화면에서 �
 - [구글·네이버·회사 캘린더를 하나로 합쳐 보는 법](https://planb-calendar.co.kr/blog/combine-calendars.html)
 - [바탕화면에 일정 띄우기 — 무료 캘린더 위젯 고르는 법](https://planb-calendar.co.kr/blog/desktop-calendar-widget.html)
 - [브라우저 탭 여러 개 vs 캘린더 앱 하나 — 왜 데스크탑 앱인가](https://planb-calendar.co.kr/blog/app-vs-browser.html)
+- [How to See Your iPhone Calendar on a Windows PC: 3 Ways (English)](https://planb-calendar.co.kr/en/blog/iphone-calendar-pc.html)
+- [How to See Google Tasks and Microsoft To Do in One Place (English)](https://planb-calendar.co.kr/en/blog/google-tasks-microsoft-todo.html)
 
 ## 링크
 - [홈페이지](https://planb-calendar.co.kr/) · [English](https://planb-calendar.co.kr/en/)
 - [Microsoft Store 다운로드](https://apps.microsoft.com/detail/9NCMRXGNJJM2)
 - [설치 파일 직접 받기](https://github.com/planbcalendar/planbcalendar.github.io/releases/latest/download/planb-setup.exe)
-- [블로그](https://planb-calendar.co.kr/blog/)
+- [블로그](https://planb-calendar.co.kr/blog/) · [Blog (English)](https://planb-calendar.co.kr/en/blog/)
 - [릴리스 노트](https://planb-calendar.co.kr/releases.html)
 - [개인정보처리방침](https://planb-calendar.co.kr/privacy.html)
 - [이용약관](https://planb-calendar.co.kr/terms.html)

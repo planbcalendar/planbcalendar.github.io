@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>네이버 캘린더를 PC(데스크탑)에서 쓰는 3가지 방법 — PlanB Calendar</title>
+<title>네이버 캘린더를 PC(데스크탑)에서 쓰는 3가지 방법 — planb Calendar</title>
 <meta name="description" content="네이버 캘린더는 공식 PC 데스크탑 앱이 없음. 브라우저·모바일 앱·데스크탑 캘린더 앱(CalDAV) 세 가지 방법을 비교하고, PC에서 네이버 일정을 양방향으로 쓰는 법을 정리했음.">
 <meta name="keywords" content="네이버 캘린더 PC, 네이버 캘린더 설치, 네이버 캘린더 바탕화면, 네이버 캘린더 앱, 네이버 캘린더 동기화, 네이버 일정 PC, 데스크탑 캘린더, PlanB Calendar, 플랜비 캘린더">
 <link rel="canonical" href="https://planb-calendar.co.kr/blog/naver-calendar-desktop.html">
@@ -191,7 +191,9 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
   .footer-intro .brand{color:var(--ink);margin-bottom:12px;white-space:nowrap;}
   footer .brand .pb-wm{height:28px;}
   /* HTML 글자는 PlanB 그대로, 보이는 모양만 로고 글자 — 설명은 index.html 의 .pbname */
-  @supports (mask-size:contain) or (-webkit-mask-size:contain){.pbname{display:inline-block;width:2.53em;height:.954em;vertical-align:-.215em;margin-right:.04em;overflow:hidden;white-space:nowrap;color:transparent;background:var(--mut);-webkit-mask:url(../assets/planb-letters.svg) 0 0/contain no-repeat;mask:url(../assets/planb-letters.svg) 0 0/contain no-repeat;}}
+  @supports (mask-size:contain) or (-webkit-mask-size:contain){.pbname{display:inline-block;width:2.53em;height:.954em;vertical-align:-.215em;margin-right:.04em;overflow:hidden;white-space:nowrap;color:transparent;background:var(--pbname,var(--ink));-webkit-mask:url(../assets/planb-letters.svg) 0 0/contain no-repeat;mask:url(../assets/planb-letters.svg) 0 0/contain no-repeat;}}
+  /* 본문 속 로고 글자는 «그 자리 글자색»을 따른다 — color 를 투명으로 두는 부품이라 currentColor 를 못 쓴다 */
+  .art{--pbname:var(--body);}.art h2,.art h3,.art b,.art th,.faq .q{--pbname:var(--ink);}.art td:first-child,.callout p{--pbname:var(--mut);}.fbot{--pbname:var(--mut);}.art h3 .pbname{margin-left:.1em;}
   @media(forced-colors:active){.pbname{background:CanvasText;forced-color-adjust:none;}}
   .fcol h4{color:var(--ink);font-size:14px;font-weight:600;margin-bottom:12px;}
   .fcol a{display:block;font-size:14px;padding:7px 0;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;
@@ -223,7 +225,7 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
       <li>네이버 캘린더는 <b>공식 PC 데스크탑 앱이 없음</b>.</li>
       <li>PC에서 쓰는 방법 3가지 — <b>① 브라우저</b>, <b>② 모바일 앱</b>, <b>③ CalDAV로 데스크탑 캘린더 앱에 연동(추천)</b>.</li>
       <li>③은 <b>네이버 아이디 + 앱 비밀번호</b>로 연결하며, 앱과 네이버가 <b>양방향</b>으로 동기화됨.</li>
-      <li>PlanB Calendar를 쓰면 네이버뿐 아니라 구글·MS·애플·노션까지 <b>한 화면</b>에 모아 볼 수 있음.</li>
+      <li><span class="pbname">PlanB</span> Calendar를 쓰면 네이버뿐 아니라 구글·MS·애플·노션까지 <b>한 화면</b>에 모아 볼 수 있음.</li>
     </ul>
   </div>
 
@@ -247,13 +249,14 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
     <img src="../assets/screenshots/account.jpg" alt="PlanB Calendar 설정 화면 — 캘린더 계정 추가 타일(Microsoft 365·Google·Apple·네이버·Notion·URL/ICS)과 연결된 Microsoft·Google·네이버·Apple 계정 목록">
     <figcaption>설정 &gt; 계정에서 네이버를 포함한 여러 캘린더를 연결함.</figcaption>
   </figure>
-  <p><b>PlanB Calendar(플랜비 캘린더)</b>가 이 방식으로 네이버·네이버웍스 캘린더를 연동함. 게다가 네이버 하나만이 아니라 구글·Microsoft 365·애플·노션까지 <b>여러 계정을 한 화면에 겹쳐서</b> 볼 수 있음. 회사 계정과 개인 계정을 색으로 구분해 한눈에 보는 식.</p>
+  <p><b><span class="pbname">PlanB</span> Calendar(플랜비 캘린더)</b>가 이 방식으로 네이버·네이버웍스 캘린더를 연동함. 게다가 네이버 하나만이 아니라 구글·Microsoft 365·애플·노션까지 <b>여러 계정을 한 화면에 겹쳐서</b> 볼 수 있음. 회사 계정과 개인 계정을 색으로 구분해 한눈에 보는 식.</p>
   <figure class="narrow">
     <img src="../assets/screenshots/sidebar-cal.jpg" width="550" height="1076" alt="PlanB Calendar 사이드바의 캘린더 목록 — Microsoft·Google·네이버·네이버웍스·Apple 계정과 구독, 일정 색상별 목록이 색으로 구분되어 있고, 회사 계정의 팀 공유 캘린더는 체크를 꺼 둠">
     <figcaption>사이드바에서 여러 계정을 색으로 구분해 한눈에.</figcaption>
   </figure>
   <p>일정에 참석자를 추가하면 <b>초대 메일이 발송</b>되고, 상대는 메일에서 바로 참석 여부를 응답할 수 있음. 알림도 브라우저가 아니라 PC 알림으로 뜸.</p>
   <p><b>바탕화면에 띄워 두고 싶다면</b> 앱 창을 열지 않아도 되는 데스크탑 위젯을 쓸 수 있음. 연결한 네이버 일정이 그대로 위젯에 올라옴. 고르는 기준은 <a href="desktop-calendar-widget.html" style="color:var(--accent);font-weight:600;">바탕화면 캘린더 위젯 고르는 법</a>에 정리했음.</p>
+  <p><b>아이폰을 같이 쓴다면</b> 아이폰 일정도 한 화면에 올릴 수 있음. 연결하는 순서는 <a href="iphone-calendar-pc.html" style="color:var(--accent);font-weight:600;">아이폰 캘린더 PC에서 보는 법</a>에 있음.</p>
   <figure>
     <img src="../assets/screenshots/getemail.jpg" alt="일정에 참석자를 추가하면 참석자에게 초대 메일이 발송되고, 메일에서 참석 여부(예·아니요·미정)를 바로 응답할 수 있음">
     <figcaption>참석자를 추가하면 초대 메일이 발송되고, 상대는 메일에서 바로 응답함.</figcaption>
@@ -264,18 +267,18 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
     <tr><th>방법</th><th>PC에서 바로 보기</th><th>여러 계정 통합</th><th>양방향 편집</th></tr>
     <tr><td>브라우저</td><td>△ (탭 필요)</td><td>✕</td><td>○</td></tr>
     <tr><td>모바일 앱</td><td>✕</td><td>△</td><td>○</td></tr>
-    <tr><td>데스크탑 앱(PlanB)</td><td>○</td><td>○</td><td>○</td></tr>
+    <tr><td>데스크탑 앱(<span class="pbname">PlanB</span>)</td><td>○</td><td>○</td><td>○</td></tr>
   </table>
   <p>정리하면, 가끔 확인만 하면 브라우저로 충분하지만 <b>PC에서 네이버 일정을 자주 보고 편집하거나 다른 계정과 같이 보고 싶다면</b> 데스크탑 캘린더 앱으로 연동하는 게 가장 편함.</p>
 
   <div class="faq">
     <h2>자주 묻는 질문</h2>
     <div class="q">네이버 캘린더를 PC 앱으로 쓸 수 있나요?</div>
-    <p class="a">네이버는 공식 데스크탑 앱이 없지만, CalDAV를 지원하는 데스크탑 캘린더 앱(PlanB Calendar 등)에 네이버 아이디와 앱 비밀번호로 연결하면 브라우저 없이 PC에서 양방향으로 쓸 수 있음.</p>
+    <p class="a">네이버는 공식 데스크탑 앱이 없지만, CalDAV를 지원하는 데스크탑 캘린더 앱(<span class="pbname">PlanB</span> Calendar 등)에 네이버 아이디와 앱 비밀번호로 연결하면 브라우저 없이 PC에서 양방향으로 쓸 수 있음.</p>
     <div class="q">앱에서 만든 일정이 네이버 캘린더에도 반영되나요?</div>
     <p class="a">반영됨. CalDAV 양방향 동기화라 앱에서 만들거나 고친 일정이 네이버 원본에 그대로 반영되고, 네이버에서 바꾼 일정도 앱에 반영됨.</p>
     <div class="q">네이버 캘린더와 구글·회사 캘린더를 같이 볼 수 있나요?</div>
-    <p class="a">가능함. PlanB Calendar는 네이버·네이버웍스·구글·Microsoft 365·애플·노션 캘린더를 한 화면에 색으로 구분해 함께 표시함. 회사 아웃룩과 개인 구글, 아이폰 일정을 같이 쓰는 경우는 <a href="outlook-google-apple-calendar.html" style="color:var(--accent);font-weight:600;">캘린더 3개를 한 화면에서 보는 법</a>에 단계별로 정리했음.</p>
+    <p class="a">가능함. <span class="pbname">PlanB</span> Calendar는 네이버·네이버웍스·구글·Microsoft 365·애플·노션 캘린더를 한 화면에 색으로 구분해 함께 표시함. 회사 아웃룩과 개인 구글, 아이폰 일정을 같이 쓰는 경우는 <a href="outlook-google-apple-calendar.html" style="color:var(--accent);font-weight:600;">캘린더 3개를 한 화면에서 보는 법</a>에 단계별로 정리했음.</p>
     <div class="q">네이버 캘린더를 PC에 까는 방법이 있나요?</div>
     <p class="a">네이버가 내놓은 <b>PC 설치 파일은 없음</b>. 그래서 설치해서 쓰고 싶다면, CalDAV를 지원하는 데스크탑 캘린더 앱을 설치하고 네이버 아이디와 앱 비밀번호로 연결하는 것이 가장 가까움. 설치하면 브라우저를 열지 않고도 네이버 일정을 바로 보고 고칠 수 있음.</p>
     <div class="q">네이버 캘린더를 바탕화면에 고정할 수 있나요?</div>
@@ -284,7 +287,7 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
 
   <div class="callout">
     <h3>네이버 일정, PC에서 바로 써보기</h3>
-    <p>PlanB Calendar는 무료 Windows 데스크탑 캘린더 앱임. 네이버·구글·애플 캘린더를 한곳에서.</p>
+    <p><span class="pbname">PlanB</span> Calendar는 무료 Windows 데스크탑 캘린더 앱임. 네이버·구글·애플 캘린더를 한곳에서.</p>
     <a class="btn btnP" href="https://github.com/planbcalendar/planbcalendar.github.io/releases/latest/download/planb-setup.exe">Windows용 다운로드</a>
   </div>
 </article>

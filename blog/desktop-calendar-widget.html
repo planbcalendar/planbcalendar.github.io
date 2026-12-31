@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>바탕화면에 일정 띄우기 — 무료 캘린더 위젯 고르는 법 — PlanB Calendar</title>
+<title>바탕화면에 일정 띄우기 — 무료 캘린더 위젯 고르는 법 — planb Calendar</title>
 <meta name="description" content="바탕화면 캘린더 위젯은 「무료」와 「캘린더 연동」이 같이 오지 않는 경우가 많음. 무료판에서 연동이 막히는 앱, 구글만 되는 앱을 비교하고 위젯을 고를 때 볼 네 가지를 정리했음.">
 <meta name="keywords" content="바탕화면 캘린더 위젯, 네이버 캘린더 바탕화면, 윈도우 달력 위젯, 데스크탑 캘린더 위젯, 구글 캘린더 위젯, 무료 캘린더 위젯, PlanB Calendar, 플랜비 캘린더">
 <link rel="canonical" href="https://planb-calendar.co.kr/blog/desktop-calendar-widget.html">
@@ -193,7 +193,9 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
   .footer-intro .brand{color:var(--ink);margin-bottom:12px;white-space:nowrap;}
   footer .brand .pb-wm{height:28px;}
   /* HTML 글자는 PlanB 그대로, 보이는 모양만 로고 글자 — 설명은 index.html 의 .pbname */
-  @supports (mask-size:contain) or (-webkit-mask-size:contain){.pbname{display:inline-block;width:2.53em;height:.954em;vertical-align:-.215em;margin-right:.04em;overflow:hidden;white-space:nowrap;color:transparent;background:var(--mut);-webkit-mask:url(../assets/planb-letters.svg) 0 0/contain no-repeat;mask:url(../assets/planb-letters.svg) 0 0/contain no-repeat;}}
+  @supports (mask-size:contain) or (-webkit-mask-size:contain){.pbname{display:inline-block;width:2.53em;height:.954em;vertical-align:-.215em;margin-right:.04em;overflow:hidden;white-space:nowrap;color:transparent;background:var(--pbname,var(--ink));-webkit-mask:url(../assets/planb-letters.svg) 0 0/contain no-repeat;mask:url(../assets/planb-letters.svg) 0 0/contain no-repeat;}}
+  /* 본문 속 로고 글자는 «그 자리 글자색»을 따른다 — color 를 투명으로 두는 부품이라 currentColor 를 못 쓴다 */
+  .art{--pbname:var(--body);}.art h2,.art h3,.art b,.art th,.faq .q{--pbname:var(--ink);}.art td:first-child,.callout p{--pbname:var(--mut);}.fbot{--pbname:var(--mut);}.art h3 .pbname{margin-left:.1em;}
   @media(forced-colors:active){.pbname{background:CanvasText;forced-color-adjust:none;}}
   .fcol h4{color:var(--ink);font-size:14px;font-weight:600;margin-bottom:12px;}
   .fcol a{display:block;font-size:14px;padding:7px 0;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;
@@ -254,7 +256,7 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
 
   <h2>비교표</h2>
   <table>
-    <tr><th>항목</th><th>A 무료판</th><th>A 유료판</th><th>B</th><th>PlanB 위젯</th></tr>
+    <tr><th>항목</th><th>A 무료판</th><th>A 유료판</th><th>B</th><th><span class="pbname">PlanB</span> 위젯</th></tr>
     <tr><td>값</td><td>무료</td><td>10유로 가량 1회</td><td>무료</td><td>무료</td></tr>
     <tr><td>구글 캘린더</td><td>✕</td><td>○</td><td>○</td><td>○</td></tr>
     <tr><td>Microsoft 365</td><td>✕</td><td>○</td><td>✕</td><td>○</td></tr>
@@ -264,8 +266,8 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
   </table>
   <p>표의 △는 <b>된다고 단정할 수 없다는 뜻</b>. A 유료판은 CalDAV 표준을 지원하므로 그 방식을 쓰는 서비스는 연결될 가능성이 있지만, 실제로 확인해 본 결과가 아니라 그대로 적었음.</p>
 
-  <h2>PlanB Calendar의 위젯</h2>
-  <p>PlanB Calendar는 무료 Windows 캘린더 앱이고, 바탕화면 위젯을 함께 제공함. 앱에 연결한 계정이 그대로 위젯에 올라오는 구조라, <b>네이버·구글·Microsoft 365·Apple iCloud·Notion을 한 위젯에서 같이 봄</b>.</p>
+  <h2><span class="pbname">PlanB</span> Calendar의 위젯</h2>
+  <p><span class="pbname">PlanB</span> Calendar는 무료 Windows 캘린더 앱이고, 바탕화면 위젯을 함께 제공함. 앱에 연결한 계정이 그대로 위젯에 올라오는 구조라, <b>네이버·구글·Microsoft 365·Apple iCloud·Notion을 한 위젯에서 같이 봄</b>.</p>
   <p>위젯 종류는 네 가지 — <b>월뷰</b>(한 달 전체), <b>월뷰 + 아젠다</b>(달력과 일정 목록을 나란히), <b>미니 캘린더</b>(작은 달력), <b>아젠다</b>(다가오는 일정 목록). 설정 &gt; 위젯에서 고름.</p>
   <figure>
     <img src="../assets/screenshots/widget-month-dark.jpg" alt="PlanB Calendar 월뷰 위젯이 바탕화면에 떠 있는 모습 — 한 달 달력에 업무·개인·가족 일정이 서로 다른 색으로 표시되고, 여러 날에 걸친 일정은 가로 막대로 보임">
@@ -296,16 +298,16 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
     <div class="q">바탕화면 캘린더 위젯은 무료로 쓸 수 있나요?</div>
     <p class="a">위젯 자체는 무료인 앱이 여럿 있음. 다만 무료판에서는 구글·Outlook 같은 외부 캘린더 연동이 유료 기능으로 묶여 있는 경우가 많아, 무료로 설치하면 일정이 비어 있는 달력만 보일 수 있음. 설치 전에 「무료판에서도 내 계정을 연결할 수 있는지」를 확인하는 게 좋음.</p>
     <div class="q">네이버 캘린더 일정을 바탕화면 위젯으로 볼 수 있나요?</div>
-    <p class="a">PlanB Calendar는 네이버·네이버웍스 캘린더를 CalDAV로 연결하고, 연결한 계정의 일정이 바탕화면 위젯에도 함께 표시됨. 무료 위젯 앱 중에는 구글 캘린더만 지원하는 경우가 많아 네이버 일정은 보이지 않을 수 있음.</p>
+    <p class="a"><span class="pbname">PlanB</span> Calendar는 네이버·네이버웍스 캘린더를 CalDAV로 연결하고, 연결한 계정의 일정이 바탕화면 위젯에도 함께 표시됨. 무료 위젯 앱 중에는 구글 캘린더만 지원하는 경우가 많아 네이버 일정은 보이지 않을 수 있음.</p>
     <div class="q">위젯에 띄운 일정은 어디에 저장되나요?</div>
-    <p class="a">PlanB Calendar는 받아 온 일정을 사용자 PC에 저장하고, 로그인 정보는 운영체제의 암호화 저장소에 보관함. 암호화 열쇠가 지금 로그인한 Windows 사용자 계정에 묶여 있어 파일이 다른 PC로 복사되어도 열리지 않음.</p>
+    <p class="a"><span class="pbname">PlanB</span> Calendar는 받아 온 일정을 사용자 PC에 저장하고, 로그인 정보는 운영체제의 암호화 저장소에 보관함. 암호화 열쇠가 지금 로그인한 Windows 사용자 계정에 묶여 있어 파일이 다른 PC로 복사되어도 열리지 않음.</p>
     <div class="q">위젯만 쓰고 앱 창은 안 띄울 수 있나요?</div>
     <p class="a">가능함. 위젯은 앱 창과 별개로 바탕화면에 떠 있고, 앱 창을 닫아도 위젯은 남음. 위젯의 날짜를 누르면 그 날짜로 앱을 열 수 있음.</p>
   </div>
 
   <div class="callout">
     <h3>바탕화면에 내 일정 띄우기</h3>
-    <p>PlanB Calendar는 무료 Windows 데스크탑 캘린더 앱임. 네이버·구글·Microsoft 365·애플 일정을 한 위젯에서.</p>
+    <p><span class="pbname">PlanB</span> Calendar는 무료 Windows 데스크탑 캘린더 앱임. 네이버·구글·Microsoft 365·애플 일정을 한 위젯에서.</p>
     <a class="btn btnP" href="https://github.com/planbcalendar/planbcalendar.github.io/releases/latest/download/planb-setup.exe">Windows용 다운로드</a>
   </div>
 </article>

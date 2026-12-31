@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>네이버 캘린더와 구글 캘린더 연동, 진짜 되나 — 되는 것과 안 되는 것 — PlanB Calendar</title>
+<title>네이버 캘린더와 구글 캘린더 연동, 진짜 되나 — 되는 것과 안 되는 것 — planb Calendar</title>
 <meta name="description" content="네이버와 구글 캘린더를 잇는 방법을 방향별로 정리했음. 구글 일정을 네이버에서 보는 것은 되고, 한 번 옮기는 것도 되지만, 양쪽 실시간 양방향은 확인된 방법이 없음.">
 <meta name="keywords" content="네이버캘린더 구글캘린더 연동, 네이버 캘린더 구글 캘린더 동기화, 구글캘린더 네이버캘린더 연동, 네이버 구글 캘린더 연동, 캘린더 동기화, 애플캘린더 네이버캘린더 연동, PlanB Calendar, 플랜비 캘린더">
 <link rel="canonical" href="https://planb-calendar.co.kr/blog/naver-google-calendar-sync.html">
@@ -193,7 +193,9 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
   .footer-intro .brand{color:var(--ink);margin-bottom:12px;white-space:nowrap;}
   footer .brand .pb-wm{height:28px;}
   /* HTML 글자는 PlanB 그대로, 보이는 모양만 로고 글자 — 설명은 index.html 의 .pbname */
-  @supports (mask-size:contain) or (-webkit-mask-size:contain){.pbname{display:inline-block;width:2.53em;height:.954em;vertical-align:-.215em;margin-right:.04em;overflow:hidden;white-space:nowrap;color:transparent;background:var(--mut);-webkit-mask:url(../assets/planb-letters.svg) 0 0/contain no-repeat;mask:url(../assets/planb-letters.svg) 0 0/contain no-repeat;}}
+  @supports (mask-size:contain) or (-webkit-mask-size:contain){.pbname{display:inline-block;width:2.53em;height:.954em;vertical-align:-.215em;margin-right:.04em;overflow:hidden;white-space:nowrap;color:transparent;background:var(--pbname,var(--ink));-webkit-mask:url(../assets/planb-letters.svg) 0 0/contain no-repeat;mask:url(../assets/planb-letters.svg) 0 0/contain no-repeat;}}
+  /* 본문 속 로고 글자는 «그 자리 글자색»을 따른다 — color 를 투명으로 두는 부품이라 currentColor 를 못 쓴다 */
+  .art{--pbname:var(--body);}.art h2,.art h3,.art b,.art th,.faq .q{--pbname:var(--ink);}.art td:first-child,.callout p{--pbname:var(--mut);}.fbot{--pbname:var(--mut);}.art h3 .pbname{margin-left:.1em;}
   @media(forced-colors:active){.pbname{background:CanvasText;forced-color-adjust:none;}}
   .fcol h4{color:var(--ink);font-size:14px;font-weight:600;margin-bottom:12px;}
   .fcol a{display:block;font-size:14px;padding:7px 0;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;
@@ -285,7 +287,7 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
 
   <h2>애플·아웃룩·네이버웍스도 같은 이야기</h2>
   <p>「애플 캘린더와 네이버 캘린더 동기화」, 「네이버캘린더 아웃룩캘린더 연동」, 「네이버웍스 캘린더와 구글 캘린더」 — 묻는 이름만 다르고 사정은 같음. <b>서비스끼리 직접 잇는 길은 거의 없고, 있어도 한 방향 읽기 전용임.</b></p>
-  <p>그래서 답도 같음. 쓰는 캘린더가 둘 이상이면 <b>한 앱에 모아 연결하는 쪽</b>이 간단함. PlanB Calendar는 네이버·네이버웍스·구글·Microsoft 365·Apple iCloud·Notion을 한 화면에서 쓰고, URL(ICS) 구독도 함께 받음.</p>
+  <p>그래서 답도 같음. 쓰는 캘린더가 둘 이상이면 <b>한 앱에 모아 연결하는 쪽</b>이 간단함. <span class="pbname">PlanB</span> Calendar는 네이버·네이버웍스·구글·Microsoft 365·Apple iCloud·Notion을 한 화면에서 쓰고, URL(ICS) 구독도 함께 받음.</p>
 
   <div class="faq">
     <h2>자주 묻는 질문</h2>
@@ -301,7 +303,7 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
 
   <div class="callout">
     <h3>네이버와 구글, 한 화면에서 써보기</h3>
-    <p>PlanB Calendar는 무료 Windows 데스크탑 캘린더 앱임. 옮기거나 복사하지 않고 둘 다 그대로 씀.</p>
+    <p><span class="pbname">PlanB</span> Calendar는 무료 Windows 데스크탑 캘린더 앱임. 옮기거나 복사하지 않고 둘 다 그대로 씀.</p>
     <a class="btn btnP" href="https://github.com/planbcalendar/planbcalendar.github.io/releases/latest/download/planb-setup.exe">Windows용 다운로드</a>
   </div>
 </article>

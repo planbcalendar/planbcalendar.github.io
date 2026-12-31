@@ -3,14 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>네이버·구글·삼성 캘린더 PC 활용법 — PlanB Calendar 블로그</title>
-<meta name="description" content="네이버·구글·삼성 캘린더를 PC(윈도우)에서 쓰는 법, 여러 계정을 한 화면에 모으는 법, 바탕화면 캘린더 위젯 고르는 법까지. 실제로 되는 방법만 정리했음.">
-<meta name="keywords" content="네이버 캘린더 PC, 네이버 캘린더 바탕화면, 삼성 캘린더 PC, 갤럭시 일정 PC, 바탕화면 캘린더 위젯, 데스크탑 캘린더, 캘린더 통합, PlanB Calendar, 플랜비 캘린더">
+<title>네이버·구글·아이폰·삼성 캘린더 PC 활용법 — planb Calendar 블로그</title>
+<meta name="description" content="네이버·구글·아이폰·삼성 캘린더를 PC(윈도우)에서 쓰는 법, 여러 계정을 한 화면에 모으는 법, 바탕화면 캘린더 위젯 고르는 법까지. 실제로 되는 방법만 정리했음.">
+<meta name="keywords" content="네이버 캘린더 PC, 아이폰 캘린더 PC, 구글 할 일 PC, 네이버 캘린더 바탕화면, 삼성 캘린더 PC, 갤럭시 일정 PC, 바탕화면 캘린더 위젯, 데스크탑 캘린더, 캘린더 통합, PlanB Calendar, 플랜비 캘린더">
 <link rel="canonical" href="https://planb-calendar.co.kr/blog/">
+<link rel="alternate" hreflang="ko" href="https://planb-calendar.co.kr/blog/">
+<link rel="alternate" hreflang="en" href="https://planb-calendar.co.kr/en/blog/">
+<link rel="alternate" hreflang="x-default" href="https://planb-calendar.co.kr/en/blog/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
-<meta property="og:title" content="네이버·구글·삼성 캘린더 PC 활용법 — PlanB Calendar 블로그">
-<meta property="og:description" content="네이버·구글·삼성 캘린더를 PC에서 쓰는 법과, 바탕화면 위젯 고르는 법.">
+<meta property="og:title" content="네이버·구글·아이폰·삼성 캘린더 PC 활용법 — planb Calendar 블로그">
+<meta property="og:description" content="네이버·구글·아이폰·삼성 캘린더를 PC에서 쓰는 법과, 바탕화면 위젯 고르는 법.">
 <meta property="og:url" content="https://planb-calendar.co.kr/blog/">
 <meta property="og:image" content="https://planb-calendar.co.kr/assets/screenshots/month-light.jpg">
 <link rel="icon" href="../assets/icon-256.png">
@@ -159,7 +162,9 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
   .footer-intro .brand{color:var(--ink);margin-bottom:12px;white-space:nowrap;}
   footer .brand .pb-wm{height:28px;}
   /* HTML 글자는 PlanB 그대로, 보이는 모양만 로고 글자 — 설명은 index.html 의 .pbname */
-  @supports (mask-size:contain) or (-webkit-mask-size:contain){.pbname{display:inline-block;width:2.53em;height:.954em;vertical-align:-.215em;margin-right:.04em;overflow:hidden;white-space:nowrap;color:transparent;background:var(--mut);-webkit-mask:url(../assets/planb-letters.svg) 0 0/contain no-repeat;mask:url(../assets/planb-letters.svg) 0 0/contain no-repeat;}}
+  @supports (mask-size:contain) or (-webkit-mask-size:contain){.pbname{display:inline-block;width:2.53em;height:.954em;vertical-align:-.215em;margin-right:.04em;overflow:hidden;white-space:nowrap;color:transparent;background:var(--pbname,var(--ink));-webkit-mask:url(../assets/planb-letters.svg) 0 0/contain no-repeat;mask:url(../assets/planb-letters.svg) 0 0/contain no-repeat;}}
+  /* 본문 속 로고 글자는 «그 자리 글자색»을 따른다 — color 를 투명으로 두는 부품이라 currentColor 를 못 쓴다 */
+  .art{--pbname:var(--body);}.art h2,.art h3,.art b,.art th,.faq .q{--pbname:var(--ink);}.art td:first-child,.callout p{--pbname:var(--mut);}.fbot{--pbname:var(--mut);}.art h3 .pbname{margin-left:.1em;}
   @media(forced-colors:active){.pbname{background:CanvasText;forced-color-adjust:none;}}
   .fcol h4{color:var(--ink);font-size:14px;font-weight:600;margin-bottom:12px;}
   .fcol a{display:block;font-size:14px;padding:7px 0;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;
@@ -173,11 +178,13 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
 {
   "@context":"https://schema.org","@type":"Blog",
   "name":"PlanB Calendar 블로그",
-  "description":"네이버·구글·삼성 캘린더를 PC(윈도우)에서 쓰는 법, 여러 계정을 한 화면에 모으는 법, 바탕화면 캘린더 위젯 고르는 법까지. 실제로 되는 방법만 정리했음.",
+  "description":"네이버·구글·아이폰·삼성 캘린더를 PC(윈도우)에서 쓰는 법, 여러 계정을 한 화면에 모으는 법, 바탕화면 캘린더 위젯 고르는 법까지. 실제로 되는 방법만 정리했음.",
   "url":"https://planb-calendar.co.kr/blog/",
   "inLanguage":"ko",
   "publisher":{"@type":"Organization","name":"PlanB Calendar","logo":{"@type":"ImageObject","url":"https://planb-calendar.co.kr/assets/icon-256.png"}},
   "blogPost":[
+    {"@type":"BlogPosting","headline":"아이폰 캘린더 PC에서 보는 법 — 윈도우에서 되는 3가지 방법","description":"아이폰 캘린더를 PC(윈도우)에서 보는 방법 세 가지를 비교했음. iCloud.com, Windows용 iCloud와 아웃룩, 데스크탑 캘린더 앱까지. 앱 암호로 연결해 PC에서 일정을 고치는 순서와 안 되는 것도 정리했음.","url":"https://planb-calendar.co.kr/blog/iphone-calendar-pc.html","datePublished":"2026-12-31"},
+    {"@type":"BlogPosting","headline":"구글 할 일과 Microsoft To Do 같이 보는 법 — 회사 일과 개인 일을 한 화면에","description":"구글 할 일(Google Tasks)과 Microsoft To Do는 서로 연동되지 않음. 회사 할 일과 개인 할 일이 두 앱에 나뉜 직장인의 예로, 두 할 일을 PC 한 화면에서 같이 보고 달력에 놓는 방법을 정리했음.","url":"https://planb-calendar.co.kr/blog/google-tasks-microsoft-todo.html","datePublished":"2026-12-31"},
     {"@type":"BlogPosting","headline":"네이버 캘린더와 구글 캘린더 연동, 진짜 되나 — 되는 것과 안 되는 것","description":"네이버와 구글 캘린더를 잇는 방법을 방향별로 정리했음. 구글 일정을 네이버에서 보는 것은 되고, 한 번 옮기는 것도 되지만, 양쪽 실시간 양방향은 확인된 방법이 없음.","url":"https://planb-calendar.co.kr/blog/naver-google-calendar-sync.html","datePublished":"2026-11-18","dateModified":"2026-11-18"},
     {"@type":"BlogPosting","headline":"네이버 캘린더를 PC(데스크탑)에서 쓰는 3가지 방법","description":"네이버 캘린더는 공식 PC 데스크탑 앱이 없음. 브라우저·모바일 앱·데스크탑 캘린더 앱(CalDAV) 세 가지 방법을 비교했음.","url":"https://planb-calendar.co.kr/blog/naver-calendar-desktop.html","datePublished":"2026-08-03","dateModified":"2026-08-04"},
     {"@type":"BlogPosting","headline":"회사는 아웃룩, 개인은 구글, 아이폰은 애플 — 캘린더 3개를 한 화면에서 보는 법","description":"회사 Microsoft 365, 개인 구글, 아이폰 아이클라우드를 한 화면에 모아 색으로 구분해 보는 방법.","url":"https://planb-calendar.co.kr/blog/outlook-google-apple-calendar.html","datePublished":"2026-11-30","dateModified":"2026-11-30"},
@@ -192,7 +199,7 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
 <body>
 <nav><div class="wrap navrow">
   <a class="brand" href="../index.html" aria-label="PlanB Calendar"><img class="pb-wm pb-wm-l" src="../assets/wordmark-black.svg" alt="PlanB Calendar"><img class="pb-wm pb-wm-d" src="../assets/wordmark-white.svg" alt="PlanB Calendar"></a>
-  <div class="navlinks" id="navLinks"><a href="../index.html#services">연동</a><a href="../index.html#features">기능</a><a href="../index.html#faq">FAQ</a><a href="index.html" class="on">블로그</a><a href="../releases.html">릴리스노트</a><a href="../bug-report.html">버그 신고</a><a href="../support.html">응원하기</a><a href="../en/" lang="en" hreflang="en">English</a></div>
+  <div class="navlinks" id="navLinks"><a href="../index.html#services">연동</a><a href="../index.html#features">기능</a><a href="../index.html#faq">FAQ</a><a href="index.html" class="on">블로그</a><a href="../releases.html">릴리스노트</a><a href="../bug-report.html">버그 신고</a><a href="../support.html">응원하기</a><a href="../en/blog/" lang="en" hreflang="en">English</a></div>
   <!-- 해 아이콘 기하: Feather Icons (MIT) Copyright (c) 2013-2023 Cole Bemis --><button class="tgl" id="themeBtn" hidden aria-pressed="false" aria-label="라이트/다크 전환"><span class="tgl-stars" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="9" r="1.5"/><circle cx="12.5" cy="5" r="1.1"/><circle cx="17.5" cy="12.5" r="1.3"/></svg></span><span class="tgl-knob"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><mask class="tgl-mask" id="planbMoonMask"><rect x="0" y="0" width="100%" height="100%" fill="#fff"/><circle cx="24" cy="10" r="6" fill="#000"/></mask><circle class="tgl-sun" cx="12" cy="12" r="6" fill="currentColor" mask="url(#planbMoonMask)"/><g class="tgl-beams" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></g></svg></span></button>
   <a class="btn btnP" href="https://github.com/planbcalendar/planbcalendar.github.io/releases/latest/download/planb-setup.exe" aria-label="다운로드"><svg class="dl-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span class="dl-txt">다운로드</span></a><button class="navtoggle" id="navBtn" hidden aria-controls="navLinks" aria-expanded="false" aria-label="메뉴">☰</button>
 </div></nav>
@@ -200,13 +207,27 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
 <header class="bhead"><div class="wrap">
   <div class="k">BLOG</div>
   <h1>블로그</h1>
-  <p>네이버·구글·삼성 캘린더를 PC에서 쓰는 법, 여러 계정을 한 화면에 모으는 법, 바탕화면 위젯 고르는 법. 실제로 되는 것만 적었음.</p>
+  <p>네이버·구글·아이폰·삼성 캘린더를 PC에서 쓰는 법, 여러 계정을 한 화면에 모으는 법, 바탕화면 위젯 고르는 법. 실제로 되는 것만 적었음.</p>
 </div></header>
 
 <main class="wrap">
   <section class="secwrap">
-    <h2 class="sec">서비스별 활용법 <span>네이버 · 삼성 · 여러 계정을 PC에서</span></h2>
+    <h2 class="sec">서비스별 활용법 <span>아이폰 · 네이버 · 삼성 · 할 일을 PC에서</span></h2>
     <div class="posts">
+    <a class="pc" href="iphone-calendar-pc.html">
+      <div class="cat">활용법 · 비교</div>
+      <h2>아이폰 캘린더 PC에서 보는 법 — 윈도우에서 되는 3가지 방법</h2>
+      <div class="ex">애플은 윈도우용 캘린더 앱을 내놓지 않음. 브라우저·아웃룩·데스크탑 앱까지, 아이폰 일정을 PC에서 보고 고치는 방법과 안 되는 것.</div>
+      <div class="meta">2026년 12월 · 6분</div>
+    </a>
+
+    <a class="pc" href="google-tasks-microsoft-todo.html">
+      <div class="cat">활용법 · 사례</div>
+      <h2>구글 할 일과 Microsoft To Do 같이 보는 법 — 회사 일과 개인 일을 한 화면에</h2>
+      <div class="ex">회사 할 일은 To Do에, 개인 할 일은 구글에. 적어 두고도 놓치는 이유와, 둘을 달력과 함께 한 화면에서 보는 방법.</div>
+      <div class="meta">2026년 12월 · 6분</div>
+    </a>
+
     <a class="pc" href="naver-google-calendar-sync.html">
       <div class="cat">해설 · 활용법</div>
       <h2>네이버 캘린더와 구글 캘린더 연동, 진짜 되나</h2>
@@ -276,7 +297,7 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
     </div>
     <div class="fcol"><h4>제품</h4><a href="../index.html#services">연동</a><a href="../index.html#features">기능</a><a href="../releases.html">릴리스노트</a></div>
     <div class="fcol"><h4>문서</h4><a href="index.html">블로그</a><a href="../index.html#faq">FAQ</a><a href="../privacy.html">개인정보처리방침</a><a href="../terms.html">이용약관</a></div>
-    <div class="fcol"><h4>링크</h4><a href="../index.html#download">다운로드</a><a href="../bug-report.html">버그 신고</a><a href="../en/" lang="en" hreflang="en">English</a></div>
+    <div class="fcol"><h4>링크</h4><a href="../index.html#download">다운로드</a><a href="../bug-report.html">버그 신고</a><a href="../en/blog/" lang="en" hreflang="en">English</a></div>
   </div>
   <div class="fbot"><span>© 2026 <span class="pbname">PlanB</span> Calendar</span><span>제작 DASIDA7</span></div>
 </div></footer>

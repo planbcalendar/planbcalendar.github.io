@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>삼성(갤럭시) 캘린더를 PC에서 보는 법 — 왜 바로 연결이 안 되나 — PlanB Calendar</title>
+<title>삼성(갤럭시) 캘린더를 PC에서 보는 법 — 왜 바로 연결이 안 되나 — planb Calendar</title>
 <meta name="description" content="삼성 캘린더는 PC 버전이 없고, 다른 앱이 직접 연결할 길도 열려 있지 않음. 왜 그런지 설명하고, 일정을 구글 계정으로 옮겨 PC에서 양방향으로 쓰는 방법을 단계별로 정리했음.">
 <meta name="keywords" content="삼성 캘린더 PC, 갤럭시 캘린더 PC, 삼성 캘린더 윈도우, 삼성 캘린더 구글 연동, 갤럭시 일정 PC, 데스크탑 캘린더, PlanB Calendar, 플랜비 캘린더">
 <link rel="canonical" href="https://planb-calendar.co.kr/blog/samsung-calendar-pc.html">
@@ -193,7 +193,9 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
   .footer-intro .brand{color:var(--ink);margin-bottom:12px;white-space:nowrap;}
   footer .brand .pb-wm{height:28px;}
   /* HTML 글자는 PlanB 그대로, 보이는 모양만 로고 글자 — 설명은 index.html 의 .pbname */
-  @supports (mask-size:contain) or (-webkit-mask-size:contain){.pbname{display:inline-block;width:2.53em;height:.954em;vertical-align:-.215em;margin-right:.04em;overflow:hidden;white-space:nowrap;color:transparent;background:var(--mut);-webkit-mask:url(../assets/planb-letters.svg) 0 0/contain no-repeat;mask:url(../assets/planb-letters.svg) 0 0/contain no-repeat;}}
+  @supports (mask-size:contain) or (-webkit-mask-size:contain){.pbname{display:inline-block;width:2.53em;height:.954em;vertical-align:-.215em;margin-right:.04em;overflow:hidden;white-space:nowrap;color:transparent;background:var(--pbname,var(--ink));-webkit-mask:url(../assets/planb-letters.svg) 0 0/contain no-repeat;mask:url(../assets/planb-letters.svg) 0 0/contain no-repeat;}}
+  /* 본문 속 로고 글자는 «그 자리 글자색»을 따른다 — color 를 투명으로 두는 부품이라 currentColor 를 못 쓴다 */
+  .art{--pbname:var(--body);}.art h2,.art h3,.art b,.art th,.faq .q{--pbname:var(--ink);}.art td:first-child,.callout p{--pbname:var(--mut);}.fbot{--pbname:var(--mut);}.art h3 .pbname{margin-left:.1em;}
   @media(forced-colors:active){.pbname{background:CanvasText;forced-color-adjust:none;}}
   .fcol h4{color:var(--ink);font-size:14px;font-weight:600;margin-bottom:12px;}
   .fcol a{display:block;font-size:14px;padding:7px 0;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;
@@ -274,7 +276,7 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
   </div>
 
   <h3>3단계 — PC에서 구글 계정을 캘린더 앱에 연결</h3>
-  <p>여기까지 했으면 PC 쪽은 간단함. <b>PlanB Calendar</b>를 설치하고 설정 &gt; 계정에서 구글 계정을 연결하면, 폰에서 넣은 일정이 그대로 올라옴.</p>
+  <p>여기까지 했으면 PC 쪽은 간단함. <b><span class="pbname">PlanB</span> Calendar</b>를 설치하고 설정 &gt; 계정에서 구글 계정을 연결하면, 폰에서 넣은 일정이 그대로 올라옴.</p>
   <figure>
     <img src="../assets/screenshots/account.jpg" alt="PlanB Calendar 설정 화면 — 캘린더 계정 추가 타일(Microsoft 365·Google·Apple·네이버·Notion·URL/ICS)과 연결된 계정 목록">
     <figcaption>설정 &gt; 계정에서 구글 계정을 연결함.</figcaption>
@@ -305,7 +307,7 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
     <p class="a">없음. 갤럭시 스마트폰·태블릿용 앱만 있고 Windows·Mac용 공식 프로그램은 제공되지 않음.</p>
     <div class="q">다른 캘린더 앱이 삼성 캘린더를 직접 연결할 수 있나요?</div>
     <p class="a">현재는 어려움. 삼성은 외부에 공개한 캘린더 API가 없고, CalDAV 표준도 지원하지 않으며, 일정을 ICS 구독 주소로 내보내는 기능도 없음. 연결에 쓸 통로 자체가 열려 있지 않음.</p>
-    <div class="q">PlanB Calendar가 삼성 계정을 연결하나요?</div>
+    <div class="q"><span class="pbname">PlanB</span> Calendar가 삼성 계정을 연결하나요?</div>
     <p class="a">연결하지 않음. 위에 적은 대로 통로가 없어서, 구글 계정을 경유하는 방법만 가능함. 삼성이 CalDAV나 구독 주소를 지원하게 되면 연결할 수 있음.</p>
     <div class="q">옮긴 일정이 폰에서 안 보이면요?</div>
     <p class="a">삼성 캘린더의 캘린더 관리에서 해당 구글 캘린더가 꺼져 있으면 그 일정이 보이지 않음. 목록에서 켜면 다시 보임.</p>
@@ -313,7 +315,7 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
 
   <div class="callout">
     <h3>갤럭시 일정, PC에서 바로 써보기</h3>
-    <p>PlanB Calendar는 무료 Windows 데스크탑 캘린더 앱임. 구글·네이버·Microsoft 365·애플 일정을 한곳에서.</p>
+    <p><span class="pbname">PlanB</span> Calendar는 무료 Windows 데스크탑 캘린더 앱임. 구글·네이버·Microsoft 365·애플 일정을 한곳에서.</p>
     <a class="btn btnP" href="https://github.com/planbcalendar/planbcalendar.github.io/releases/latest/download/planb-setup.exe">Windows용 다운로드</a>
   </div>
 </article>

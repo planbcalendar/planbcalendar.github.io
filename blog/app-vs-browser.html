@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>브라우저 탭 여러 개 vs 캘린더 앱 하나 — 왜 데스크탑 앱인가 — PlanB Calendar</title>
+<title>브라우저 탭 여러 개 vs 캘린더 앱 하나 — 왜 데스크탑 앱인가 — planb Calendar</title>
 <meta name="description" content="구글·네이버·아웃룩 탭을 오가는 대신, 늘 켜두는 데스크탑 캘린더 앱 하나로 관리하면 뭐가 다른지 비교했음. 즉시 로딩·PC 알림·화상회의·위젯·프록시까지.">
 <meta name="keywords" content="데스크탑 캘린더 앱, 캘린더 앱 vs 브라우저, 윈도우 캘린더 앱, PC 캘린더, 캘린더 알림, 데스크탑 캘린더, PlanB Calendar, 플랜비 캘린더">
 <link rel="canonical" href="https://planb-calendar.co.kr/blog/app-vs-browser.html">
@@ -187,7 +187,9 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
   .footer-intro .brand{color:var(--ink);margin-bottom:12px;white-space:nowrap;}
   footer .brand .pb-wm{height:28px;}
   /* HTML 글자는 PlanB 그대로, 보이는 모양만 로고 글자 — 설명은 index.html 의 .pbname */
-  @supports (mask-size:contain) or (-webkit-mask-size:contain){.pbname{display:inline-block;width:2.53em;height:.954em;vertical-align:-.215em;margin-right:.04em;overflow:hidden;white-space:nowrap;color:transparent;background:var(--mut);-webkit-mask:url(../assets/planb-letters.svg) 0 0/contain no-repeat;mask:url(../assets/planb-letters.svg) 0 0/contain no-repeat;}}
+  @supports (mask-size:contain) or (-webkit-mask-size:contain){.pbname{display:inline-block;width:2.53em;height:.954em;vertical-align:-.215em;margin-right:.04em;overflow:hidden;white-space:nowrap;color:transparent;background:var(--pbname,var(--ink));-webkit-mask:url(../assets/planb-letters.svg) 0 0/contain no-repeat;mask:url(../assets/planb-letters.svg) 0 0/contain no-repeat;}}
+  /* 본문 속 로고 글자는 «그 자리 글자색»을 따른다 — color 를 투명으로 두는 부품이라 currentColor 를 못 쓴다 */
+  .art{--pbname:var(--body);}.art h2,.art h3,.art b,.art th,.faq .q{--pbname:var(--ink);}.art td:first-child,.callout p{--pbname:var(--mut);}.fbot{--pbname:var(--mut);}.art h3 .pbname{margin-left:.1em;}
   @media(forced-colors:active){.pbname{background:CanvasText;forced-color-adjust:none;}}
   .fcol h4{color:var(--ink);font-size:14px;font-weight:600;margin-bottom:12px;}
   .fcol a{display:block;font-size:14px;padding:7px 0;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;
@@ -218,7 +220,7 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
     <ul>
       <li>가끔 확인만 하면 <b>브라우저로 충분</b>. 여러 계정을 종일 관리한다면 <b>데스크탑 앱</b>이 편함.</li>
       <li>앱의 이점 — <b>탭 없이 늘 켜둠·즉시 로딩</b>, <b>PC 알림·출발 알림</b>, <b>여러 계정 한 화면</b>, <b>화상회의 바로 참여</b>, <b>바탕화면 위젯</b>, <b>회사 프록시 지원</b>.</li>
-      <li>PlanB Calendar는 이 모든 걸 갖춘 <b>무료 Windows 데스크탑 앱</b>임.</li>
+      <li><span class="pbname">PlanB</span> Calendar는 이 모든 걸 갖춘 <b>무료 Windows 데스크탑 앱</b>임.</li>
     </ul>
   </div>
 
@@ -269,13 +271,13 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
     <p class="a">가끔 확인만 한다면 브라우저로 충분함. 여러 계정을 하루 종일 함께 관리한다면, 탭을 오갈 필요가 없고 알림을 놓치지 않는 늘 켜두는 데스크탑 앱이 더 편함.</p>
     <div class="q">데스크탑 캘린더 앱은 알림이 오나요?</div>
     <p class="a">옴. 일정 시간이 되면 PC 알림(토스트)으로 바로 뜨고, 장소가 있는 일정이면 이동 시간을 계산한 출발 알림도 줌.</p>
-    <div class="q">PlanB Calendar는 무료인가요?</div>
+    <div class="q"><span class="pbname">PlanB</span> Calendar는 무료인가요?</div>
     <p class="a">무료 Windows 데스크탑 캘린더 앱임. 네이버·구글·Microsoft 365·애플·노션 캘린더를 한 화면에서 관리할 수 있음.</p>
   </div>
 
   <div class="callout">
     <h3>탭 대신 앱 하나로</h3>
-    <p>PlanB Calendar는 무료 Windows 데스크탑 캘린더 앱임. 네이버·구글·MS·애플·노션을 한곳에.</p>
+    <p><span class="pbname">PlanB</span> Calendar는 무료 Windows 데스크탑 캘린더 앱임. 네이버·구글·MS·애플·노션을 한곳에.</p>
     <a class="btn btnP" href="https://github.com/planbcalendar/planbcalendar.github.io/releases/latest/download/planb-setup.exe">Windows용 다운로드</a>
   </div>
 </article>

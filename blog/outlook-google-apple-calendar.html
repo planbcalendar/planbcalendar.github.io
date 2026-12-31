@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>회사는 아웃룩, 개인은 구글, 아이폰은 애플 — 캘린더 3개를 한 화면에서 보는 법 — PlanB Calendar</title>
+<title>회사는 아웃룩, 개인은 구글, 아이폰은 애플 — 캘린더 3개를 한 화면에서 보는 법 — planb Calendar</title>
 <meta name="description" content="회사 Microsoft 365(아웃룩), 개인 구글, 아이폰 아이클라우드. 창을 번갈아 열다 더블부킹이 나는 이유와, 세 캘린더를 한 화면에 모아 색으로 구분해 보는 방법을 정리했음.">
 <meta name="keywords" content="아웃룩 구글 캘린더 같이 보기, 통합 캘린더, 캘린더 통합 앱, 아이클라우드 캘린더 PC, 애플 캘린더 윈도우, 회사 개인 캘린더 한 화면, Microsoft 365 캘린더 PC, 일정 겹침 확인, PlanB Calendar, 플랜비 캘린더">
 <link rel="canonical" href="https://planb-calendar.co.kr/blog/outlook-google-apple-calendar.html">
@@ -46,7 +46,7 @@
   "@context":"https://schema.org","@type":"FAQPage",
   "mainEntity":[
     {"@type":"Question","name":"회사 Microsoft 365와 개인 구글 캘린더를 같이 볼 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"볼 수 있음. 두 계정을 함께 연결하면 같은 월·주·일 뷰에 색으로 구분되어 올라옴. 계정 수 제한이 없어 회사·개인 계정을 여러 개 연결해도 됨."}},
-    {"@type":"Question","name":"아이폰 캘린더를 윈도우 PC에서 볼 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"볼 수 있음. Apple ID 이메일과 애플에서 발급한 앱 암호로 아이클라우드를 연결하면, 아이폰·아이패드에서 넣은 일정이 PC 화면에 함께 표시됨. 보기만 되는 것이 아니라 PC에서 추가·수정·삭제한 것도 아이폰에 반영됨(반복 일정은 제외). 애플은 일반 비밀번호가 아니라 앱 전용 암호를 쓰게 해 둠."}},
+    {"@type":"Question","name":"아이폰 캘린더를 윈도우 PC에서 볼 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"볼 수 있음. Apple ID 이메일과 애플에서 발급한 앱 암호로 아이클라우드를 연결하면, 아이폰·아이패드에서 넣은 일정이 PC 화면에 함께 표시됨. 보기만 되는 것이 아니라 PC에서 추가·수정·삭제한 것도 아이폰에 반영됨(반복 일정은 제외). 애플은 일반 비밀번호가 아니라 앱 전용 암호를 쓰게 해 둠. 만드는 순서는 아이폰 캘린더 PC에서 보는 법에 정리했음."}},
     {"@type":"Question","name":"회사 일정을 개인 구글 캘린더로 옮길 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"옮길 수 있음. 일정을 수정할 때 캘린더를 개인 구글로 바꾸고 저장하면 됨. 단, 참석자가 있거나 반복되는 일정, 온라인 회의, 첨부파일이 있는 일정, Notion 일정은 옮길 수 없음."}},
     {"@type":"Question","name":"사내 프록시가 있는 회사 컴퓨터에서도 연결되나요?","acceptedAnswer":{"@type":"Answer","text":"됨. 사내 프록시를 자동으로 감지하고, 필요하면 수동 지정도 됨. 통신을 검사하는 백신·보안 장비가 있는 환경도 지원함."}},
     {"@type":"Question","name":"네이버 캘린더도 같이 볼 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"됨. 네이버·네이버웍스도 같은 방식으로 연결함. 자세한 것은 네이버 캘린더를 데스크탑에서 보기와 여러 캘린더를 하나로 합쳐 보는 법에 적어 뒀음."}}
@@ -213,7 +213,9 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
   .footer-intro .brand{color:var(--ink);margin-bottom:12px;white-space:nowrap;}
   footer .brand .pb-wm{height:28px;}
   /* HTML 글자는 PlanB 그대로, 보이는 모양만 로고 글자 — 설명은 index.html 의 .pbname */
-  @supports (mask-size:contain) or (-webkit-mask-size:contain){.pbname{display:inline-block;width:2.53em;height:.954em;vertical-align:-.215em;margin-right:.04em;overflow:hidden;white-space:nowrap;color:transparent;background:var(--mut);-webkit-mask:url(../assets/planb-letters.svg) 0 0/contain no-repeat;mask:url(../assets/planb-letters.svg) 0 0/contain no-repeat;}}
+  @supports (mask-size:contain) or (-webkit-mask-size:contain){.pbname{display:inline-block;width:2.53em;height:.954em;vertical-align:-.215em;margin-right:.04em;overflow:hidden;white-space:nowrap;color:transparent;background:var(--pbname,var(--ink));-webkit-mask:url(../assets/planb-letters.svg) 0 0/contain no-repeat;mask:url(../assets/planb-letters.svg) 0 0/contain no-repeat;}}
+  /* 본문 속 로고 글자는 «그 자리 글자색»을 따른다 — color 를 투명으로 두는 부품이라 currentColor 를 못 쓴다 */
+  .art{--pbname:var(--body);}.art h2,.art h3,.art b,.art th,.faq .q{--pbname:var(--ink);}.art td:first-child,.callout p{--pbname:var(--mut);}.fbot{--pbname:var(--mut);}.art h3 .pbname{margin-left:.1em;}
   @media(forced-colors:active){.pbname{background:CanvasText;forced-color-adjust:none;}}
   .fcol h4{color:var(--ink);font-size:14px;font-weight:600;margin-bottom:12px;}
   .fcol a{display:block;font-size:14px;padding:7px 0;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;
@@ -425,7 +427,7 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
     <p class="a">볼 수 있음. 두 계정을 함께 연결하면 같은 월·주·일 뷰에 색으로 구분되어 올라옴. 계정 수 제한이 없어 회사·개인 계정을 여러 개 연결해도 됨.</p>
 
     <div class="q">아이폰 캘린더를 윈도우 PC에서 볼 수 있나요?</div>
-    <p class="a">볼 수 있음. Apple ID 이메일과 애플에서 발급한 앱 암호로 아이클라우드를 연결하면, 아이폰·아이패드에서 넣은 일정이 PC 화면에 함께 표시됨. <b>보기만 되는 것이 아니라</b> PC에서 추가·수정·삭제한 것도 아이폰에 반영됨(반복 일정은 제외). 애플은 일반 비밀번호가 아니라 앱 전용 암호를 쓰게 해 둠.</p>
+    <p class="a">볼 수 있음. Apple ID 이메일과 애플에서 발급한 앱 암호로 아이클라우드를 연결하면, 아이폰·아이패드에서 넣은 일정이 PC 화면에 함께 표시됨. <b>보기만 되는 것이 아니라</b> PC에서 추가·수정·삭제한 것도 아이폰에 반영됨(반복 일정은 제외). 애플은 일반 비밀번호가 아니라 앱 전용 암호를 쓰게 해 둠. 만드는 순서는 <a href="iphone-calendar-pc.html" style="color:var(--accent);font-weight:600;">아이폰 캘린더 PC에서 보는 법</a>에 정리했음.</p>
 
     <div class="q">회사 일정을 개인 구글 캘린더로 옮길 수 있나요?</div>
     <p class="a">옮길 수 있음. 일정을 수정할 때 캘린더를 개인 구글로 바꾸고 저장하면 됨. 단, 참석자가 있거나 반복되는 일정, 온라인 회의, 첨부파일이 있는 일정, Notion 일정은 옮길 수 없음.</p>
@@ -439,7 +441,7 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
 
   <div class="callout">
     <h3>세 캘린더, 한 화면에서</h3>
-    <p>PlanB Calendar는 무료 Windows 데스크탑 캘린더 앱임. 회사 아웃룩·개인 구글·아이폰 애플을 한곳에.</p>
+    <p><span class="pbname">PlanB</span> Calendar는 무료 Windows 데스크탑 캘린더 앱임. 회사 아웃룩·개인 구글·아이폰 애플을 한곳에.</p>
     <a class="btn btnP" href="https://github.com/planbcalendar/planbcalendar.github.io/releases/latest/download/planb-setup.exe">Windows용 다운로드</a>
   </div>
 </article>
