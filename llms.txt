@@ -23,10 +23,13 @@ PlanB Calendar(플랜비 캘린더)는 흩어진 캘린더를 한 화면에서 �
 - **네이버 · 네이버웍스 캘린더 직접 연동**
 
 ## 그 밖의 기능
+- 다른 계정·캘린더로 일정 복사 / 옮기기 — 오른쪽 클릭 메뉴에서 캘린더를 고르거나, 일일 뷰에서 다른 칸으로 끌어다 놓기
+- 나라별 공휴일 — 대한민국 외에 미국·캐나다·영국(잉글랜드)·아일랜드·호주·뉴질랜드. 여러 나라를 함께 볼 수 있음(전국 공휴일만)
 - 다중 계정 연결, 월 / 주 / 일 뷰
 - 바탕화면 데스크탑 위젯
+- 온라인 회의 만들기 — 일정을 만들면서 Google Meet(구글 캘린더)·Microsoft Teams(아웃룩 캘린더) 회의를 함께 만들기
 - 화상회의 링크 자동 인식 — Microsoft Teams · Zoom · Google Meet · Webex · Whereby · 네이버웍스 미팅
-- 할 일 — 앱 안의 로컬 할 일, Google 할 일 연동
+- 할 일 — 앱 안의 로컬 할 일, Google 할 일·Microsoft To Do 연동
 - 일정 색상 분류 및 필터, 라이트 / 다크 테마
 - 로컬 우선 저장, 오프라인에서 읽기
 - 회사 프록시 자동 감지 · 수동 설정
@@ -35,7 +38,7 @@ PlanB Calendar(플랜비 캘린더)는 흩어진 캘린더를 한 화면에서 �
 - **Windows 10 / 11 전용입니다. macOS · iOS · Android 앱은 없습니다.**
 - URL(ICS) 구독은 읽기 전용이라 앱에서 고칠 수 없습니다.
 - 오프라인에서는 읽기만 됩니다. 일정을 만들고 고치는 것은 온라인에서 합니다.
-- 계정이나 캘린더 사이로 일정을 옮기는 기능은 없습니다.
+- Notion 일정과 참석자·반복·온라인 회의·첨부파일이 있는 일정은 다른 캘린더로 옮길 수 없습니다. 복사는 됩니다(첨부파일 제외). Notion 캘린더로는 복사하거나 옮길 수 없습니다.
 - 반복 일정은 외부에서 만든 것을 읽을 수는 있지만, 앱에서 새로 만들 수는 없습니다.
 
 ## 가이드
@@ -48,9 +51,9 @@ PlanB Calendar(플랜비 캘린더)는 흩어진 캘린더를 한 화면에서 �
 - [브라우저 탭 여러 개 vs 캘린더 앱 하나 — 왜 데스크탑 앱인가](https://planb-calendar.co.kr/blog/app-vs-browser.html)
 
 ## 링크
-- [홈페이지](https://planb-calendar.co.kr/)
+- [홈페이지](https://planb-calendar.co.kr/) · [English](https://planb-calendar.co.kr/en/)
 - [Microsoft Store 다운로드](https://apps.microsoft.com/detail/9NCMRXGNJJM2)
-- [설치 파일 직접 받기](https://github.com/planbcalendar/planbcalendar.github.io/releases/latest/download/PlanB-Calendar-Setup.exe)
+- [설치 파일 직접 받기](https://github.com/planbcalendar/planbcalendar.github.io/releases/latest/download/planb-setup.exe)
 - [블로그](https://planb-calendar.co.kr/blog/)
 - [릴리스 노트](https://planb-calendar.co.kr/releases.html)
 - [개인정보처리방침](https://planb-calendar.co.kr/privacy.html)
@@ -60,5 +63,5 @@ PlanB Calendar(플랜비 캘린더)는 흩어진 캘린더를 한 화면에서 �
 - 플랫폼: Windows 10, Windows 11
 - 가격: 무료 (유료 등급 없음 · 광고 없음 · 앱 내 결제 없음)
 - 카테고리: 생산성 / 캘린더
-- 언어: 한국어
+- 언어: 한국어 · 영어
 - 지원 문의: info@planb-calendar.co.kr

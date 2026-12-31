@@ -6,6 +6,9 @@
 <title>개인정보처리방침 — PlanB Calendar</title>
 <meta name="description" content="PlanB Calendar 개인정보처리방침. 일정 데이터의 로컬 우선 저장, 연결된 캘린더 계정의 처리 범위, OAuth 토큰 보관, 제3자 제공 여부에 대한 안내.">
 <link rel="canonical" href="https://planb-calendar.co.kr/privacy.html">
+<link rel="alternate" hreflang="ko" href="https://planb-calendar.co.kr/privacy.html">
+<link rel="alternate" hreflang="en" href="https://planb-calendar.co.kr/en/privacy.html">
+<link rel="alternate" hreflang="x-default" href="https://planb-calendar.co.kr/en/privacy.html">
 <link rel="icon" type="image/png" href="assets/icon-256.png">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
 <script>
@@ -43,6 +46,14 @@
   nav .navrow{display:flex;align-items:center;gap:10px;min-height:64px;flex-wrap:wrap;}
   nav .brand{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--ink);font-size:16px;letter-spacing:-.02em;white-space:nowrap;}
   nav .brand img{width:26px;height:26px;border-radius:4px;display:block;flex:none;}
+  /* 헤더 로고 = 가로 워드마크. 위 규칙이 26×26 정사각을 못 박으므로 폭을 풀어 준다.
+     색이 SVG 안에 박혀 있어 테마마다 다른 파일이 필요한데 <img src> 는 CSS 로 못 바꾼다 —
+     그래서 둘 다 깔아 두고 [data-theme] 이 하나만 보여 준다. */
+  .brand .pb-wm{height:32px;width:auto;border-radius:0;display:block;flex:none;}
+  @media(max-width:359px){.brand .pb-wm{height:26px;}}  /* 32px 면 버튼이 둘째 줄로 밀린다 */
+  .brand .pb-wm-d{display:none;}
+  [data-theme="dark"] .brand .pb-wm-l{display:none;}
+  [data-theme="dark"] .brand .pb-wm-d{display:block;}
   nav .navlinks{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:14px;color:var(--mut);font-weight:600;}
   nav .navlinks a{padding:10px 7px;}
   nav .navlinks a.on{color:var(--ink);}
@@ -103,7 +114,7 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
   }
   @media(min-width:901px){nav .navtoggle{display:none;}}
   @media(max-width:480px){
-    nav .brand span{display:none;}nav .navrow>.btnP .dl-txt{display:none;}
+    nav .navrow>.btnP .dl-txt{display:none;}
     nav .navrow>.btnP{width:44px;padding:0;}nav .dl-ico{display:block;}
     nav .navrow{gap:8px;}
   }
@@ -123,21 +134,21 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
 <body>
 
 <nav><div class="wrap navrow">
-  <a class="brand" href="/"><img src="assets/icon-256.png" width="26" height="26" alt="PlanB Calendar 아이콘"><span>PlanB Calendar</span></a>
-  <div class="navlinks" id="navLinks"><a href="/#services">연동</a><a href="/#features">기능</a><a href="/#faq">FAQ</a><a href="/blog/">블로그</a><a href="releases.html">릴리스노트</a><a href="bug-report.html">버그 신고</a><a href="support.html">응원하기</a></div>
+  <a class="brand" href="/" aria-label="PlanB Calendar"><img class="pb-wm pb-wm-l" src="assets/wordmark-black.svg" alt="PlanB Calendar"><img class="pb-wm pb-wm-d" src="assets/wordmark-white.svg" alt="PlanB Calendar"></a>
+  <div class="navlinks" id="navLinks"><a href="/#services">연동</a><a href="/#features">기능</a><a href="/#faq">FAQ</a><a href="/blog/">블로그</a><a href="releases.html">릴리스노트</a><a href="bug-report.html">버그 신고</a><a href="support.html">응원하기</a><a href="en/privacy.html" lang="en" hreflang="en">English</a></div>
   <!-- 해 아이콘 기하: Feather Icons (MIT) Copyright (c) 2013-2023 Cole Bemis --><button class="tgl" id="themeBtn" hidden aria-pressed="false" aria-label="라이트/다크 전환"><span class="tgl-stars" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="9" r="1.5"/><circle cx="12.5" cy="5" r="1.1"/><circle cx="17.5" cy="12.5" r="1.3"/></svg></span><span class="tgl-knob"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><mask class="tgl-mask" id="planbMoonMask"><rect x="0" y="0" width="100%" height="100%" fill="#fff"/><circle cx="24" cy="10" r="6" fill="#000"/></mask><circle class="tgl-sun" cx="12" cy="12" r="6" fill="currentColor" mask="url(#planbMoonMask)"/><g class="tgl-beams" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></g></svg></span></button>
-  <a class="btn btnP" href="https://github.com/planbcalendar/planbcalendar.github.io/releases/latest/download/PlanB-Calendar-Setup.exe" aria-label="다운로드"><svg class="dl-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span class="dl-txt">다운로드</span></a><button class="navtoggle" id="navBtn" hidden aria-controls="navLinks" aria-expanded="false" aria-label="메뉴">☰</button>
+  <a class="btn btnP" href="https://github.com/planbcalendar/planbcalendar.github.io/releases/latest/download/planb-setup.exe" aria-label="다운로드"><svg class="dl-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span class="dl-txt">다운로드</span></a><button class="navtoggle" id="navBtn" hidden aria-controls="navLinks" aria-expanded="false" aria-label="메뉴">☰</button>
 </div></nav>
 
 <div class="page">
   <h1>개인정보처리방침</h1>
-  <p class="upd">최종 업데이트: 2026년 12월 · PlanB Calendar (제작 DASIDA7)</p>
+  <p class="upd">최종 업데이트: 2026년 12월 · PlanB Calendar (제작 DASIDA7) · <a href="en/privacy.html" lang="en" hreflang="en">English</a></p>
 
   <p>PlanB Calendar(이하 "앱")는 사용자의 개인정보를 존중하며, <strong>로컬 우선(local-first)</strong> 원칙에 따라 최소한의 데이터만 처리합니다. 본 방침은 앱과 웹사이트(planb-calendar.co.kr)가 어떤 정보를 어떻게 다루는지 설명합니다.</p>
 
   <h2>1. 수집·저장하는 정보</h2>
   <ul>
-    <li><strong>일정 데이터</strong> — 제목·시간·장소·메모·참석자 등. 사용자의 <strong>기기 로컬</strong>에 저장됩니다.</li>
+    <li><strong>일정·할 일 데이터</strong> — 일정의 제목·시간·장소·메모·참석자, 할 일의 제목·메모·마감일·완료 여부 등. 사용자의 <strong>기기 로컬</strong>에 저장됩니다.</li>
     <li><strong>계정 연결 정보</strong> — Google·Microsoft 365·Notion 연결 시 OAuth 인증 토큰, Apple iCloud·네이버·네이버웍스 연결 시 계정 아이디와 앱 전용 비밀번호, URL(ICS) 구독 시 구독 주소. 동기화 목적에만 사용되며 <strong>암호화되어 기기에 보관</strong>됩니다(<a href="#protect">5. 데이터 보호 조치</a>).</li>
     <li><strong>앱 설정</strong> — 테마·강조색·위젯·출발지 등 환경설정. 기기 로컬에 저장됩니다.</li>
   </ul>
@@ -145,35 +156,48 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
   <h2>2. 정보의 이용 목적</h2>
   <ul>
     <li>연결된 캘린더 서비스와의 일정 동기화(조회·생성·수정·삭제).</li>
+    <li>Google 할 일·Microsoft To Do와의 할 일 동기화(조회·생성·수정·완료·삭제). 권한은 계정을 연결할 때 함께 요청하며, 설정에서 계정마다 끌 수 있습니다.</li>
     <li>알림·출발 알림·위젯 등 앱 기능 제공.</li>
   </ul>
 
   <h2>3. 제3자 제공</h2>
-  <p>앱은 사용자의 일정·계정 정보를 <strong>제작자나 제3자에게 전송·판매하지 않습니다.</strong> 데이터 통신은 사용자가 직접 연결한 캘린더 제공자(Google·Microsoft 365·Apple iCloud·네이버·네이버웍스·Notion·URL 구독)와의 동기화에 한정됩니다.</p>
+  <p>앱은 사용자의 일정·할 일·계정 정보를 <strong>제작자에게 전송하지 않으며, 누구에게도 판매하지 않습니다.</strong> 일정·할 일·계정 정보는 사용자가 직접 연결한 캘린더 제공자(Google·Microsoft 365·Apple iCloud·네이버·네이버웍스·Notion·URL 구독)와의 동기화에만 오가며, 4항에 적은 장소 정보만 예외입니다.</p>
+  <p id="stats" style="margin-top:12px;"><strong>3.0.0 버전부터는 설치 통계를 보내지 않습니다.</strong> 2.3.0 이하 버전은 업데이트가 제대로 설치되는지 확인하기 위해 임의의 ID·앱 버전·Windows 버전·프로세서 종류와 업데이트 오류 문구를 제작자의 서버로 보냅니다. 이름·이메일 주소·계정·일정은 포함하지 않으며, 최신 버전으로 업데이트하면 더 이상 보내지 않습니다.</p>
 
   <h2>4. 외부 서비스</h2>
-  <p>연결된 각 캘린더 제공자 및 지도·경로 안내(출발 알림)에 사용되는 서비스는 각 제공자의 개인정보처리방침을 따릅니다. 앱은 해당 서비스에 사용자가 연결·요청한 범위의 정보만 전달합니다.</p>
+  <p>앱은 각 서비스에 사용자가 연결·요청한 범위의 정보만 전달합니다. 전달된 정보는 각 제공자의 개인정보처리방침을 따릅니다.</p>
+  <ul>
+    <li><strong>캘린더 제공자</strong> — 사용자가 연결한 서비스.</li>
+    <li><strong>지도·장소 검색·경로 안내(출발 알림)</strong> — 검색어, 일정의 장소, 지도 표시와 이동 시간 계산에 필요한 좌표를 카카오·CARTO 등의 서비스에 보냅니다.</li>
+    <li><strong>업데이트·공휴일</strong> — GitHub에서 새 버전을 확인하고, 고른 나라의 공개된 공휴일 목록을 내려받습니다. 일정·계정 정보는 보내지 않습니다.</li>
+    <li><strong>버그 신고</strong> — 웹사이트의 신고 폼은 <a href="https://tally.so/help/privacy-policy" target="_blank" rel="noopener">Tally</a>가 처리합니다. 제작자는 사용자가 입력한 이메일 주소·내용·스크린샷을 받아 문제 확인과 답변에만 사용합니다.</li>
+    <li><strong>후원</strong> — 사이트의 Buy Me a Coffee 버튼을 누르면 별도 서비스인 Buy Me a Coffee 페이지가 열립니다. 거기에 입력한 내용과 결제 정보는 Buy Me a Coffee가 자체 방침에 따라 처리합니다.</li>
+  </ul>
 
   <h2 id="protect">5. 데이터 보호 조치</h2>
   <p>앱은 사용자의 민감한 정보(캘린더 일정, 계정 인증 정보)를 보호하기 위해 다음 조치를 적용합니다.</p>
   <ul>
-    <li><strong>인증 정보 암호화 저장</strong> — Google·Microsoft 365·Notion의 OAuth 토큰(액세스 토큰·리프레시 토큰), Apple iCloud·네이버·네이버웍스의 앱 전용 비밀번호, 비공개 구독 주소는 <strong>운영체제가 제공하는 암호화 저장소</strong>(Windows DPAPI, macOS 키체인, Linux 키링)를 통해 <strong>암호화된 상태로만</strong> 기기에 저장됩니다. 암호화 키는 해당 사용자 계정에 종속되어, 다른 사용자 계정이나 파일을 그대로 복사한 환경에서는 복호화되지 않습니다.</li>
+    <li><strong>인증 정보 암호화 저장</strong> — Google·Microsoft 365·Notion의 OAuth 토큰(액세스 토큰·리프레시 토큰), Apple iCloud·네이버·네이버웍스의 앱 전용 비밀번호, 비공개 구독 주소는 <strong>운영체제가 제공하는 암호화 저장소</strong>(Windows DPAPI)를 통해 <strong>암호화된 상태로만</strong> 기기에 저장됩니다. 암호화 키는 해당 사용자 계정에 종속되어, 다른 사용자 계정이나 파일을 그대로 복사한 환경에서는 복호화되지 않습니다.</li>
     <li><strong>전송 구간 보호</strong> — 캘린더 제공자 및 지도·경로 서비스와의 모든 통신은 <strong>TLS(HTTPS)</strong>로 암호화됩니다.</li>
-    <li><strong>서버 미보유</strong> — 제작자는 사용자 데이터를 수신·보관하는 서버를 운영하지 않습니다. 일정과 인증 정보는 <strong>사용자 기기와 사용자가 연결한 서비스 사이</strong>에서만 오갑니다.</li>
-    <li><strong>접근 범위 최소화</strong> — 각 서비스에 기능 수행에 필요한 최소 권한만 요청하며, 인증 정보는 앱의 백그라운드 프로세스에서만 다루어지고 화면(렌더러)으로 전달되지 않습니다.</li>
+    <li><strong>서버 미보유</strong> — 제작자는 사용자의 일정이나 인증 정보를 수신·보관하는 서버를 운영하지 않습니다. 일정과 인증 정보는 <strong>사용자 기기와 사용자가 연결한 서비스 사이</strong>에서만 오가며, 4항에 적은 장소 정보만 예외입니다.</li>
+    <li><strong>접근 범위 최소화</strong> — 각 서비스에 기능 수행에 필요한 최소 권한만 요청하며, 저장된 토큰과 비밀번호는 앱의 백그라운드 프로세스에서만 다루어지고 화면(렌더러)으로 다시 전달되지 않습니다.</li>
     <li><strong>즉시 파기</strong> — 계정 연결을 해제하면 해당 인증 정보가 기기에서 삭제됩니다.</li>
   </ul>
-  <p style="color:var(--mut);font-size:14px;">PlanB Calendar protects sensitive data with the following measures: OAuth tokens and account passwords are stored <strong>encrypted at rest</strong> using the operating system's secure storage (Windows DPAPI, macOS Keychain, Linux keyring), bound to the signed-in OS user account; all communication with calendar providers is encrypted in transit via <strong>TLS (HTTPS)</strong>; the developer operates <strong>no server</strong> that receives or retains user data; credentials are handled only in the app's background process and are never exposed to the user interface layer; and credentials are deleted from the device as soon as an account is disconnected.</p>
+  <p style="color:var(--mut);font-size:14px;">PlanB Calendar protects sensitive data with the following measures: OAuth tokens and account passwords are stored <strong>encrypted at rest</strong> using the operating system's secure storage (DPAPI on Windows), bound to the signed-in OS user account; all communication with calendar providers is encrypted in transit via <strong>TLS (HTTPS)</strong>; the developer operates <strong>no server</strong> that receives or retains users' events or credentials; once saved, tokens and passwords are handled only in the app's background process and are not passed back to the user interface layer; and credentials are deleted from the device as soon as an account is disconnected.</p>
 
   <h2>6. 데이터 삭제</h2>
-  <p>계정 연결 해제 시 해당 계정의 인증 정보와 캐시된 일정이 기기에서 제거됩니다. 앱 삭제 시 로컬에 저장된 모든 데이터가 함께 삭제됩니다.</p>
+  <p>PlanB Calendar는 캘린더를 동기화하는 앱입니다. <strong>계정 연결을 해제하거나 앱을 삭제해도</strong> Google·Microsoft 365·Apple iCloud·네이버 등 <strong>연결된 서비스에 있는 일정은 삭제되지 않습니다.</strong> 앱에서 만든 일정도 마찬가지입니다.</p>
+  <ul>
+    <li><strong>계정 연결 해제</strong> — 해당 계정의 인증 정보가 기기에서 삭제되고, 앱 화면에서 그 계정의 일정이 사라집니다. 일정의 임시 사본은 앱을 삭제할 때까지 PC에 남아 있을 수 있습니다.</li>
+    <li><strong>앱 삭제</strong> — 웹사이트에서 받은 설치 파일로 설치했다면, 앱을 삭제할 때 이 PC에 저장된 할 일·설정·계정 연결 정보와 일정 사본도 함께 지울지 선택할 수 있습니다. 지우지 않으면 앱을 다시 설치했을 때 그대로 이어서 쓸 수 있습니다.</li>
+  </ul>
 
   <h2>7. Google 사용자 데이터 처리 및 API 정책 준수</h2>
   <p>PlanB Calendar가 Google API를 통해 접근하는 정보의 이용 및 전송은 <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API 서비스 사용자 데이터 정책(Google API Services User Data Policy)</a>을 준수하며, 여기에는 <strong>제한적 사용(Limited Use) 요건</strong>이 포함됩니다.</p>
   <p style="color:var(--mut);font-size:14px;">PlanB Calendar's use and transfer of information received from Google APIs to any other app will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
   <ul>
-    <li><strong>접근 범위</strong> — Google 캘린더 일정 조회·생성·수정·삭제(<code>calendar.events</code>), 표시할 캘린더 목록 조회(<code>calendar.readonly</code>), 연결 계정 식별을 위한 이메일 주소 확인(<code>userinfo.email</code>), 사용자가 「할 일 연결」을 켠 경우에 한해 Google 할 일 목록·항목 조회·생성·수정·완료·삭제(<code>tasks</code>).</li>
-    <li><strong>이용 목적</strong> — 사용자가 연결한 Google 캘린더의 일정을 앱 한 화면에서 통합 조회하고 동기화(생성·수정·삭제)하기 위함에 한정됩니다. 할 일 권한은 앱의 「할 일」 목록을 Google 할 일과 양방향으로 맞추는 데에만 쓰이며, <strong>사용자가 설정에서 켜지 않으면 요청하지 않습니다</strong>.</li>
+    <li><strong>접근 범위</strong> — Google 캘린더 일정 조회·생성·수정·삭제(<code>calendar.events</code>), 표시할 캘린더 목록 조회(<code>calendar.readonly</code>), 연결 계정 식별을 위한 이메일 주소 확인(<code>userinfo.email</code>), Google 할 일 목록·항목 조회·생성·수정·완료·삭제(<code>tasks</code>).</li>
+    <li><strong>이용 목적</strong> — 사용자가 연결한 Google 캘린더의 일정을 앱 한 화면에서 통합 조회하고 동기화(생성·수정·삭제)하기 위함에 한정됩니다. 할 일 권한은 앱의 「할 일」 목록을 Google 할 일과 양방향으로 맞추는 데에만 쓰이며, 계정을 연결할 때 캘린더 권한과 함께 요청합니다. <strong>할 일 권한을 허용하지 않아도 캘린더는 그대로 쓸 수 있고</strong>, 연결한 뒤에도 설정에서 할 일만 끌 수 있습니다.</li>
     <li><strong>저장 위치</strong> — 조회한 일정·할 일과 OAuth 인증 토큰은 <strong>사용자 기기 로컬에만</strong> 저장되며, 제작자의 서버나 제3자로 전송·저장되지 않습니다. 인증 토큰은 위 <a href="#protect">5. 데이터 보호 조치</a>에 따라 <strong>암호화된 상태로</strong> 보관됩니다.</li>
     <li><strong>비사용 원칙</strong> — Google 사용자 데이터를 광고 목적으로 사용하거나 판매·양도하지 않으며, 정책상 허용된 예외(사용자 명시 동의, 보안, 법적 요구 등)를 제외하고 사람이 열람하지 않습니다.</li>
   </ul>

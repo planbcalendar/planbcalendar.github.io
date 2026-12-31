@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="82 50 535 168" role="img" aria-labelledby="title">
+  <title id="title">PlanB Calendar wordmark</title>
+  <g transform="translate(93 60)" fill="#FFFFFF">
+    <path d="M28 25H117C132 25 143 36 143 50V90C143 95 141 99 137 103L105 137C102 140 98 142 93 142H28C15 142 5 132 5 119V48C5 35 15 25 28 25Z" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M42 7V38M102 7V38" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+    <rect x="33.5" y="69" width="15" height="22" rx="7.5"/>
+    <rect x="69.5" y="69" width="15" height="22" rx="7.5"/>
+    <path d="M99 137V119C99 108 106 102 117 102H139L104 139Z"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M287 190V137A26 26 0 1 1 313 163A26 26 0 0 1 287 137"/>
+    <path d="M367 84V162"/>
+    <path d="M446 137V162M446 137A25.5 25.5 0 1 0 420.5 162.5A25.5 25.5 0 0 0 446 137Z"/>
+    <path d="M474 162V134C474 120 483 112 496 112S518 120 518 134V162"/>
+    <path d="M546 84V137A26 26 0 1 0 572 111A26 26 0 0 0 546 137"/>
+  </g>
+  <g fill="#FFFFFF">
+    <circle cx="287" cy="190" r="9"/>
+    <circle cx="367" cy="84" r="9"/>
+    <circle cx="367" cy="162" r="9"/>
+    <circle cx="446" cy="162" r="9"/>
+    <circle cx="474" cy="162" r="9"/>
+    <circle cx="518" cy="162" r="9"/>
+    <circle cx="546" cy="84" r="9"/>
+  </g>
+</svg>

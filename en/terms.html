@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of Use — PlanB Calendar</title>
+<meta name="description" content="PlanB Calendar terms of use: free of charge, provided as is, limitation of liability, and third-party calendar services.">
+<link rel="canonical" href="https://planb-calendar.co.kr/en/terms.html">
+<link rel="alternate" hreflang="ko" href="https://planb-calendar.co.kr/terms.html">
+<link rel="alternate" hreflang="en" href="https://planb-calendar.co.kr/en/terms.html">
+<link rel="alternate" hreflang="x-default" href="https://planb-calendar.co.kr/en/terms.html">
+<link rel="icon" type="image/png" href="../assets/icon-256.png">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<script>
+(function(){
+ var manual=null, system=window.matchMedia('(prefers-color-scheme: dark)');
+ try{var saved=localStorage.getItem('planb_theme');if(saved==='light'||saved==='dark')manual=saved;}catch(e){}
+ document.documentElement.setAttribute('data-theme',manual||(system.matches?'dark':'light'));
+ window.planbTheme={manual:manual,system:system};
+})();
+</script>
+<style>
+  /* ===== index.html 공유 헤더 시스템 (동일) ===== */
+  :root{
+    --ink:#111111;--body:#374151;--mut:#696F7D;--mutsoft:#898989;
+    --line:#e5e7eb;--linesoft:#f3f4f6;--canvas:#ffffff;--soft:#f8f9fa;--card:#f5f5f5;
+    --dark:#101010;--ondark:#ffffff;--ondarksoft:#a1a1aa;--accent:#5A56D6;
+  }
+  html[data-theme="dark"]{--ink:#f4f4f6;--body:#c8ccd6;--mut:#9BA1B3;--mutsoft:#7d8290;--line:#262B3B;--linesoft:#1c202c;--canvas:#0E1017;--soft:#12141d;--card:#161a26;--accent:#A9A6FF;}
+  *{box-sizing:border-box;margin:0;}
+  body{background:var(--canvas);color:var(--ink);font-family:Pretendard,-apple-system,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+  a{color:inherit;text-decoration:none;}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;letter-spacing:-.02em;}
+  .btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 20px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;border:1px solid transparent;background:none;color:inherit;font-family:inherit;}
+  .btnP{background:var(--ink);color:var(--canvas);}
+  .btnP:hover{background:var(--accent);color:#fff;}
+  /* index.html 기준 헤더. 본문 .wrap 및 색상 토큰과 분리한다. */
+  nav{--ink:#0F0F0F;--body:#3A3A3A;--mut:#6B6B6B;--line:#E2E2E2;--canvas:#FFFFFF;--onink:#FFFFFF;color-scheme:light;position:sticky;top:0;z-index:20;background:var(--canvas);border-bottom:1px solid var(--line);color:var(--body);font-family:Pretendard,-apple-system,"Segoe UI",system-ui,sans-serif;line-height:1.74;word-break:keep-all;overflow-wrap:break-word;}
+  html[data-theme="dark"] nav{--ink:#F5F5F5;--body:#C8C8C8;--mut:#949494;--line:#2A2A2A;--canvas:#0B0B0B;--onink:#0B0B0B;color-scheme:dark;}
+  nav [hidden]{display:none!important;}
+  nav :focus-visible{outline:3px solid var(--ink);outline-offset:3px;}
+  nav button{font:inherit;cursor:pointer;}
+  nav svg{flex:none;}
+  nav .wrap{max-width:1240px;}
+  nav .navrow{display:flex;align-items:center;gap:10px;min-height:64px;flex-wrap:wrap;}
+  nav .brand{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--ink);font-size:16px;letter-spacing:-.02em;white-space:nowrap;}
+  nav .brand img{width:26px;height:26px;border-radius:4px;display:block;flex:none;}
+  /* 헤더 로고 = 가로 워드마크. 위 규칙이 26×26 정사각을 못 박으므로 폭을 풀어 준다.
+     색이 SVG 안에 박혀 있어 테마마다 다른 파일이 필요한데 <img src> 는 CSS 로 못 바꾼다 —
+     그래서 둘 다 깔아 두고 [data-theme] 이 하나만 보여 준다. */
+  .brand .pb-wm{height:32px;width:auto;border-radius:0;display:block;flex:none;}
+  @media(max-width:359px){.brand .pb-wm{height:26px;}}  /* 32px 면 버튼이 둘째 줄로 밀린다 */
+  .brand .pb-wm-d{display:none;}
+  [data-theme="dark"] .brand .pb-wm-l{display:none;}
+  [data-theme="dark"] .brand .pb-wm-d{display:block;}
+  nav .navlinks{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:14px;color:var(--mut);font-weight:600;}
+  nav .navlinks a{padding:10px 7px;}
+  nav .navlinks a.on{color:var(--ink);}
+  nav .navlinks a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px;}
+  nav .tgl,nav .navtoggle{min-height:44px;min-width:44px;border:1px solid var(--mut);border-radius:4px;background:var(--canvas);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;}
+nav .tgl{min-width:72px;border-radius:999px;justify-content:flex-start;padding:0 6px;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+nav .tgl:focus-visible{outline:2px solid var(--ink);outline-offset:3px;}
+.tgl-stars{position:absolute;left:11px;top:50%;width:17px;height:17px;color:var(--mut);transform:translateY(-50%);opacity:0;transition:opacity .22s linear;pointer-events:none;}
+.tgl-stars svg{display:block;width:100%;height:100%;}
+.tgl[aria-pressed="true"] .tgl-stars{opacity:1;transition-delay:.3s;}
+.tgl-knob{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--canvas);display:flex;align-items:center;justify-content:center;position:relative;z-index:1;transform:translateX(0);transition:transform .42s cubic-bezier(.5,1.25,.75,1.25);}
+.tgl[aria-pressed="true"] .tgl-knob{transform:translateX(28px);}
+.tgl-knob svg{display:block;width:20px;height:20px;}
+.tgl-sun{transform-origin:center;transform:scale(1);transition:transform .4s cubic-bezier(.5,1.25,.75,1.25);}
+.tgl-beams{transform-origin:center;transform:rotate(0deg);opacity:1;transition:transform .45s cubic-bezier(.5,1.5,.75,1.25),opacity .4s cubic-bezier(.25,0,.3,1);}
+.tgl-mask>circle{transform:translateX(0);transition:transform .25s cubic-bezier(0,0,0,1);}
+@supports(cx:1px){.tgl-mask>circle{transform:none;cx:24;transition:cx .25s cubic-bezier(0,0,0,1);}}
+.tgl[aria-pressed="true"] .tgl-sun{transform:scale(1.12);transition-timing-function:cubic-bezier(.25,0,.3,1);transition-duration:.25s;}
+.tgl[aria-pressed="true"] .tgl-beams{transform:rotate(-25deg);opacity:0;transition-duration:.15s;}
+.tgl[aria-pressed="true"] .tgl-mask>circle{transform:translateX(-7px);transition-delay:.2s;transition-duration:.45s;}
+@supports(cx:1px){.tgl[aria-pressed="true"] .tgl-mask>circle{cx:17;transform:none;}}
+@media(prefers-reduced-motion:reduce){.tgl-knob,.tgl-sun,.tgl-beams,.tgl-mask>circle,.tgl-stars{transition:none!important;}}
+/* 테마를 바꾸면 새 화면이 스위치 자리에서 번져 나온다. 원을 키우는 쪽은 JS 다. */
+/* ★ 상자 자체의 크기 애니메이션을 끈다.
+   브라우저는 ::view-transition-group(root) 에 250ms 동안 height·width·transform 을
+   움직이는 UA 애니메이션(-ua-view-transition-group-anim-root)을 건다. 스냅샷을 찍은
+   순간과 새 상태의 뷰포트가 같으면 앞뒤 값이 같아 아무 일도 없지만, 그 사이에 크기가
+   바뀌면(모바일 주소창이 들락거릴 때가 대표적) 화면 전체가 줄었다 펴진다.
+   2026-12-07 운영자가 모바일에서 신고 — 끄면 새 크기를 곧바로 쓴다.
+   우리 물결은 ::view-transition-new(root) 의 clip-path 만 쓰므로 잃는 것이 없다. */
+/* ★ 물결을 생략하는 길에서 테마가 «물들듯» 바뀌게 한다(2026-12-08 운영자 요청 —
+   즉시 전환은 「너무 빠르게 모두가 바뀌어 눈이 아프다」).
+   바뀌는 0.8초 «동안만» 붙으므로 평소 hover 반응은 느려지지 않는다.
+   ★«색 속성만» 적는다 — 크기·위치를 transition 하면 모바일 수축이 되돌아온다.
+   ★★«글자색(color)만 0s» 인 것은 실수가 아니다. 통일하지 말 것.
+      글자는 어두움→밝음, 바탕은 밝음→어두움으로 가므로 둘을 함께 보간하면
+      «반드시» 한 번 같은 색이 된다 — 글자가 바탕에 녹아 사라진다.
+      2초로 했을 때 그 구간이 1,135ms 였다(운영자 신고). 시간을 줄여도 못 피한다:
+      2s·1s·0.6s·0.35s·0.2s 전부 최저 대비 1.00 이었다.
+      그래서 글자는 보간하지 않고, 바탕이 중간쯤 온 0.4초에 «한 번에» 바꾼다.
+      실측 최저 대비 2.21, 안 보이는 구간 0ms(색 전부 0.3초 보간은 222ms 였다). */
+html.theming,html.theming *,html.theming *::before,html.theming *::after{transition:background-color .8s ease-in-out,border-color .8s ease-in-out,fill .8s ease-in-out,stroke .8s ease-in-out,box-shadow .8s ease-in-out,outline-color .8s ease-in-out,color 0s linear .4s !important;}
+::view-transition-group(root){animation:none;}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal;}
+::view-transition-old(root){z-index:0;}
+::view-transition-new(root){z-index:1;}
+  nav .btnP{height:auto;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:4px;background:var(--ink);color:var(--onink);font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:9px;}
+  nav .btnP:hover{background:var(--ink);color:var(--onink);text-decoration:underline;text-underline-offset:4px;}
+  nav .dl-ico{display:none;}
+  @media(max-width:1100px){nav .navlinks{gap:2px;}nav .navlinks a{padding:10px 5px;font-size:13px;}}
+  @media(max-width:900px){
+    nav{position:static;}.nav-ready nav{position:sticky;}
+    nav .navrow{padding-top:10px;padding-bottom:10px;}
+    nav .navlinks{width:100%;order:5;margin:0;flex-wrap:wrap;gap:4px 16px;padding:8px 0;}
+    nav .navlinks a{padding:10px 0;font-size:14px;}
+    .nav-ready nav .navlinks{display:none;}.nav-ready nav .navlinks.open{display:flex;}
+    nav .tgl{margin-left:auto;}nav .navtoggle{display:inline-flex;}
+  }
+  @media(min-width:901px){nav .navtoggle{display:none;}}
+  @media(max-width:480px){
+    nav .navrow>.btnP .dl-txt{display:none;}
+    nav .navrow>.btnP{width:44px;padding:0;}nav .dl-ico{display:block;}
+    nav .navrow{gap:8px;}
+  }
+  @media(prefers-reduced-motion:reduce){nav,.nav-ready nav{position:static;}}
+  /* ===== 문서 본문 ===== */
+  .page{max-width:760px;margin:0 auto;padding:44px 24px 90px;}
+  .page h1{font-size:34px;letter-spacing:-.035em;margin-bottom:8px;font-weight:800;}
+  .upd{color:var(--mut);font-size:13.5px;margin-bottom:36px;}
+  .page h2{font-size:19px;margin:34px 0 10px;letter-spacing:-.02em;font-weight:700;}
+  .page p,.page li{color:var(--body);font-size:15px;line-height:1.75;}
+  .page ul{padding-left:20px;margin:6px 0;}
+  .page li{margin-bottom:6px;}
+  .page strong{color:var(--ink);}
+  .page a{color:var(--accent);}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap navrow">
+  <a class="brand" href="./" aria-label="PlanB Calendar"><img class="pb-wm pb-wm-l" src="../assets/wordmark-black.svg" alt="PlanB Calendar"><img class="pb-wm pb-wm-d" src="../assets/wordmark-white.svg" alt="PlanB Calendar"></a>
+  <div class="navlinks" id="navLinks"><a href="./#services">Calendars</a><a href="./#features">Features</a><a href="./#faq">FAQ</a><a href="../releases.html?lang=en">Release notes</a><a href="bug-report.html">Report a bug</a><a href="donate.html">Donate</a><a href="../terms.html" lang="ko" hreflang="ko">한국어</a></div>
+  <!-- 해 아이콘 기하: Feather Icons (MIT) Copyright (c) 2013-2023 Cole Bemis --><button class="tgl" id="themeBtn" hidden aria-pressed="false" aria-label="Switch between light and dark"><span class="tgl-stars" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="9" r="1.5"/><circle cx="12.5" cy="5" r="1.1"/><circle cx="17.5" cy="12.5" r="1.3"/></svg></span><span class="tgl-knob"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><mask class="tgl-mask" id="planbMoonMask"><rect x="0" y="0" width="100%" height="100%" fill="#fff"/><circle cx="24" cy="10" r="6" fill="#000"/></mask><circle class="tgl-sun" cx="12" cy="12" r="6" fill="currentColor" mask="url(#planbMoonMask)"/><g class="tgl-beams" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></g></svg></span></button>
+  <a class="btn btnP" href="https://github.com/planbcalendar/planbcalendar.github.io/releases/latest/download/planb-setup.exe" aria-label="Download"><svg class="dl-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span class="dl-txt">Download</span></a><button class="navtoggle" id="navBtn" hidden aria-controls="navLinks" aria-expanded="false" aria-label="Menu">☰</button>
+</div></nav>
+
+<div class="page">
+  <h1>Terms of Use</h1>
+  <p class="upd">Last updated: July 2026 · PlanB Calendar (made by DASIDA7) · <a href="../terms.html" lang="ko" hreflang="ko">한국어</a></p>
+
+  <p>These terms apply to your use of PlanB Calendar (the "app"). By installing or using the app, you agree to these terms.</p>
+
+  <h2>1. The service</h2>
+  <p>The app is desktop calendar software for Windows, provided <strong>free of charge</strong>. We may add, change or discontinue features without prior notice.</p>
+
+  <h2>2. Accounts and third-party services</h2>
+  <ul>
+    <li>You should connect only accounts that you are authorized to use, such as your Google, Microsoft 365 or Apple account.</li>
+    <li>Your use of each calendar provider's service is governed by that provider's own terms.</li>
+    <li>Some features may become limited if a connected service changes its policies or API.</li>
+  </ul>
+
+  <h2>3. No warranty (as is)</h2>
+  <p>The app is provided "as is". We do not guarantee that it will be fit for a particular purpose, uninterrupted or free of errors. Syncing may be delayed and data may not always match, so please check important events in the original service.</p>
+
+  <h2>4. Limitation of liability</h2>
+  <p>To the extent permitted by applicable law, we are not liable for any direct or indirect damages arising from the use of the app or from being unable to use it.</p>
+
+  <h2>5. Intellectual property</h2>
+  <p>We own the rights to the app and its related trademarks and designs. Google, Microsoft, Apple and other trademarks mentioned here belong to their respective owners.</p>
+
+  <h2>6. Contact</h2>
+  <p>If you have questions about these terms, email <a href="mailto:info@planb-calendar.co.kr">info@planb-calendar.co.kr</a> or use the <a href="bug-report.html">bug report page</a>.</p>
+</div>
+
+<script>
+(function(){
+  // index.html과 같은 저장값 우선 / OS 테마 추적 정책.
+  var html=document.documentElement,btn=document.getElementById('themeBtn');
+  var state=window.planbTheme||{manual:null,system:window.matchMedia('(prefers-color-scheme: dark)')};
+  function theme(t){html.setAttribute('data-theme',t);btn.setAttribute('aria-pressed',String(t==='dark'));}
+  theme(html.getAttribute('data-theme'));btn.hidden=false;
+  btn.addEventListener('click',function(){
+    state.manual=html.getAttribute('data-theme')==='dark'?'light':'dark';themeRipple(state.manual);
+   });
+   /* ── 물결 전환 ──
+      테마를 바꾸는 «모든 일»을 startViewTransition 콜백 «안»에서 한다. 그래야
+      한 장으로 같이 찍혀 그림까지 물결을 따라 바뀐다. 원 중심은 스위치 가운데,
+      반지름은 가장 먼 화면 꼭지점까지. 못 쓰는 브라우저와 애니메이션을 끈 분은
+      «즉시 전환»으로 떨어진다 — 물결이 없어도 테마는 반드시 바뀌어야 한다. */
+   function themeRipple(next){
+    var apply=function(){theme(next);try{localStorage.setItem('planb_theme',next);}catch(e){}};
+    /* ★ 모바일 주소창이 떠 있으면 물결을 생략한다.
+       주소창이 보이는 동안은 «지금 보이는 높이»와 «주소창이 숨었을 때의 높이»(100lvh)가
+       다르다. 브라우저는 전환 스냅샷을 후자 기준으로 잡으므로 — W3C 가 「뷰포트가 바뀌는
+       전환」으로 따로 다루는 사안 — 그 차이만큼 화면 «전체»가 줄었다 펴진다.
+       2026-12-08 운영자 신고: 맨 위에서만·브라우저 두 종류·아래로 내리면 멀쩡.
+       CSS 로는 막을 수 없어, 둘이 같을 때만 물결을 돈다(데스크톱은 늘 같다).
+       lvh 를 모르는 브라우저는 전처럼 돈다 — 테마는 어느 쪽이든 반드시 바뀐다. */
+    function viewportSteady(){
+      var p=document.createElement('div');
+      p.style.cssText='position:fixed;top:0;left:0;width:0;height:100lvh;visibility:hidden;pointer-events:none';
+      document.body.appendChild(p);
+      var lv=p.getBoundingClientRect().height;
+      p.parentNode.removeChild(p);
+      if(!lv) return true;
+      var vis=window.visualViewport?visualViewport.height:innerHeight;
+      return Math.abs(lv-vis)<2;
+    }
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches||!viewportSteady()){softSwap(apply);return;}
+    var r=btn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+    var R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    /* 가장자리를 사인파로 울렁이게 한 다각형 — 원보다 «물결»에 가깝다.
+       진폭은 처음·끝에서 0 이다. 점에서 시작해 «깨끗한 원»으로 끝나므로
+       전환이 끝났을 때 덮이지 않은 틈이 남지 않는다 — 여기가 제일 위험한 자리였다.
+       가속은 프레임의 반지름에 직접 넣으므로 easing 은 linear 다. */
+    var AMP=20, K=6, N=72, M=24, frames=[];
+    for(var m=0;m<M;m++){
+      var p=m/(M-1), e=p<0.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+      var rr=e*(R+AMP), a=AMP*Math.sin(Math.PI*p), pts=[];
+      for(var n=0;n<N;n++){
+        var th=n/N*Math.PI*2, q=rr+a*Math.sin(K*th);
+        pts.push((x+q*Math.cos(th)).toFixed(1)+'px '+(y+q*Math.sin(th)).toFixed(1)+'px');
+      }
+      frames.push({clipPath:'polygon('+pts.join(',')+')'});
+    }
+    document.startViewTransition(apply).ready.then(function(){
+      document.documentElement.animate(
+        frames,
+        {duration:450,easing:'linear',pseudoElement:'::view-transition-new(root)'});
+    }).catch(function(){});
+   }
+  /* 테마를 «물들듯» 바꾼다. 색이 번지는 동안만 .theming 을 붙였다 뗀다.
+   물결(View Transitions)을 쓸 수 없거나 쓰면 안 되는 길에서만 부른다. */
+function softSwap(run){
+  var h=document.documentElement;
+  h.classList.add('theming');
+  run();
+  clearTimeout(softSwap._t);
+  softSwap._t=setTimeout(function(){h.classList.remove('theming');},880);
+}
+function listen(query,handler){if(query.addEventListener)query.addEventListener('change',handler);else if(query.addListener)query.addListener(handler);}
+  listen(state.system,function(e){if(!state.manual)softSwap(function(){theme(e.matches?'dark':'light');});});
+})();
+</script>
+<script>
+(function(){
+  var html=document.documentElement,menu=document.getElementById('navBtn'),links=document.getElementById('navLinks');
+  function closeMenu(){links.classList.remove('open');menu.setAttribute('aria-expanded','false');}
+  menu.addEventListener('click',function(){var open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
+  links.addEventListener('click',function(e){if(e.target.closest('a'))closeMenu();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&links.classList.contains('open')){closeMenu();menu.focus();}});
+  menu.hidden=false;html.classList.add('nav-ready');
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ae6a6c080788446987e2bea0e8dab63d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

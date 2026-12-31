@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="278 75 329 124">
+  <!-- 로고의 planb 글자만. 본문 속 이름(.pbname)의 마스크로 쓴다 -->
+  <g fill="none" stroke="#0C0B09" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M287 190V137A26 26 0 1 1 313 163A26 26 0 0 1 287 137"/>
+    <path d="M367 84V162"/>
+    <path d="M446 137V162M446 137A25.5 25.5 0 1 0 420.5 162.5A25.5 25.5 0 0 0 446 137Z"/>
+    <path d="M474 162V134C474 120 483 112 496 112S518 120 518 134V162"/>
+    <path d="M546 84V137A26 26 0 1 0 572 111A26 26 0 0 0 546 137"/>
+  </g>
+  <g fill="#0C0B09">
+    <circle cx="287" cy="190" r="9"/>
+    <circle cx="367" cy="84" r="9"/>
+    <circle cx="367" cy="162" r="9"/>
+    <circle cx="446" cy="162" r="9"/>
+    <circle cx="474" cy="162" r="9"/>
+    <circle cx="518" cy="162" r="9"/>
+    <circle cx="546" cy="84" r="9"/>
+  </g>
+</svg>
