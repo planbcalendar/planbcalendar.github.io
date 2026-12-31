@@ -251,7 +251,7 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
   /* HTML 글자는 PlanB 그대로, 보이는 모양만 로고 글자 — 설명은 index.html 의 .pbname */
   @supports (mask-size:contain) or (-webkit-mask-size:contain){.pbname{display:inline-block;width:2.53em;height:.954em;vertical-align:-.215em;margin-right:.04em;overflow:hidden;white-space:nowrap;color:transparent;background:var(--pbname,var(--ink));-webkit-mask:url(../../assets/planb-letters.svg) 0 0/contain no-repeat;mask:url(../../assets/planb-letters.svg) 0 0/contain no-repeat;}}
   /* 본문 속 로고 글자는 «그 자리 글자색»을 따른다 — color 를 투명으로 두는 부품이라 currentColor 를 못 쓴다 */
-  .art{--pbname:var(--body);}.art h2,.art h3,.art b,.art th,.faq .q{--pbname:var(--ink);}.art td:first-child,.callout p{--pbname:var(--mut);}.fbot{--pbname:var(--mut);}.art h3 .pbname{margin-left:.1em;}
+  .art{--pbname:var(--body);}.art h2,.art h3,.art b,.art th,.faq .q{--pbname:var(--ink);}.art td:first-child,.callout p{--pbname:var(--mut);}.fbot{--pbname:var(--mut);}.art .pbname{margin-left:.1em;}
   @media(forced-colors:active){.pbname{background:CanvasText;forced-color-adjust:none;}}
   .fcol h4{color:var(--ink);font-size:14px;font-weight:600;margin-bottom:12px;}
   .fcol a{display:block;font-size:14px;padding:7px 0;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;

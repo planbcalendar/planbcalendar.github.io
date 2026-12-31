@@ -53,6 +53,11 @@ PlanB Calendar(플랜비 캘린더)는 흩어진 캘린더를 한 화면에서 �
 - [브라우저 탭 여러 개 vs 캘린더 앱 하나 — 왜 데스크탑 앱인가](https://planb-calendar.co.kr/blog/app-vs-browser.html)
 - [How to See Your iPhone Calendar on a Windows PC: 3 Ways (English)](https://planb-calendar.co.kr/en/blog/iphone-calendar-pc.html)
 - [How to See Google Tasks and Microsoft To Do in One Place (English)](https://planb-calendar.co.kr/en/blog/google-tasks-microsoft-todo.html)
+- [How to See Outlook, Google and Apple Calendars Together on Windows (English)](https://planb-calendar.co.kr/en/blog/outlook-google-apple-calendar.html)
+- [How to Combine Multiple Calendars into One View (English)](https://planb-calendar.co.kr/en/blog/combine-calendars.html)
+- [How to Choose a Free Desktop Calendar Widget for Windows (English)](https://planb-calendar.co.kr/en/blog/desktop-calendar-widget.html)
+- [Browser Tabs or a Desktop Calendar App: Which Should You Use? (English)](https://planb-calendar.co.kr/en/blog/app-vs-browser.html)
+- [How to See Your Samsung Calendar on a PC (English)](https://planb-calendar.co.kr/en/blog/samsung-calendar-pc.html)
 
 ## 링크
 - [홈페이지](https://planb-calendar.co.kr/) · [English](https://planb-calendar.co.kr/en/)

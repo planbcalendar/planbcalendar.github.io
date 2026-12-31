@@ -8,11 +8,11 @@
   <url><loc>https://planb-calendar.co.kr/blog/naver-calendar-desktop.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://planb-calendar.co.kr/blog/outlook-google-apple-calendar.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://planb-calendar.co.kr/blog/combine-calendars.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://planb-calendar.co.kr/blog/app-vs-browser.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://planb-calendar.co.kr/blog/app-vs-browser.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://planb-calendar.co.kr/bug-report.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://planb-calendar.co.kr/support.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://planb-calendar.co.kr/blog/desktop-calendar-widget.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://planb-calendar.co.kr/blog/samsung-calendar-pc.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://planb-calendar.co.kr/blog/desktop-calendar-widget.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://planb-calendar.co.kr/blog/samsung-calendar-pc.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://planb-calendar.co.kr/blog/naver-google-calendar-sync.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://planb-calendar.co.kr/en/</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://planb-calendar.co.kr/en/privacy.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
@@ -24,4 +24,9 @@
   <url><loc>https://planb-calendar.co.kr/en/blog/</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://planb-calendar.co.kr/en/blog/iphone-calendar-pc.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://planb-calendar.co.kr/en/blog/google-tasks-microsoft-todo.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://planb-calendar.co.kr/en/blog/outlook-google-apple-calendar.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://planb-calendar.co.kr/en/blog/combine-calendars.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://planb-calendar.co.kr/en/blog/desktop-calendar-widget.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://planb-calendar.co.kr/en/blog/app-vs-browser.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://planb-calendar.co.kr/en/blog/samsung-calendar-pc.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
