@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://planb-calendar.co.kr/</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://planb-calendar.co.kr/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://planb-calendar.co.kr/privacy.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://planb-calendar.co.kr/terms.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://planb-calendar.co.kr/releases.html</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -29,4 +29,7 @@
   <url><loc>https://planb-calendar.co.kr/en/blog/desktop-calendar-widget.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://planb-calendar.co.kr/en/blog/app-vs-browser.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://planb-calendar.co.kr/en/blog/samsung-calendar-pc.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://planb-calendar.co.kr/about.html</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://planb-calendar.co.kr/en/about.html</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://planb-calendar.co.kr/en/releases.html</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>

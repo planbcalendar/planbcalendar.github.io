@@ -60,11 +60,12 @@ PlanB Calendar(플랜비 캘린더)는 흩어진 캘린더를 한 화면에서 �
 - [How to See Your Samsung Calendar on a PC (English)](https://planb-calendar.co.kr/en/blog/samsung-calendar-pc.html)
 
 ## 링크
+- [planb Calendar는 어떤 앱인가요 — 가격·한계·저장 위치·만든 사람](https://planb-calendar.co.kr/about.html) · [What is planb Calendar? (English)](https://planb-calendar.co.kr/en/about.html)
 - [홈페이지](https://planb-calendar.co.kr/) · [English](https://planb-calendar.co.kr/en/)
 - [Microsoft Store 다운로드](https://apps.microsoft.com/detail/9NCMRXGNJJM2)
 - [설치 파일 직접 받기](https://github.com/planbcalendar/planbcalendar.github.io/releases/latest/download/planb-setup.exe)
 - [블로그](https://planb-calendar.co.kr/blog/) · [Blog (English)](https://planb-calendar.co.kr/en/blog/)
-- [릴리스 노트](https://planb-calendar.co.kr/releases.html)
+- [릴리스 노트](https://planb-calendar.co.kr/releases.html) · [Release notes (English)](https://planb-calendar.co.kr/en/releases.html)
 - [개인정보처리방침](https://planb-calendar.co.kr/privacy.html)
 - [이용약관](https://planb-calendar.co.kr/terms.html)
 
