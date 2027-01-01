@@ -45,6 +45,7 @@ PlanB Calendar(플랜비 캘린더)는 흩어진 캘린더를 한 화면에서 �
 - [아이폰 캘린더 PC에서 보는 법 — 윈도우에서 되는 3가지 방법](https://planb-calendar.co.kr/blog/iphone-calendar-pc.html)
 - [구글 할 일과 Microsoft To Do 같이 보는 법 — 회사 일과 개인 일을 한 화면에](https://planb-calendar.co.kr/blog/google-tasks-microsoft-todo.html)
 - [네이버 캘린더를 PC(데스크탑)에서 쓰는 3가지 방법](https://planb-calendar.co.kr/blog/naver-calendar-desktop.html)
+- [네이버 캘린더 바탕화면에 고정하는 법 — PC 위젯처럼 띄워 두기](https://planb-calendar.co.kr/blog/naver-calendar-widget.html)
 - [네이버 캘린더와 구글 캘린더 연동, 진짜 되나 — 되는 것과 안 되는 것](https://planb-calendar.co.kr/blog/naver-google-calendar-sync.html)
 - [회사는 아웃룩, 개인은 구글, 아이폰은 애플 — 캘린더 3개를 한 화면에서 보는 법](https://planb-calendar.co.kr/blog/outlook-google-apple-calendar.html)
 - [삼성(갤럭시) 캘린더를 PC에서 보는 법 — 왜 바로 연결이 안 되나](https://planb-calendar.co.kr/blog/samsung-calendar-pc.html)
